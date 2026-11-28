@@ -161,6 +161,11 @@ function articleDetailHtml(item) {
   const summary = detail.summary || item.summary || '-';
   const topics = Array.isArray(detail.topics) ? detail.topics.filter(Boolean) : [];
   const figures = Array.isArray(detail.figures) ? detail.figures.filter(Boolean) : [];
+  const rawScores = Array.isArray(detail.raw_scores) ? detail.raw_scores : [];
+  const primarySources = Array.isArray(detail.primary_sources) ? detail.primary_sources : [];
+  const sourceItems = primarySources.filter(ref => /^https:\/\//.test(String(ref.url || '')))
+    .map(ref => '<a class="detail-source-link" href="' + esc(ref.url) + '" target="_blank" rel="noopener noreferrer">' + esc(ref.title) + '</a>').join(' · ');
+  const isCodex = rawScores.length === 8;
   const sourceText = `${sourceDisplay(item)}${pageDisplay(item) !== '-' ? `, S. ${pageDisplay(item)}` : ''}`;
   const sourceLink = source.url
     ? `<a class="detail-source-link" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">Quelle öffnen</a>`
@@ -171,9 +176,14 @@ function articleDetailHtml(item) {
       ${topics.length ? `<div><strong>Kernpunkte</strong><p>${esc(topics.join(' · '))}</p></div>` : ''}
       ${figures.length ? `<div><strong>Zahlen / Grössen</strong><p>${esc(figures.join(' · '))}</p></div>` : ''}
       <div><strong>Relevanz</strong><p>${esc(detail.relevance || item.why_important || '-')}</p></div>
+      ${detail.rationale ? `<div><strong>Bewertung</strong><p>${esc(detail.rationale)}</p></div>` : ''}
+      ${rawScores.length === 8 ? `<div><strong>Rohwerte</strong><p>${esc(rawScores.join('/'))} = ${esc(rawScores.reduce((sum, value) => sum + Number(value), 0))} Punkte; Postpotenzial ${esc(item.post_potential_exact ?? item.post_potential)}/10</p></div>` : ''}
+      ${detail.political_angle ? `<div><strong>Politischer Ansatz</strong><p>${esc(detail.political_angle)}</p></div>` : ''}
+      ${detail.risk_note ? `<div><strong>Risiko / offene Belege</strong><p>${esc(detail.risk_note)}</p></div>` : ''}
+      ${sourceItems ? `<div><strong>Primärquellen</strong><p>${sourceItems}</p></div>` : ''}
       <div class="detail-meta"><strong>Quelle</strong><p>${esc(sourceText)} ${sourceLink}</p></div>
     </div>
-    <div class="detail-note">Automatisch verdichtet; gespeichert werden kein Artikelvolltext, sondern nur Kurzfassung und strukturierte Signale.</div>
+    <div class="detail-note">${isCodex ? "Durch Codex geprüfte PDF-Auswertung; Postentwürfe bleiben zur privaten Abnahme." : "Automatisch verdichtet; gespeichert werden kein Artikelvolltext, sondern nur Kurzfassung und strukturierte Signale."}</div>
   </div>`;
 }
 
@@ -188,9 +198,9 @@ function renderNews(items) {
         : item.status ? `<div class="small">${esc(item.status)}</div>` : ''}
         <button class="post-draft-button" type="button" data-post-item="${esc(JSON.stringify(item))}">Postvorschlag vorbereiten</button>
       </td>
-      <td>${esc(sourceDisplay(item))}</td>
+      <td>${esc(item.section || sourceDisplay(item))}</td>
       <td>${esc(pageDisplay(item))}</td>
-      <td class="pot">${esc(item.post_potential ?? '-')}/10</td>
+      <td class="pot">${esc(item.post_potential_exact ?? item.post_potential ?? '-')}/10</td>
       <td>${esc(item.post_approach || item.summary || '-')}</td>
     </tr><tr class="article-detail-row" hidden><td colspan="6">${articleDetailHtml(item)}</td></tr>`).join('')}</tbody>
   </table></div>`;
