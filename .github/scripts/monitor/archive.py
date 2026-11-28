@@ -366,6 +366,10 @@ def _merge_candidates(web_candidates: list[dict[str, Any]], epaper_candidates: l
             merged.append(dict(event))
             continue
         duplicate["score"] = max(int(duplicate.get("score") or 0), int(event.get("score") or 0))
+        if event.get("editorial_origin") == "codex_nzz_scout":
+            # A web duplicate can be seen first; keep Codex's reviewed score.
+            duplicate["editorial_origin"] = "codex_nzz_scout"
+            duplicate["codex_post_potential"] = event["codex_post_potential"]
         existing_sources = list(duplicate.get("sources", []) or [])
         known = {str(src.get("fingerprint") or src.get("url") or "") for src in existing_sources if isinstance(src, dict)}
         for src in event.get("sources", []) or []:
