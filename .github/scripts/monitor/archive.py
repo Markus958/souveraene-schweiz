@@ -8,6 +8,7 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 from config import REPO_ROOT
+from codex_nzz_handoff import convert_report
 from eventize import build_events
 from storage import write_json
 from url_identity import article_identity, is_nzz_epaper_source
@@ -192,6 +193,8 @@ def _has_concrete_signal(event: dict[str, Any]) -> bool:
 
 
 def _post_potential(event: dict[str, Any]) -> int:
+    if event.get("editorial_origin") == "codex_nzz_scout":
+        return max(1, min(10, int(float(event["codex_post_potential"]) + 0.5)))
     internal_score = int(event.get("score") or 0)
     potential = max(1, min(10, (internal_score + 1) // 2)) if internal_score else 1
     text = " ".join(str(src.get("title") or "") for src in event.get("sources", []) if isinstance(src, dict)).casefold()
@@ -255,7 +258,9 @@ def _event_view(event: dict[str, Any], report_date: datetime, selected_ids: set[
         "status": event.get("status"), "source_stage": event.get("source_stage"), "headline": event.get("title"),
         "summary": _summary(event), "why_important": _why_important(event), "post_approach": _post_approach(event),
         "source_display": _source_display(best), "page": (best or {}).get("page"), "relevance_factors": _readable_reasons(event),
-        "post_potential": _post_potential(event), "selected": event_id in (selected_ids or set()),
+        "post_potential": _post_potential(event),
+        "post_potential_exact": event.get("codex_post_potential"),
+        "selected": event_id in (selected_ids or set()),
         "source": _source_view(best) if best else None, "sources": sources,
         "risk_dossiers": event.get("risk_dossiers") or event.get("risk_ids") or [],
         "article_detail": _article_detail(event, best),
@@ -294,6 +299,9 @@ def _load_epaper_candidates(report_date: str, procedure_watches: list[dict[str, 
         except Exception:
             continue
         if str(payload.get("date") or "") != report_date:
+            continue
+        if payload.get("origin") == "codex_nzz_scout":
+            candidates.extend(convert_report(payload, report_date, edition))
             continue
         for event in payload.get("post_candidates", []) or []:
             if not isinstance(event, dict):
