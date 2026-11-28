@@ -107,7 +107,8 @@ function filterDay(report, filters = currentFilters()) {
     return matchesSearch([item.topic,item.status,item.news_text,(item.news || []).join(' ')], term);
   });
 
-  return {news,procedures,risks};
+  const candidates = filterNewsList(report.news_candidate_pool || [], filters);
+  return {news,procedures,risks,candidates};
 }
 
 function newsItemKey(item) {
@@ -150,7 +151,7 @@ function earlierCurrentNews(report, newItems, maxTotal = 10, filters = currentFi
 }
 
 function dayHasVisibleItems(report, filtered, filters = currentFilters()) {
-  const visible = filtered.news.length + filtered.procedures.length + filtered.risks.length;
+  const visible = filtered.news.length + filtered.procedures.length + filtered.risks.length + filtered.candidates.length;
   if (visible || filters.dossier === 'all') return true;
   return earlierCurrentNews(report, filtered.news, 10, filters).length > 0;
 }
@@ -161,6 +162,11 @@ function articleDetailHtml(item) {
   const summary = detail.summary || item.summary || '-';
   const topics = Array.isArray(detail.topics) ? detail.topics.filter(Boolean) : [];
   const figures = Array.isArray(detail.figures) ? detail.figures.filter(Boolean) : [];
+  const rawScores = Array.isArray(detail.raw_scores) ? detail.raw_scores : [];
+  const primarySources = Array.isArray(detail.primary_sources) ? detail.primary_sources : [];
+  const sourceItems = primarySources.filter(ref => /^https:\/\//.test(String(ref.url || '')))
+    .map(ref => '<a class="detail-source-link" href="' + esc(ref.url) + '" target="_blank" rel="noopener noreferrer">' + esc(ref.title) + '</a>').join(' · ');
+  const isCodex = rawScores.length === 8;
   const sourceText = `${sourceDisplay(item)}${pageDisplay(item) !== '-' ? `, S. ${pageDisplay(item)}` : ''}`;
   const sourceLink = source.url
     ? `<a class="detail-source-link" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">Quelle öffnen</a>`
@@ -171,9 +177,14 @@ function articleDetailHtml(item) {
       ${topics.length ? `<div><strong>Kernpunkte</strong><p>${esc(topics.join(' · '))}</p></div>` : ''}
       ${figures.length ? `<div><strong>Zahlen / Grössen</strong><p>${esc(figures.join(' · '))}</p></div>` : ''}
       <div><strong>Relevanz</strong><p>${esc(detail.relevance || item.why_important || '-')}</p></div>
+      ${detail.rationale ? `<div><strong>Bewertung</strong><p>${esc(detail.rationale)}</p></div>` : ''}
+      ${rawScores.length === 8 ? `<div><strong>Rohwerte</strong><p>${esc(rawScores.join('/'))} = ${esc(rawScores.reduce((sum, value) => sum + Number(value), 0))} Punkte; Postpotenzial ${esc(item.post_potential_exact ?? item.post_potential)}/10</p></div>` : ''}
+      ${detail.political_angle ? `<div><strong>Politischer Ansatz</strong><p>${esc(detail.political_angle)}</p></div>` : ''}
+      ${detail.risk_note ? `<div><strong>Risiko / offene Belege</strong><p>${esc(detail.risk_note)}</p></div>` : ''}
+      ${sourceItems ? `<div><strong>Primärquellen</strong><p>${sourceItems}</p></div>` : ''}
       <div class="detail-meta"><strong>Quelle</strong><p>${esc(sourceText)} ${sourceLink}</p></div>
     </div>
-    <div class="detail-note">Automatisch verdichtet; gespeichert werden kein Artikelvolltext, sondern nur Kurzfassung und strukturierte Signale.</div>
+    <div class="detail-note">${isCodex ? "Durch Codex geprüfte PDF-Auswertung; Postentwürfe bleiben zur privaten Abnahme." : "Automatisch verdichtet; gespeichert werden kein Artikelvolltext, sondern nur Kurzfassung und strukturierte Signale."}</div>
   </div>`;
 }
 
@@ -188,9 +199,9 @@ function renderNews(items) {
         : item.status ? `<div class="small">${esc(item.status)}</div>` : ''}
         <button class="post-draft-button" type="button" data-post-item="${esc(JSON.stringify(item))}">Postvorschlag vorbereiten</button>
       </td>
-      <td>${esc(sourceDisplay(item))}</td>
+      <td>${esc(item.section || sourceDisplay(item))}</td>
       <td>${esc(pageDisplay(item))}</td>
-      <td class="pot">${esc(item.post_potential ?? '-')}/10</td>
+      <td class="pot">${esc(item.post_potential_exact ?? item.post_potential ?? '-')}/10</td>
       <td>${esc(item.post_approach || item.summary || '-')}</td>
     </tr><tr class="article-detail-row" hidden><td colspan="6">${articleDetailHtml(item)}</td></tr>`).join('')}</tbody>
   </table></div>`;
@@ -228,8 +239,10 @@ function renderRisks(items) {
 }
 
 function renderSnapshot(report, filtered = null) {
-  const data = filtered || {news: newsPool(report), procedures: report.procedures || [], risks: report.risks || []};
-  return `<h3>News mit Post-Potenzial <span class="section-count">${data.news.length}</span></h3>${renderNews(data.news)}
+  const data = filtered || {news: newsPool(report), procedures: report.procedures || [], risks: report.risks || [], candidates: report.news_candidate_pool || []};
+  const candidateList = Array.isArray(data.candidates) ? data.candidates : [];
+  const candidateSection = candidateList.length ? `<details class="history"><summary>Alle Kandidaten mit Postpotenzial ab 5 <span class="history-count">${candidateList.length} Treffer</span></summary>${renderNews(candidateList)}</details>` : '';
+  return `<h3>News mit Post-Potenzial <span class="section-count">${data.news.length}</span></h3>${renderNews(data.news)}${candidateSection}
     <h3>EU-Verfahren <span class="section-count">${data.procedures.length}</span></h3>${renderProcedures(data.procedures)}
     <h3>Risiko-Dossiers <span class="section-count">${data.risks.length}</span></h3>${renderRisks(data.risks)}`;
 }

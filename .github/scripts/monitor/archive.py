@@ -137,6 +137,8 @@ def _best_source(sources: list[dict[str, Any]]) -> dict[str, Any] | None:
 
 
 def _summary(event: dict[str, Any]) -> str:
+    if event.get("editorial_origin") == "codex_nzz_scout" and event.get("codex_summary"):
+        return str(event["codex_summary"])
     sources = list(event.get("sources", []))
     best = _best_source(sources)
     subtitle = str((best or {}).get("subtitle") or "").strip()
@@ -209,6 +211,8 @@ def _post_potential(event: dict[str, Any]) -> int:
 
 
 def _post_approach(event: dict[str, Any]) -> str:
+    if event.get("editorial_origin") == "codex_nzz_scout" and event.get("codex_political_angle"):
+        return str(event["codex_political_angle"])
     summary = _summary(event)
     reasons = _readable_reasons(event)
     focus = " · ".join(reasons[:2]) if reasons else "politische Relevanz für die Schweiz"
@@ -242,6 +246,14 @@ def _article_detail(event: dict[str, Any], best: dict[str, Any] | None) -> dict[
         "figures": [str(v) for v in facts.get("figures", []) if str(v).strip()][:6],
         "relevance": _why_important(event),
         "basis": facts.get("basis") or "Titel, Untertitel und strukturierte Monitorsignale",
+        "section": event.get("codex_section"),
+        "author": event.get("codex_author"),
+        "page_end": event.get("codex_page_end"),
+        "raw_scores": event.get("codex_raw_scores"),
+        "rationale": event.get("codex_rationale"),
+        "political_angle": event.get("codex_political_angle"),
+        "risk_note": event.get("codex_risk_note"),
+        "primary_sources": event.get("codex_primary_sources") or [],
     }
 
 
@@ -257,7 +269,8 @@ def _event_view(event: dict[str, Any], report_date: datetime, selected_ids: set[
         "event_id": event.get("event_id"), "weekday": WEEKDAYS_DE[report_date.weekday()], "date": report_date.date().isoformat(),
         "status": event.get("status"), "source_stage": event.get("source_stage"), "headline": event.get("title"),
         "summary": _summary(event), "why_important": _why_important(event), "post_approach": _post_approach(event),
-        "source_display": _source_display(best), "page": (best or {}).get("page"), "relevance_factors": _readable_reasons(event),
+        "source_display": _source_display(best), "section": event.get("codex_section"),
+        "page": event.get("codex_page") or (best or {}).get("page"), "relevance_factors": _readable_reasons(event),
         "post_potential": _post_potential(event),
         "post_potential_exact": event.get("codex_post_potential"),
         "selected": event_id in (selected_ids or set()),
@@ -369,7 +382,9 @@ def _merge_candidates(web_candidates: list[dict[str, Any]], epaper_candidates: l
         if event.get("editorial_origin") == "codex_nzz_scout":
             # A web duplicate can be seen first; keep Codex's reviewed score.
             duplicate["editorial_origin"] = "codex_nzz_scout"
-            duplicate["codex_post_potential"] = event["codex_post_potential"]
+            for key, value in event.items():
+                if key.startswith("codex_"):
+                    duplicate[key] = value
         existing_sources = list(duplicate.get("sources", []) or [])
         known = {str(src.get("fingerprint") or src.get("url") or "") for src in existing_sources if isinstance(src, dict)}
         for src in event.get("sources", []) or []:
