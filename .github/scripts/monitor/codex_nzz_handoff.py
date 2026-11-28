@@ -6,6 +6,7 @@ import hashlib
 from datetime import date
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from typing import Any
+from urllib.parse import urlsplit
 
 EPAPER_URL = "https://epaper.nzz.ch/storefront/8"
 
@@ -52,6 +53,33 @@ def convert_report(payload: dict[str, Any], report_date: str, edition: str) -> l
         if not title or not summary or not section or type(page) is not int or page < 1:
             raise ValueError("Codex NZZ candidate needs title, summary, section and printed page")
         potential = _score(candidate)
+        if any(key in candidate for key in ("draft_x", "draft_instagram", "post_drafts", "article_text", "pdf")):
+            raise ValueError("Unapproved drafts, article text and PDFs must not enter the public handoff")
+        if len(title) > 300 or len(summary) > 700:
+            raise ValueError("Codex NZZ handoff text is too long")
+        page_end = candidate.get("page_end", page)
+        if type(page_end) is not int or page_end < page:
+            raise ValueError("Codex NZZ page_end must be an integer at least page")
+        details = {}
+        for field in ("author", "rationale", "political_angle", "risk_note"):
+            value = candidate.get(field, "")
+            if not isinstance(value, str) or len(value) > 700:
+                raise ValueError(f"Invalid Codex NZZ {field}")
+            details[field] = value.strip()
+        primary_sources = candidate.get("primary_sources", [])
+        if not isinstance(primary_sources, list):
+            raise ValueError("Codex NZZ primary_sources must be a list")
+        clean_sources = []
+        for item in primary_sources:
+            if not isinstance(item, dict):
+                raise ValueError("Invalid Codex NZZ primary source")
+            label, url = item.get("title"), item.get("url")
+            if not isinstance(label, str) or not isinstance(url, str) or not label.strip() or len(label) > 200:
+                raise ValueError("Invalid Codex NZZ primary source title")
+            parsed = urlsplit(url)
+            if parsed.scheme != "https" or not parsed.netloc or len(url) > 1000:
+                raise ValueError("Codex NZZ primary source needs an HTTPS URL")
+            clean_sources.append({"title": label.strip(), "url": url})
         key = (title.casefold(), page)
         if key in seen:
             raise ValueError(f"Duplicate Codex NZZ candidate: {title}")
@@ -82,6 +110,13 @@ def convert_report(payload: dict[str, Any], report_date: str, edition: str) -> l
             "title": title,
             "score": int((potential * 2).to_integral_value(rounding=ROUND_HALF_UP)),
             "codex_post_potential": float(potential),
+            "codex_summary": summary,
+            "codex_section": section,
+            "codex_page": page,
+            "codex_page_end": page_end,
+            "codex_raw_scores": candidate["raw_scores"],
+            "codex_primary_sources": clean_sources,
+            **{"codex_" + key: value for key, value in details.items()},
             "editorial_origin": "codex_nzz_scout",
             "status": "Neu",
             "source_stage": "Vorab E-Paper",
