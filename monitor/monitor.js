@@ -107,7 +107,8 @@ function filterDay(report, filters = currentFilters()) {
     return matchesSearch([item.topic,item.status,item.news_text,(item.news || []).join(' ')], term);
   });
 
-  return {news,procedures,risks};
+  const candidates = filterNewsList(report.news_candidate_pool || [], filters);
+  return {news,procedures,risks,candidates};
 }
 
 function newsItemKey(item) {
@@ -150,7 +151,7 @@ function earlierCurrentNews(report, newItems, maxTotal = 10, filters = currentFi
 }
 
 function dayHasVisibleItems(report, filtered, filters = currentFilters()) {
-  const visible = filtered.news.length + filtered.procedures.length + filtered.risks.length;
+  const visible = filtered.news.length + filtered.procedures.length + filtered.risks.length + filtered.candidates.length;
   if (visible || filters.dossier === 'all') return true;
   return earlierCurrentNews(report, filtered.news, 10, filters).length > 0;
 }
@@ -238,8 +239,10 @@ function renderRisks(items) {
 }
 
 function renderSnapshot(report, filtered = null) {
-  const data = filtered || {news: newsPool(report), procedures: report.procedures || [], risks: report.risks || []};
-  return `<h3>News mit Post-Potenzial <span class="section-count">${data.news.length}</span></h3>${renderNews(data.news)}
+  const data = filtered || {news: newsPool(report), procedures: report.procedures || [], risks: report.risks || [], candidates: report.news_candidate_pool || []};
+  const candidateList = Array.isArray(data.candidates) ? data.candidates : [];
+  const candidateSection = candidateList.length ? `<details class="history"><summary>Alle Kandidaten mit Postpotenzial ab 5 <span class="history-count">${candidateList.length} Treffer</span></summary>${renderNews(candidateList)}</details>` : '';
+  return `<h3>News mit Post-Potenzial <span class="section-count">${data.news.length}</span></h3>${renderNews(data.news)}${candidateSection}
     <h3>EU-Verfahren <span class="section-count">${data.procedures.length}</span></h3>${renderProcedures(data.procedures)}
     <h3>Risiko-Dossiers <span class="section-count">${data.risks.length}</span></h3>${renderRisks(data.risks)}`;
 }
