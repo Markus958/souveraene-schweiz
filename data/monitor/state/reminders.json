@@ -125,7 +125,7 @@
       "type": "primary-source",
       "scope": "event",
       "event_id": "EV-639071C436E6",
-      "title": "Nach dem Ja zur 13. AHV-Rente droht ein Nein zur Finanzierung",
+      "title": "Der Nationalrat diskutiert heute bereits wieder über eine Erhöhung der Mehrwertsteuer",
       "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
       "risk_ids": [
         "ahv13"
@@ -133,8 +133,8 @@
       "auto_resolve": true,
       "reminder_id": "event:EV-639071C436E6:primary-source",
       "created_at": "2026-10-12T14:25:10.543274+00:00",
-      "updated_at": "2026-10-12T14:26:08.451886+00:00",
-      "status": "resolved",
+      "updated_at": "2026-12-01T10:13:08.378697+00:00",
+      "status": "open",
       "history": [
         {
           "at": "2026-10-12T14:25:10.543274+00:00",
@@ -144,10 +144,12 @@
           "at": "2026-10-12T14:26:08.451886+00:00",
           "action": "resolved",
           "reason": "Ereignis im aktuellen vollständigen Lauf nicht mehr aktiv"
+        },
+        {
+          "at": "2026-12-01T10:13:08.378697+00:00",
+          "action": "reopened"
         }
-      ],
-      "resolved_at": "2026-10-12T14:26:08.451886+00:00",
-      "resolution": "Ereignis im aktuellen vollständigen Lauf nicht mehr aktiv"
+      ]
     },
     "event:EV-1B59CFA896CB:primary-source": {
       "type": "primary-source",
@@ -1152,7 +1154,7 @@
       "auto_resolve": false,
       "reminder_id": "procedure:eu-ch-package-2025-0162r-nle:oeil_interim:review",
       "created_at": "2026-10-27T20:45:56.056821+00:00",
-      "updated_at": "2026-11-30T19:51:25.485556+00:00",
+      "updated_at": "2026-12-01T10:13:08.378697+00:00",
       "status": "open",
       "history": [
         {
@@ -2073,7 +2075,7 @@
       "auto_resolve": false,
       "reminder_id": "procedure:eu-ch-package-2025-0162r-nle:oeil_consent:review",
       "created_at": "2026-11-11T08:18:33.037472+00:00",
-      "updated_at": "2026-11-30T19:51:25.485556+00:00",
+      "updated_at": "2026-12-01T10:13:08.378697+00:00",
       "status": "open",
       "history": [
         {
@@ -2921,8 +2923,113 @@
           "action": "opened"
         }
       ]
+    },
+    "event:EV-F0289AF02870:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-F0289AF02870",
+      "title": "Die Armee soll 24 Milliarden zusätzlich erhalten – auch über die Mehrwertsteuer",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "ahv13"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-F0289AF02870:primary-source",
+      "created_at": "2026-12-01T10:13:08.378697+00:00",
+      "updated_at": "2026-12-01T10:13:08.378697+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-01T10:13:08.378697+00:00",
+          "action": "opened"
+        }
+      ]
+    },
+    "event:EV-6D84B4E5EA7D:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-6D84B4E5EA7D",
+      "title": "Über 4 Milliarden Franken – Die 13. AHV-Rente kommt: Was Pensionierte jetzt wissen müssen",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "ahv13"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-6D84B4E5EA7D:primary-source",
+      "created_at": "2026-12-01T10:13:08.378697+00:00",
+      "updated_at": "2026-12-01T10:13:08.378697+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-01T10:13:08.378697+00:00",
+          "action": "opened"
+        }
+      ]
+    },
+    "event:EV-2BC5682D3CE3-SF7DCD301:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-2BC5682D3CE3-SF7DCD301",
+      "title": "Auch Nationalrat will für Rüstungsausgaben Mehrwertsteuer erhöhen",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "ahv13"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-2BC5682D3CE3-SF7DCD301:primary-source",
+      "created_at": "2026-12-01T10:13:08.378697+00:00",
+      "updated_at": "2026-12-01T10:13:08.378697+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-01T10:13:08.378697+00:00",
+          "action": "opened"
+        }
+      ]
+    },
+    "event:EV-BA8A7CF62E17:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-BA8A7CF62E17",
+      "title": "Debatte übers Rentenalter – Wie viel länger müssten wir arbeiten, um die 13. AHV zu bezahlen?",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "ahv13"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-BA8A7CF62E17:primary-source",
+      "created_at": "2026-12-01T10:13:08.378697+00:00",
+      "updated_at": "2026-12-01T10:13:08.378697+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-01T10:13:08.378697+00:00",
+          "action": "opened"
+        }
+      ]
+    },
+    "event:EV-E2AD076C5F2F-SC7970DF7:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-E2AD076C5F2F-SC7970DF7",
+      "title": "Wintersession des Parlaments – Holzkühe im Ständeratssaal ++ Mehr MwSt für Rüstungsfinanzierung",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "ahv13"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-E2AD076C5F2F-SC7970DF7:primary-source",
+      "created_at": "2026-12-01T10:13:08.378697+00:00",
+      "updated_at": "2026-12-01T10:13:08.378697+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-01T10:13:08.378697+00:00",
+          "action": "opened"
+        }
+      ]
     }
   },
-  "open_count": 34,
-  "updated_at": "2026-11-30T19:51:25.485556+00:00"
+  "open_count": 40,
+  "updated_at": "2026-12-01T10:13:08.378697+00:00"
 }
