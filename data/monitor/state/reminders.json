@@ -1096,17 +1096,24 @@
       "reason": "Neue bestätigte Primärquelleninformation im Risikodossier.",
       "sources": [
         {
-          "source_id": "ch-efd",
-          "source_name": "EFD",
-          "title": "Mehr über «MWST: Publikationen zum Mehrwertsteuergesetz MWSTG»",
-          "url": "https://www.efd.admin.ch/de/newnsb/8Gj9QoVEcYoQ",
-          "fingerprint": "59a8e5358bf87fca282b9659702ca39083c7b587b2d375945b3ea7ed85bf0af9"
+          "source_id": "ch-parlament",
+          "source_name": "Schweizer Parlament",
+          "title": "SDA-MELDUNG Nationalrat will für Rüstungsausgaben Mehrwertsteuer erhöhen",
+          "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261201120514771194158159026_bsd096.aspx",
+          "fingerprint": "6b82c92447c13ae21d8e92044112119f678093d3b88ae889716a8fdeeef38897"
+        },
+        {
+          "source_id": "ch-parlament",
+          "source_name": "Schweizer Parlament",
+          "title": "SDA-MELDUNG Auch Nationalrat will für Rüstungsausgaben Mehrwertsteuer erhöhen",
+          "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261201105755881194158159026_bsd074.aspx",
+          "fingerprint": "42379290c47d979eba06d924e1f84b777b9535987162a69b75b47d5e8f09c274"
         }
       ],
       "auto_resolve": false,
       "reminder_id": "risk:ahv13:website-review",
       "created_at": "2026-10-27T20:45:56.056821+00:00",
-      "updated_at": "2026-11-13T09:05:38.972728+00:00",
+      "updated_at": "2026-12-02T03:33:40.745610+00:00",
       "status": "open",
       "history": [
         {
@@ -1154,7 +1161,7 @@
       "auto_resolve": false,
       "reminder_id": "procedure:eu-ch-package-2025-0162r-nle:oeil_interim:review",
       "created_at": "2026-10-27T20:45:56.056821+00:00",
-      "updated_at": "2026-12-01T10:13:08.378697+00:00",
+      "updated_at": "2026-12-02T03:33:40.745610+00:00",
       "status": "open",
       "history": [
         {
@@ -2075,7 +2082,7 @@
       "auto_resolve": false,
       "reminder_id": "procedure:eu-ch-package-2025-0162r-nle:oeil_consent:review",
       "created_at": "2026-11-11T08:18:33.037472+00:00",
-      "updated_at": "2026-12-01T10:13:08.378697+00:00",
+      "updated_at": "2026-12-02T03:33:40.745610+00:00",
       "status": "open",
       "history": [
         {
@@ -3028,8 +3035,29 @@
           "action": "opened"
         }
       ]
+    },
+    "event:EV-235B2ACF9CD2:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-235B2ACF9CD2",
+      "title": "Finanzierung der 13. AHV-Rente – BSV-Chefin: «Bis 2030 muss eine Lösung greifen",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "ahv13"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-235B2ACF9CD2:primary-source",
+      "created_at": "2026-12-02T03:33:40.745610+00:00",
+      "updated_at": "2026-12-02T03:33:40.745610+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-02T03:33:40.745610+00:00",
+          "action": "opened"
+        }
+      ]
     }
   },
-  "open_count": 40,
-  "updated_at": "2026-12-01T10:13:08.378697+00:00"
+  "open_count": 41,
+  "updated_at": "2026-12-02T03:33:40.745610+00:00"
 }
