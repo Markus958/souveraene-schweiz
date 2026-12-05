@@ -2,6 +2,34 @@
   "schema_version": 3,
   "reports": [
     {
+      "date": "2026-12-05",
+      "path": "2026-12-05.json",
+      "status": "success_with_warnings",
+      "run_reliability": "incomplete",
+      "news_count": 1,
+      "news_candidates_count": 1,
+      "risk_changes": 2,
+      "risk_incomplete": 0,
+      "procedure_changes": 2,
+      "generated_at": "2026-12-05T16:59:57.718886+01:00",
+      "procedure_count": 2,
+      "risk_count": 2,
+      "hit_count": 5,
+      "runs": [
+        {
+          "generated_at": "2026-12-05T16:59:57.718886+01:00",
+          "path": "runs/2026-12-05/2026-12-05T165957718886.json",
+          "status": "success_with_warnings",
+          "run_reliability": "incomplete",
+          "news_count": 1,
+          "procedure_count": 2,
+          "risk_count": 2,
+          "hit_count": 5,
+          "news_candidates_count": 1
+        }
+      ]
+    },
+    {
       "date": "2026-12-04",
       "path": "2026-12-04.json",
       "status": "success_with_warnings",
@@ -1068,119 +1096,7 @@
       "generated_at": "2026-11-04T23:14:06.094775+01:00",
       "procedure_count": 1,
       "risk_count": 0,
-      "hit_count": 2,
-      "runs": [
-        {
-          "generated_at": "2026-11-04T23:14:06.094775+01:00",
-          "path": "runs/2026-11-04/2026-11-04T231406094775.json",
-          "status": "success",
-          "run_reliability": "complete",
-          "news_count": 1,
-          "procedure_count": 1,
-          "risk_count": 0,
-          "hit_count": 2,
-          "news_candidates_count": 3
-        },
-        {
-          "generated_at": "2026-11-04T19:15:50.802754+01:00",
-          "path": "runs/2026-11-04/2026-11-04T191550802754.json",
-          "status": "success",
-          "run_reliability": "complete",
-          "news_count": 0,
-          "procedure_count": 1,
-          "risk_count": 0,
-          "hit_count": 1,
-          "news_candidates_count": 3
-        },
-        {
-          "generated_at": "2026-11-04T19:06:41.044285+01:00",
-          "path": "runs/2026-11-04/2026-11-04T190641044285.json",
-          "status": "success",
-          "run_reliability": "complete",
-          "news_count": 9,
-          "procedure_count": 1,
-          "risk_count": 0,
-          "hit_count": 10,
-          "news_candidates_count": 3
-        },
-        {
-          "generated_at": "2026-11-04T16:30:42.112871+01:00",
-          "path": "runs/2026-11-04/2026-11-04T163042112871.json",
-          "status": "success_with_warnings",
-          "run_reliability": "incomplete",
-          "news_count": 5,
-          "procedure_count": 1,
-          "risk_count": 0,
-          "hit_count": 6,
-          "news_candidates_count": 4
-        },
-        {
-          "generated_at": "2026-11-04T16:23:54.205902+01:00",
-          "path": "runs/2026-11-04/2026-11-04T162354205902.json",
-          "status": "success_with_warnings",
-          "run_reliability": "incomplete",
-          "news_count": 5,
-          "procedure_count": 1,
-          "risk_count": 0,
-          "hit_count": 6,
-          "news_candidates_count": 4
-        },
-        {
-          "generated_at": "2026-11-04T15:34:28.034682+01:00",
-          "path": "runs/2026-11-04/2026-11-04T153428034682.json",
-          "status": "success",
-          "run_reliability": "complete",
-          "news_count": 2,
-          "procedure_count": 1,
-          "risk_count": 0,
-          "hit_count": 3,
-          "news_candidates_count": 4
-        },
-        {
-          "generated_at": "2026-11-04T15:01:31.787685+01:00",
-          "path": "runs/2026-11-04/2026-11-04T150131787685.json",
-          "status": "success",
-          "run_reliability": "complete",
-          "news_count": 1,
-          "procedure_count": 1,
-          "risk_count": 1,
-          "hit_count": 3,
-          "news_candidates_count": 3
-        },
-        {
-          "generated_at": "2026-11-04T14:34:32.126079+01:00",
-          "path": "runs/2026-11-04/2026-11-04T143432126079.json",
-          "status": "success",
-          "run_reliability": "complete",
-          "news_count": 8,
-          "procedure_count": 1,
-          "risk_count": 1,
-          "hit_count": 10,
-          "news_candidates_count": 3
-        },
-        {
-          "generated_at": "2026-11-04T09:44:00.784386+01:00",
-          "path": "runs/2026-11-04/2026-11-04T094400784386.json",
-          "status": "success",
-          "run_reliability": "complete",
-          "news_count": 4,
-          "procedure_count": 1,
-          "risk_count": 0,
-          "hit_count": 5,
-          "news_candidates_count": 1
-        },
-        {
-          "generated_at": "2026-11-04T01:56:36.504858+01:00",
-          "path": "runs/2026-11-04/2026-11-04T015636504858.json",
-          "status": "success",
-          "run_reliability": "complete",
-          "news_count": 1,
-          "procedure_count": 1,
-          "risk_count": 1,
-          "hit_count": 3,
-          "news_candidates_count": 1
-        }
-      ]
+      "hit_count": 2
     },
     {
       "date": "2026-11-03",
@@ -1514,5 +1430,5 @@
       "procedure_changes": 0
     }
   ],
-  "updated_at": "2026-12-04T21:45:31.821405+01:00"
+  "updated_at": "2026-12-05T17:00:09.015059+01:00"
 }

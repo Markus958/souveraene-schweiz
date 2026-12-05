@@ -1161,7 +1161,7 @@
       "auto_resolve": false,
       "reminder_id": "procedure:eu-ch-package-2025-0162r-nle:oeil_interim:review",
       "created_at": "2026-10-27T20:45:56.056821+00:00",
-      "updated_at": "2026-12-04T20:42:46.502769+00:00",
+      "updated_at": "2026-12-05T15:59:57.714570+00:00",
       "status": "open",
       "history": [
         {
@@ -1223,7 +1223,7 @@
       "auto_resolve": false,
       "reminder_id": "risk:ubs:website-review",
       "created_at": "2026-10-27T22:42:53.213773+00:00",
-      "updated_at": "2026-12-04T20:42:46.502769+00:00",
+      "updated_at": "2026-12-05T15:59:57.714570+00:00",
       "status": "open",
       "history": [
         {
@@ -1287,7 +1287,7 @@
       "auto_resolve": false,
       "reminder_id": "risk:patriot:website-review",
       "created_at": "2026-10-29T00:26:54.954314+00:00",
-      "updated_at": "2026-12-04T20:42:46.502769+00:00",
+      "updated_at": "2026-12-05T15:59:57.714570+00:00",
       "status": "open",
       "history": [
         {
@@ -2075,7 +2075,7 @@
       "auto_resolve": false,
       "reminder_id": "procedure:eu-ch-package-2025-0162r-nle:oeil_consent:review",
       "created_at": "2026-11-11T08:18:33.037472+00:00",
-      "updated_at": "2026-12-04T20:42:46.502769+00:00",
+      "updated_at": "2026-12-05T15:59:57.714570+00:00",
       "status": "open",
       "history": [
         {
@@ -3175,8 +3175,50 @@
           "action": "opened"
         }
       ]
+    },
+    "event:EV-AA94C31EC500:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-AA94C31EC500",
+      "title": "Erstmalige Auszahlung – 13. AHV: Was tun mit dem unverhofften Geldsegen?",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "ahv13"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-AA94C31EC500:primary-source",
+      "created_at": "2026-12-05T15:59:57.714570+00:00",
+      "updated_at": "2026-12-05T15:59:57.714570+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-05T15:59:57.714570+00:00",
+          "action": "opened"
+        }
+      ]
+    },
+    "event:EV-A732BE255204-S7D28DFDB:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-A732BE255204-S7D28DFDB",
+      "title": "Finma eröffnet angeblich Untersuchung gegen Bank Vontobel",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "ubs"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-A732BE255204-S7D28DFDB:primary-source",
+      "created_at": "2026-12-05T15:59:57.714570+00:00",
+      "updated_at": "2026-12-05T15:59:57.714570+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-05T15:59:57.714570+00:00",
+          "action": "opened"
+        }
+      ]
     }
   },
-  "open_count": 47,
-  "updated_at": "2026-12-04T20:42:46.502769+00:00"
+  "open_count": 49,
+  "updated_at": "2026-12-05T15:59:57.714570+00:00"
 }
