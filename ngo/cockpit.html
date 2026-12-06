@@ -96,6 +96,126 @@
 
   <hr class="divider" />
 
+  <!-- Klima-Allianz: begrenzte Live-Abfragen, kein Datenexport -->
+  <details class="klima-allianz-panel" id="klima-allianz">
+    <summary>Klima-Allianz Schweiz: Verbindungen und Quellenlistungen</summary>
+    <div class="klima-allianz-body">
+      <p id="klima-stand" role="status">Die Zahlen werden aus der Datenbank geladen, sobald du diese Ansicht öffnest.</p>
+      <p>Eine direkte Verbindung ist nicht automatisch eine Mitgliedschaft. Eine Quellenlistung dokumentiert die Nennung in der Allianz-Übersicht und zählt nicht als direkte Verbindung.
+        <a href="https://www.klima-allianz.ch/mitglieder/" rel="noopener noreferrer">Allianz-Übersicht</a>
+      </p>
+      <form id="klima-suche">
+        <label for="klima-suchwort">Organisation oder Listung suchen</label>
+        <input id="klima-suchwort" type="search" minlength="3" maxlength="72" autocomplete="off" required />
+        <button type="submit">Suchen</button>
+      </form>
+      <p id="klima-suchstatus" role="status"></p>
+      <div id="klima-treffer"></div>
+    </div>
+  </details>
+  <style>
+    .klima-allianz-panel{max-width:1100px;margin:.2rem auto .9rem;padding:0 5vw}
+    .klima-allianz-panel summary{padding:.55rem .8rem;background:#f4f7f9;border:1px solid #b8c6d0;border-radius:.35rem;font-weight:650;color:#173d5a;cursor:pointer}
+    .klima-allianz-body{padding:.7rem .8rem 0;font-size:.9rem}
+    .klima-allianz-body a{text-decoration:underline;color:#1a3f6e}
+    #klima-stand{font-weight:650;margin-bottom:.3rem}
+    #klima-suche{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0;align-items:center}
+    #klima-suchwort{border:1px solid #657586;padding:.23rem .45rem;border-radius:.25rem;min-width:10rem;flex:1;max-width:26rem}
+    #klima-suche button{background:#1a3f6e;color:white;padding:.25rem .7rem;border-radius:.3rem}
+    #klima-treffer h2{font-weight:650;margin-top:.5rem}
+    #klima-treffer ul{list-style:disc;padding-left:1.15rem}
+  </style>
+  <script>
+    (() => {
+      'use strict';
+      const panel = document.getElementById('klima-allianz');
+      const summary = document.getElementById('klima-stand');
+      const form = document.getElementById('klima-suche');
+      const field = document.getElementById('klima-suchwort');
+      const status = document.getElementById('klima-suchstatus');
+      const results = document.getElementById('klima-treffer');
+      const api = 'https://raspireto.tail0f8191.ts.net:10000/private/v3/klima-allianz/';
+      const messages = {
+        rate: 'Zu viele Anfragen. Bitte versuche es nach einer Minute nochmals.',
+        unavailable: 'Die Klima-Allianz-Daten sind gerade nicht abrufbar.'
+      };
+      const formatter = new Intl.NumberFormat('de-CH');
+      let state = 'idle';
+      let current = null;
+      async function read(path, signal) {
+        const response = await fetch(api + path, {
+          credentials: 'include', cache: 'no-store', headers: {Accept: 'application/json'}, signal
+        });
+        if (response.status === 429) throw new Error('rate');
+        if (!response.ok) throw new Error('unavailable');
+        return response.json();
+      }
+      async function loadSummary() {
+        if (!panel.open || state === 'loading' || state === 'loaded') return;
+        state = 'loading';
+        summary.textContent = 'Zahlen werden geladen …';
+        try {
+          const x = await read('summary');
+          const counts = [x.direkte_verbindungen, x.mitgliedschaft_bestaetigt, x.quellenlistungen];
+          if (!counts.every(n => Number.isSafeInteger(n) && n >= 0) || counts[1] > counts[0]) throw new Error('unavailable');
+          summary.textContent = formatter.format(counts[0]) + ' direkte Verbindungen (' +
+            formatter.format(counts[1]) + ' davon mit bestätigter Mitgliedschaft) und ' +
+            formatter.format(counts[2]) + ' Quellenlistungen.';
+          state = 'loaded';
+        } catch (error) {
+          state = 'idle';
+          summary.textContent = messages[error.message] || messages.unavailable;
+        }
+      }
+      function section(title, rows, direct) {
+        if (!rows.length) return;
+        const heading = document.createElement('h2');
+        heading.textContent = title;
+        const list = document.createElement('ul');
+        for (const row of rows) {
+          const li = document.createElement('li');
+          li.textContent = row.name + (direct
+            ? row.art === 'mitgliedschaft' ? ' (Mitgliedschaft bestätigt)' : ' (Art der Verbindung offen)'
+            : '');
+          list.append(li);
+        }
+        results.append(heading, list);
+      }
+      panel.addEventListener('toggle', loadSummary);
+      if (location.hash === '#klima-allianz') { panel.open = true; loadSummary(); }
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const term = field.value.normalize('NFC').trim();
+        if (current) { current.abort(); current = null; }
+        results.replaceChildren();
+        if (!/[\p{L}\p{N}]{3}/u.test(term) || !/^[\p{L}\p{N} .,&+'’()\/–-]{3,72}$/u.test(term)) {
+          status.textContent = 'Bitte gib mindestens drei aufeinanderfolgende Buchstaben oder Ziffern ein.';
+          return;
+        }
+        const request = current = new AbortController();
+        status.textContent = 'Suche läuft …';
+        try {
+          const data = await read('search?' + new URLSearchParams({suche: term}), request.signal);
+          if (current !== request) return;
+          const rows = data.treffer;
+          if (!Array.isArray(rows) || rows.length > 8 || rows.some(row => !row || typeof row.name !== 'string' ||
+              !['mitgliedschaft', 'direkt', 'quellenlistung'].includes(row.art))) throw new Error('unavailable');
+          section('Direkte Verbindungen', rows.filter(row => row.art !== 'quellenlistung'), true);
+          section('Nur in der Quelle gelistet', rows.filter(row => row.art === 'quellenlistung'), false);
+          status.textContent = !rows.length ? 'Keine passenden Einträge.' : data.abgeschnitten
+            ? 'Erste acht Treffer. Mit einem genaueren Suchbegriff kannst du die Auswahl eingrenzen.'
+            : rows.length === 1 ? 'Ein Treffer.' : rows.length + ' Treffer.';
+        } catch (error) {
+          if (current !== request || error.name === 'AbortError') return;
+          status.textContent = messages[error.message] || messages.unavailable;
+        } finally {
+          if (current === request) current = null;
+        }
+      });
+    })();
+  </script>
+
+
   <!-- TEST-FEEDBACK-BUTTON START
        Nur fuer die Testphase. Der Block ist bewusst vollstaendig
        eigenstaendig: eigene Klasse, eigene Styles, kein JavaScript, keine
