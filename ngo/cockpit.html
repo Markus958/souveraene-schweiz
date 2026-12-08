@@ -87,7 +87,7 @@
   </header>
 
   <div class="vorschau-banner">
-    <p><strong>Interne Vorschau.</strong> Nicht veröffentlicht, nicht verlinkt, für Suchmaschinen gesperrt — aber ohne Zugriffsschutz: Wer die Adresse kennt, kann sie aufrufen.</p>
+    <p><strong>Interne Vorschau.</strong> Nicht veröffentlicht, nicht verlinkt, für Suchmaschinen gesperrt — Die Suche ist zugänglich; Details sind nur für eingeladene Testpersonen verfügbar.</p>
   </div>
 
   <div class="page-hero page-hero--knapp">
@@ -126,6 +126,16 @@
 
     <main class="nv nn ck c2" id="c2"
           data-api-basis="https://raspireto.tail0f8191.ts.net:10000">
+
+    <section id="ngo-pilot" hidden aria-label="Zugang zu Detailansichten" data-api-basis="https://raspireto.tail0f8191.ts.net:10000" style="padding:.75rem;margin-bottom:.75rem;border:1px solid #ccc;border-radius:.4rem">
+      <p role="status">Die Suche ist frei zugänglich. Die Detailansichten sind für eingeladene Testpersonen.</p>
+      <button type="button" class="c2-knopf" data-send hidden>Code per E-Mail anfordern</button>
+      <form hidden>
+        <label>Anmeldecode <input type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required /></label>
+        <button type="submit" class="c2-knopf">Anmelden</button>
+      </form>
+      <button type="button" class="c2-knopf" data-logout hidden>Abmelden</button>
+    </section>
 
     <div id="c2Fehler" hidden></div>
 
@@ -451,6 +461,8 @@
        am Dateiende. -->
   <script src="../assets/ngo/ngo-api-client.js?v=20261125a"></script>
   <script src="../assets/ngo/ngo-cockpit-api.js?v=20261125a"></script>
+
+  <script src="../assets/ngo/ngo-pilot.js?v=1"></script>
 
   <!-- GoatCounter: fester Seitenpfad; keine Suchparameter oder Ereignisse. -->
   <script>

@@ -69,7 +69,13 @@
       status.textContent = (data.abgeschnitten ? 'Begrenzter Ausschnitt aus höchstens ' + data.limit + ' Beziehungen. ' : '') +
         (data.nodes.length ? 'Direkt erfasste Beziehungen. ' + kurz : 'Keine passenden Gegenstellen in dieser Ansicht.') +
         (data.ohneGegenstelle ? ' Verbindungen ohne zugeordnete Person werden hier nicht gezeigt.' : '');
-    }).catch(() => {
-      status.textContent = 'Die begrenzte Einzelansicht ist nicht verfügbar. Bitte zurück zum Cockpit.';
+    }).catch(error => {
+      if (error.status === 401) {
+        status.textContent = 'Für diese Detailansicht brauchst du eine persönliche Einladung. Öffne den Link aus deiner E-Mail.';
+      } else if (error.status === 429) {
+        status.textContent = 'Ein Abruflimit wurde erreicht. Bereits heute betrachtete Details zählen nicht erneut zum Tageslimit.';
+      } else {
+        status.textContent = 'Die begrenzte Einzelansicht ist nicht verfügbar. Bitte zurück zum Cockpit.';
+      }
     }).finally(() => clearTimeout(timeout));
 })(typeof window !== 'undefined' ? window : null);
