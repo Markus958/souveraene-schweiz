@@ -2,15 +2,785 @@
   "schema_version": 9,
   "date": "2026-12-08",
   "weekday": "Dienstag",
-  "generated_at": "2026-12-08T09:09:49.364171+01:00",
+  "generated_at": "2026-12-08T20:07:43.650081+01:00",
   "status": "success_with_warnings",
   "run_reliability": "incomplete",
   "news": [
     {
-      "event_id": "EV-B38A838650F7",
+      "event_id": "EV-3EF07C5C506F",
       "weekday": "Dienstag",
       "date": "2026-12-08",
       "status": "Neu",
+      "source_stage": null,
+      "headline": "SDA-MELDUNG Räte streiten weiter um Rüstungsfonds",
+      "summary": "(sda) Der Nationalrat will die Schaffung des geplanten Rüstungsfonds weiterhin von der Erhöhung der Mehrwertsteuer abhängig machen. Volk und Stände müssten dieser damit zustimmen. Die grosse Kammer stellt sich gegen den Ständerat. Dieser möchte den Fonds schon 2027 starten lassen.",
+      "why_important": "Mehrwertsteuer · Nationalrat · Ständerat",
+      "post_approach": "(sda) Der Nationalrat will die Schaffung des geplanten Rüstungsfonds weiterhin von der Erhöhung der Mehrwertsteuer abhängig machen. Volk und Stände müssten dieser damit zustimmen. Die grosse Kammer stellt sich gegen den Ständerat. Dieser möchte den Fonds schon 2027 starten lassen. Der Monitor erfasst dazu 2 getrennte Quellen. Den Post auf Mehrwertsteuer · Nationalrat zuspitzen und den konkreten politischen Konflikt bzw. die Folge für die Schweiz herausarbeiten.",
+      "source_display": "Schweizer Parlament",
+      "section": null,
+      "page": null,
+      "relevance_factors": [
+        "Mehrwertsteuer",
+        "Nationalrat",
+        "Ständerat"
+      ],
+      "post_potential": 10,
+      "post_potential_exact": null,
+      "selected": true,
+      "source": {
+        "id": "ch-parlament",
+        "name": "Schweizer Parlament",
+        "title": "SDA-MELDUNG Räte streiten weiter um Rüstungsfonds",
+        "subtitle": "(sda) Der Nationalrat will die Schaffung des geplanten Rüstungsfonds weiterhin von der Erhöhung der Mehrwertsteuer abhängig machen. Volk und Stände müssten dieser damit zustimmen. Die grosse Kammer stellt sich gegen den Ständerat. Dieser möchte den Fonds schon 2027 starten lassen.",
+        "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261208105242175194158159026_bsd062.aspx",
+        "priority": "P1",
+        "class": "A",
+        "role": null,
+        "stage": null,
+        "page": null,
+        "article_facts": {},
+        "original_source": {
+          "id": "ch-parlament",
+          "name": "Schweizer Parlament",
+          "domain": "parlament.ch",
+          "class": "A",
+          "priority": "P1",
+          "source_type": "amtliche_primaerquelle",
+          "reliably_identified": true,
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "unique_configured_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          }
+        },
+        "original_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208105242175194158159026_bsd062.aspx",
+        "discovery_channels": [
+          {
+            "id": "rss",
+            "source_id": "ch-parlament",
+            "discovered_at": "2026-12-08T18:58:14.428987+00:00"
+          }
+        ],
+        "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+        "canonical_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208105242175194158159026_bsd062.aspx",
+        "published_at": "2026-12-08T08:52:39+00:00",
+        "updated_at": null,
+        "source_type": "amtliche_primaerquelle",
+        "source_confidence": {
+          "level": "high",
+          "score": 90,
+          "basis": "unique_configured_domain"
+        },
+        "source_usage": {
+          "independent_factcheck_eligible": true,
+          "legal_claim_preferred": false,
+          "note": null
+        },
+        "publication_date_status": "known",
+        "newsletter_sent_at": null,
+        "received_at": null
+      },
+      "sources": [
+        {
+          "id": "ch-parlament",
+          "name": "Schweizer Parlament",
+          "title": "SDA-MELDUNG Räte streiten weiter um Rüstungsfonds",
+          "subtitle": "(sda) Der Nationalrat will die Schaffung des geplanten Rüstungsfonds weiterhin von der Erhöhung der Mehrwertsteuer abhängig machen. Volk und Stände müssten dieser damit zustimmen. Die grosse Kammer stellt sich gegen den Ständerat. Dieser möchte den Fonds schon 2027 starten lassen.",
+          "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261208105242175194158159026_bsd062.aspx",
+          "priority": "P1",
+          "class": "A",
+          "role": null,
+          "stage": null,
+          "page": null,
+          "article_facts": {},
+          "original_source": {
+            "id": "ch-parlament",
+            "name": "Schweizer Parlament",
+            "domain": "parlament.ch",
+            "class": "A",
+            "priority": "P1",
+            "source_type": "amtliche_primaerquelle",
+            "reliably_identified": true,
+            "source_confidence": {
+              "level": "high",
+              "score": 90,
+              "basis": "unique_configured_domain"
+            },
+            "source_usage": {
+              "independent_factcheck_eligible": true,
+              "legal_claim_preferred": false,
+              "note": null
+            }
+          },
+          "original_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208105242175194158159026_bsd062.aspx",
+          "discovery_channels": [
+            {
+              "id": "rss",
+              "source_id": "ch-parlament",
+              "discovered_at": "2026-12-08T18:58:14.428987+00:00"
+            }
+          ],
+          "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+          "canonical_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208105242175194158159026_bsd062.aspx",
+          "published_at": "2026-12-08T08:52:39+00:00",
+          "updated_at": null,
+          "source_type": "amtliche_primaerquelle",
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "unique_configured_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          },
+          "publication_date_status": "known",
+          "newsletter_sent_at": null,
+          "received_at": null
+        },
+        {
+          "id": "ch-parlament",
+          "name": "Schweizer Parlament",
+          "title": "SDA-MELDUNG Räte streiten weiter um Rüstungsfonds",
+          "subtitle": "(sda) National- und Ständerat streiten weiterhin um die Bedingungen für den geplanten Rüstungsfonds. Die grosse Kammer will die Schaffung des Fonds weiterhin von der Erhöhung der Mehrwertsteuer abhängig machen.",
+          "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261208101123243194158159026_bsd049.aspx",
+          "priority": "P1",
+          "class": "A",
+          "role": null,
+          "stage": null,
+          "page": null,
+          "article_facts": {},
+          "original_source": {
+            "id": "ch-parlament",
+            "name": "Schweizer Parlament",
+            "domain": "parlament.ch",
+            "class": "A",
+            "priority": "P1",
+            "source_type": "amtliche_primaerquelle",
+            "reliably_identified": true,
+            "source_confidence": {
+              "level": "high",
+              "score": 90,
+              "basis": "unique_configured_domain"
+            },
+            "source_usage": {
+              "independent_factcheck_eligible": true,
+              "legal_claim_preferred": false,
+              "note": null
+            }
+          },
+          "original_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208101123243194158159026_bsd049.aspx",
+          "discovery_channels": [
+            {
+              "id": "rss",
+              "source_id": "ch-parlament",
+              "discovered_at": "2026-12-08T18:58:14.428987+00:00"
+            }
+          ],
+          "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+          "canonical_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208101123243194158159026_bsd049.aspx",
+          "published_at": "2026-12-08T08:11:19+00:00",
+          "updated_at": null,
+          "source_type": "amtliche_primaerquelle",
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "unique_configured_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          },
+          "publication_date_status": "known",
+          "newsletter_sent_at": null,
+          "received_at": null
+        }
+      ],
+      "risk_dossiers": [],
+      "article_detail": {
+        "summary": "(sda) Der Nationalrat will die Schaffung des geplanten Rüstungsfonds weiterhin von der Erhöhung der Mehrwertsteuer abhängig machen. Volk und Stände müssten dieser damit zustimmen. Die grosse Kammer stellt sich gegen den Ständerat. Dieser möchte den Fonds schon 2027 starten lassen.",
+        "topics": [
+          "Mehrwertsteuer",
+          "Nationalrat",
+          "Ständerat"
+        ],
+        "figures": [],
+        "relevance": "Mehrwertsteuer · Nationalrat · Ständerat",
+        "basis": "Titel, Untertitel und strukturierte Monitorsignale",
+        "section": null,
+        "author": null,
+        "page_end": null,
+        "raw_scores": null,
+        "rationale": null,
+        "political_angle": null,
+        "risk_note": null,
+        "primary_sources": []
+      },
+      "published_at": "2026-12-08T08:11:19+00:00",
+      "updated_at": null,
+      "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+      "published_date": "2026-12-08",
+      "date_source": "structured_feed_or_api",
+      "updated_date": null,
+      "freshness_basis": "published_today",
+      "relevance_score": 9,
+      "novelty_score": 8,
+      "quality_score": 8.6,
+      "quality_reasons": [
+        "core-topic:mehrwertsteuer",
+        "supporting-topic:nationalrat,ständerat",
+        "primary-source",
+        "new-action:stellt sich gegen",
+        "published-today",
+        "multi-source",
+        "guard:primary-source-promoted"
+      ],
+      "quality_qualified": true
+    },
+    {
+      "event_id": "EV-3FD8389F338B",
+      "weekday": "Dienstag",
+      "date": "2026-12-08",
+      "status": "Neu",
+      "source_stage": null,
+      "headline": "Stimmen aus der Community – «dialog»-Community lehnt höhere Mehrwertsteuer für Armee ab",
+      "summary": "Fast 80 Prozent der «dialog»-Community sind gegen eine Mehrwertsteuererhöhung für die Armee und fordern andere Lösungen.",
+      "why_important": "Mehrwertsteuer · Armee/Finanzierung",
+      "post_approach": "Fast 80 Prozent der «dialog»-Community sind gegen eine Mehrwertsteuererhöhung für die Armee und fordern andere Lösungen. Den Post auf Mehrwertsteuer · Armee/Finanzierung zuspitzen und den konkreten politischen Konflikt bzw. die Folge für die Schweiz herausarbeiten.",
+      "source_display": "SRF",
+      "section": null,
+      "page": null,
+      "relevance_factors": [
+        "Mehrwertsteuer",
+        "Armee/Finanzierung"
+      ],
+      "post_potential": 10,
+      "post_potential_exact": null,
+      "selected": true,
+      "source": {
+        "id": "srf-latest",
+        "name": "SRF – Das Neueste",
+        "title": "Stimmen aus der Community – «dialog»-Community lehnt höhere Mehrwertsteuer für Armee ab",
+        "subtitle": "Fast 80 Prozent der «dialog»-Community sind gegen eine Mehrwertsteuererhöhung für die Armee und fordern andere Lösungen.",
+        "url": "https://www.srf.ch/news/dialog/stimmen-aus-der-community-dialog-community-lehnt-hoehere-mehrwertsteuer-fuer-armee-ab",
+        "priority": "M2",
+        "class": "C",
+        "role": null,
+        "stage": null,
+        "page": null,
+        "article_facts": {},
+        "original_source": {
+          "id": "srf-latest",
+          "name": "SRF – Das Neueste",
+          "domain": "srf.ch",
+          "class": "C",
+          "priority": "M2",
+          "source_type": "medienbericht",
+          "reliably_identified": true,
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "configured_source_and_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          }
+        },
+        "original_url": "https://srf.ch/news/dialog/stimmen-aus-der-community-dialog-community-lehnt-hoehere-mehrwertsteuer-fuer-armee-ab",
+        "discovery_channels": [
+          {
+            "id": "rss",
+            "source_id": "srf-latest",
+            "discovered_at": "2026-12-08T18:58:41.444045+00:00"
+          }
+        ],
+        "discovered_at": "2026-12-08T18:58:41.444045+00:00",
+        "canonical_url": "https://srf.ch/news/dialog/stimmen-aus-der-community-dialog-community-lehnt-hoehere-mehrwertsteuer-fuer-armee-ab",
+        "published_at": "2026-12-08T17:48:34+00:00",
+        "updated_at": null,
+        "source_type": "medienbericht",
+        "source_confidence": {
+          "level": "high",
+          "score": 90,
+          "basis": "configured_source_and_domain"
+        },
+        "source_usage": {
+          "independent_factcheck_eligible": true,
+          "legal_claim_preferred": false,
+          "note": null
+        },
+        "publication_date_status": "known",
+        "newsletter_sent_at": null,
+        "received_at": null
+      },
+      "sources": [
+        {
+          "id": "srf-latest",
+          "name": "SRF – Das Neueste",
+          "title": "Stimmen aus der Community – «dialog»-Community lehnt höhere Mehrwertsteuer für Armee ab",
+          "subtitle": "Fast 80 Prozent der «dialog»-Community sind gegen eine Mehrwertsteuererhöhung für die Armee und fordern andere Lösungen.",
+          "url": "https://www.srf.ch/news/dialog/stimmen-aus-der-community-dialog-community-lehnt-hoehere-mehrwertsteuer-fuer-armee-ab",
+          "priority": "M2",
+          "class": "C",
+          "role": null,
+          "stage": null,
+          "page": null,
+          "article_facts": {},
+          "original_source": {
+            "id": "srf-latest",
+            "name": "SRF – Das Neueste",
+            "domain": "srf.ch",
+            "class": "C",
+            "priority": "M2",
+            "source_type": "medienbericht",
+            "reliably_identified": true,
+            "source_confidence": {
+              "level": "high",
+              "score": 90,
+              "basis": "configured_source_and_domain"
+            },
+            "source_usage": {
+              "independent_factcheck_eligible": true,
+              "legal_claim_preferred": false,
+              "note": null
+            }
+          },
+          "original_url": "https://srf.ch/news/dialog/stimmen-aus-der-community-dialog-community-lehnt-hoehere-mehrwertsteuer-fuer-armee-ab",
+          "discovery_channels": [
+            {
+              "id": "rss",
+              "source_id": "srf-latest",
+              "discovered_at": "2026-12-08T18:58:41.444045+00:00"
+            }
+          ],
+          "discovered_at": "2026-12-08T18:58:41.444045+00:00",
+          "canonical_url": "https://srf.ch/news/dialog/stimmen-aus-der-community-dialog-community-lehnt-hoehere-mehrwertsteuer-fuer-armee-ab",
+          "published_at": "2026-12-08T17:48:34+00:00",
+          "updated_at": null,
+          "source_type": "medienbericht",
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "configured_source_and_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          },
+          "publication_date_status": "known",
+          "newsletter_sent_at": null,
+          "received_at": null
+        }
+      ],
+      "risk_dossiers": [
+        "ahv13"
+      ],
+      "article_detail": {
+        "summary": "Fast 80 Prozent der «dialog»-Community sind gegen eine Mehrwertsteuererhöhung für die Armee und fordern andere Lösungen.",
+        "topics": [
+          "Mehrwertsteuer",
+          "Armee/Finanzierung"
+        ],
+        "figures": [],
+        "relevance": "Mehrwertsteuer · Armee/Finanzierung",
+        "basis": "Titel, Untertitel und strukturierte Monitorsignale",
+        "section": null,
+        "author": null,
+        "page_end": null,
+        "raw_scores": null,
+        "rationale": null,
+        "political_angle": null,
+        "risk_note": null,
+        "primary_sources": []
+      },
+      "published_at": "2026-12-08T17:48:34+00:00",
+      "updated_at": null,
+      "discovered_at": "2026-12-08T18:58:41.444045+00:00",
+      "published_date": "2026-12-08",
+      "date_source": "structured_feed_or_api",
+      "updated_date": null,
+      "freshness_basis": "published_today",
+      "relevance_score": 10,
+      "novelty_score": 6,
+      "quality_score": 8.4,
+      "quality_reasons": [
+        "core-topic:mehrwertsteuer,steuererhöhung",
+        "supporting-topic:armee,finanzierung",
+        "risk-dossier:ahv13",
+        "new-figure",
+        "published-today"
+      ],
+      "quality_qualified": true
+    },
+    {
+      "event_id": "EV-CD93E7F77C0F",
+      "weekday": "Dienstag",
+      "date": "2026-12-08",
+      "status": "Neu",
+      "source_stage": null,
+      "headline": "SDA-MELDUNG Ständerat befürwortet Kürzung beim SRG-Auslandsangebot",
+      "summary": "(sda) Für das SRG-Auslandsangebot soll im nächsten Jahr weniger Geld zur Verfügung stehen. Der Ständerat wollte in der Budgetberatung am Dienstag bei den vom Bundesrat beantragten 16 Millionen Franken bleiben.",
+      "why_important": "Bundesrat · Ständerat",
+      "post_approach": "(sda) Für das SRG-Auslandsangebot soll im nächsten Jahr weniger Geld zur Verfügung stehen. Der Ständerat wollte in der Budgetberatung am Dienstag bei den vom Bundesrat beantragten 16 Millionen Franken bleiben. Den Post auf Bundesrat · Ständerat zuspitzen und den konkreten politischen Konflikt bzw. die Folge für die Schweiz herausarbeiten.",
+      "source_display": "Schweizer Parlament",
+      "section": null,
+      "page": null,
+      "relevance_factors": [
+        "Bundesrat",
+        "Ständerat"
+      ],
+      "post_potential": 10,
+      "post_potential_exact": null,
+      "selected": true,
+      "source": {
+        "id": "ch-parlament",
+        "name": "Schweizer Parlament",
+        "title": "SDA-MELDUNG Ständerat befürwortet Kürzung beim SRG-Auslandsangebot",
+        "subtitle": "(sda) Für das SRG-Auslandsangebot soll im nächsten Jahr weniger Geld zur Verfügung stehen. Der Ständerat wollte in der Budgetberatung am Dienstag bei den vom Bundesrat beantragten 16 Millionen Franken bleiben.",
+        "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261208121057176194158159026_bsd077.aspx",
+        "priority": "P1",
+        "class": "A",
+        "role": null,
+        "stage": null,
+        "page": null,
+        "article_facts": {},
+        "original_source": {
+          "id": "ch-parlament",
+          "name": "Schweizer Parlament",
+          "domain": "parlament.ch",
+          "class": "A",
+          "priority": "P1",
+          "source_type": "amtliche_primaerquelle",
+          "reliably_identified": true,
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "unique_configured_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          }
+        },
+        "original_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208121057176194158159026_bsd077.aspx",
+        "discovery_channels": [
+          {
+            "id": "rss",
+            "source_id": "ch-parlament",
+            "discovered_at": "2026-12-08T18:58:14.428987+00:00"
+          }
+        ],
+        "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+        "canonical_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208121057176194158159026_bsd077.aspx",
+        "published_at": "2026-12-08T10:10:48+00:00",
+        "updated_at": null,
+        "source_type": "amtliche_primaerquelle",
+        "source_confidence": {
+          "level": "high",
+          "score": 90,
+          "basis": "unique_configured_domain"
+        },
+        "source_usage": {
+          "independent_factcheck_eligible": true,
+          "legal_claim_preferred": false,
+          "note": null
+        },
+        "publication_date_status": "known",
+        "newsletter_sent_at": null,
+        "received_at": null
+      },
+      "sources": [
+        {
+          "id": "ch-parlament",
+          "name": "Schweizer Parlament",
+          "title": "SDA-MELDUNG Ständerat befürwortet Kürzung beim SRG-Auslandsangebot",
+          "subtitle": "(sda) Für das SRG-Auslandsangebot soll im nächsten Jahr weniger Geld zur Verfügung stehen. Der Ständerat wollte in der Budgetberatung am Dienstag bei den vom Bundesrat beantragten 16 Millionen Franken bleiben.",
+          "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261208121057176194158159026_bsd077.aspx",
+          "priority": "P1",
+          "class": "A",
+          "role": null,
+          "stage": null,
+          "page": null,
+          "article_facts": {},
+          "original_source": {
+            "id": "ch-parlament",
+            "name": "Schweizer Parlament",
+            "domain": "parlament.ch",
+            "class": "A",
+            "priority": "P1",
+            "source_type": "amtliche_primaerquelle",
+            "reliably_identified": true,
+            "source_confidence": {
+              "level": "high",
+              "score": 90,
+              "basis": "unique_configured_domain"
+            },
+            "source_usage": {
+              "independent_factcheck_eligible": true,
+              "legal_claim_preferred": false,
+              "note": null
+            }
+          },
+          "original_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208121057176194158159026_bsd077.aspx",
+          "discovery_channels": [
+            {
+              "id": "rss",
+              "source_id": "ch-parlament",
+              "discovered_at": "2026-12-08T18:58:14.428987+00:00"
+            }
+          ],
+          "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+          "canonical_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208121057176194158159026_bsd077.aspx",
+          "published_at": "2026-12-08T10:10:48+00:00",
+          "updated_at": null,
+          "source_type": "amtliche_primaerquelle",
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "unique_configured_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          },
+          "publication_date_status": "known",
+          "newsletter_sent_at": null,
+          "received_at": null
+        }
+      ],
+      "risk_dossiers": [],
+      "article_detail": {
+        "summary": "(sda) Für das SRG-Auslandsangebot soll im nächsten Jahr weniger Geld zur Verfügung stehen. Der Ständerat wollte in der Budgetberatung am Dienstag bei den vom Bundesrat beantragten 16 Millionen Franken bleiben.",
+        "topics": [
+          "Bundesrat",
+          "Ständerat"
+        ],
+        "figures": [],
+        "relevance": "Bundesrat · Ständerat",
+        "basis": "Titel, Untertitel und strukturierte Monitorsignale",
+        "section": null,
+        "author": null,
+        "page_end": null,
+        "raw_scores": null,
+        "rationale": null,
+        "political_angle": null,
+        "risk_note": null,
+        "primary_sources": []
+      },
+      "published_at": "2026-12-08T10:10:48+00:00",
+      "updated_at": null,
+      "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+      "published_date": "2026-12-08",
+      "date_source": "structured_feed_or_api",
+      "updated_date": null,
+      "freshness_basis": "published_today",
+      "relevance_score": 9,
+      "novelty_score": 7,
+      "quality_score": 8.2,
+      "quality_reasons": [
+        "core-topic:srg",
+        "supporting-topic:bundesrat,ständerat",
+        "primary-source",
+        "new-action:beantragt",
+        "published-today",
+        "guard:primary-source-promoted"
+      ],
+      "quality_qualified": true
+    },
+    {
+      "event_id": "EV-3830796DE400",
+      "weekday": "Dienstag",
+      "date": "2026-12-08",
+      "status": "Neu",
+      "source_stage": null,
+      "headline": "«Ich lege meine Hand ins Feuer, dass Chiesa Bundesrat wird",
+      "summary": "Die Wahlbörse von Politologe Oliver Strijbis sieht den Tessiner Ständerat Marco Chiesa als klaren Favoriten für die Bundesratswahl. Trotzdem warnt Strijbis davor, Chiesa als Westschweizer Vertreter anzusehen. «Wenn Aeschi nicht mit Graber oder Wyssmann aufs Ticket kommt, wird er nicht gewählt»: Das sagte Politologe Oliver Strijbis am 20. November zu watson. Damals diskutierte die SVP, wer von den acht Bewerberinnen und Bewerbern aus der Partei es auf das Bundesratsticket schafft. Tatsächlich setzte die SVP neben Thomas Aeschi den politisch weitaus weniger erfahrenen Michael Graber aufs Ticket.",
+      "why_important": "Bundesrat · Ständerat · Parteiticket",
+      "post_approach": "Die Wahlbörse von Politologe Oliver Strijbis sieht den Tessiner Ständerat Marco Chiesa als klaren Favoriten für die Bundesratswahl. Trotzdem warnt Strijbis davor, Chiesa als Westschweizer Vertreter anzusehen. «Wenn Aeschi nicht mit Graber oder Wyssmann aufs Ticket kommt, wird er nicht gewählt»: Das sagte Politologe Oliver Strijbis am 20. November zu watson. Damals diskutierte die SVP, wer von den acht Bewerberinnen und Bewerbern aus der Partei es auf das Bundesratsticket schafft. Tatsächlich setzte die SVP neben Thomas Aeschi den politisch weitaus weniger erfahrenen Michael Graber aufs Ticket. Den Post auf Bundesrat · Ständerat zuspitzen und den konkreten politischen Konflikt bzw. die Folge für die Schweiz herausarbeiten.",
+      "source_display": "Watson – Schweiz",
+      "section": null,
+      "page": null,
+      "relevance_factors": [
+        "Bundesrat",
+        "Ständerat",
+        "Parteiticket"
+      ],
+      "post_potential": 10,
+      "post_potential_exact": null,
+      "selected": true,
+      "source": {
+        "id": "watson-schweiz",
+        "name": "Watson – Schweiz",
+        "title": "«Ich lege meine Hand ins Feuer, dass Chiesa Bundesrat wird",
+        "subtitle": "Die Wahlbörse von Politologe Oliver Strijbis sieht den Tessiner Ständerat Marco Chiesa als klaren Favoriten für die Bundesratswahl. Trotzdem warnt Strijbis davor, Chiesa als Westschweizer Vertreter anzusehen. «Wenn Aeschi nicht mit Graber oder Wyssmann aufs Ticket kommt, wird er nicht gewählt»: Das sagte Politologe Oliver Strijbis am 20. November zu watson. Damals diskutierte die SVP, wer von den acht Bewerberinnen und Bewerbern aus der Partei es auf das Bundesratsticket schafft. Tatsächlich setzte die SVP neben Thomas Aeschi den politisch weitaus weniger erfahrenen Michael Graber aufs Ticket.",
+        "url": "https://www.watson.ch/schweiz/bundesrat/965068609-wer-wird-neuer-bundesrat-diese-wahlchancen-haben-aeschi-chiesa-und-co",
+        "priority": "M2",
+        "class": "C",
+        "role": null,
+        "stage": null,
+        "page": null,
+        "article_facts": {},
+        "original_source": {
+          "id": "watson-schweiz",
+          "name": "Watson – Schweiz",
+          "domain": "watson.ch",
+          "class": "C",
+          "priority": "M2",
+          "source_type": "medienbericht",
+          "reliably_identified": true,
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "configured_source_and_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          }
+        },
+        "original_url": "https://watson.ch/schweiz/bundesrat/965068609-wer-wird-neuer-bundesrat-diese-wahlchancen-haben-aeschi-chiesa-und-co",
+        "discovery_channels": [
+          {
+            "id": "rss",
+            "source_id": "watson-schweiz",
+            "discovered_at": "2026-12-08T18:58:43.586204+00:00"
+          }
+        ],
+        "discovered_at": "2026-12-08T18:58:43.586204+00:00",
+        "canonical_url": "https://watson.ch/schweiz/bundesrat/965068609-wer-wird-neuer-bundesrat-diese-wahlchancen-haben-aeschi-chiesa-und-co",
+        "published_at": "2026-12-08T17:26:07+00:00",
+        "updated_at": "2026-12-08T17:26:08+00:00",
+        "source_type": "medienbericht",
+        "source_confidence": {
+          "level": "high",
+          "score": 90,
+          "basis": "configured_source_and_domain"
+        },
+        "source_usage": {
+          "independent_factcheck_eligible": true,
+          "legal_claim_preferred": false,
+          "note": null
+        },
+        "publication_date_status": "known",
+        "newsletter_sent_at": null,
+        "received_at": null
+      },
+      "sources": [
+        {
+          "id": "watson-schweiz",
+          "name": "Watson – Schweiz",
+          "title": "«Ich lege meine Hand ins Feuer, dass Chiesa Bundesrat wird",
+          "subtitle": "Die Wahlbörse von Politologe Oliver Strijbis sieht den Tessiner Ständerat Marco Chiesa als klaren Favoriten für die Bundesratswahl. Trotzdem warnt Strijbis davor, Chiesa als Westschweizer Vertreter anzusehen. «Wenn Aeschi nicht mit Graber oder Wyssmann aufs Ticket kommt, wird er nicht gewählt»: Das sagte Politologe Oliver Strijbis am 20. November zu watson. Damals diskutierte die SVP, wer von den acht Bewerberinnen und Bewerbern aus der Partei es auf das Bundesratsticket schafft. Tatsächlich setzte die SVP neben Thomas Aeschi den politisch weitaus weniger erfahrenen Michael Graber aufs Ticket.",
+          "url": "https://www.watson.ch/schweiz/bundesrat/965068609-wer-wird-neuer-bundesrat-diese-wahlchancen-haben-aeschi-chiesa-und-co",
+          "priority": "M2",
+          "class": "C",
+          "role": null,
+          "stage": null,
+          "page": null,
+          "article_facts": {},
+          "original_source": {
+            "id": "watson-schweiz",
+            "name": "Watson – Schweiz",
+            "domain": "watson.ch",
+            "class": "C",
+            "priority": "M2",
+            "source_type": "medienbericht",
+            "reliably_identified": true,
+            "source_confidence": {
+              "level": "high",
+              "score": 90,
+              "basis": "configured_source_and_domain"
+            },
+            "source_usage": {
+              "independent_factcheck_eligible": true,
+              "legal_claim_preferred": false,
+              "note": null
+            }
+          },
+          "original_url": "https://watson.ch/schweiz/bundesrat/965068609-wer-wird-neuer-bundesrat-diese-wahlchancen-haben-aeschi-chiesa-und-co",
+          "discovery_channels": [
+            {
+              "id": "rss",
+              "source_id": "watson-schweiz",
+              "discovered_at": "2026-12-08T18:58:43.586204+00:00"
+            }
+          ],
+          "discovered_at": "2026-12-08T18:58:43.586204+00:00",
+          "canonical_url": "https://watson.ch/schweiz/bundesrat/965068609-wer-wird-neuer-bundesrat-diese-wahlchancen-haben-aeschi-chiesa-und-co",
+          "published_at": "2026-12-08T17:26:07+00:00",
+          "updated_at": "2026-12-08T17:26:08+00:00",
+          "source_type": "medienbericht",
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "configured_source_and_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          },
+          "publication_date_status": "known",
+          "newsletter_sent_at": null,
+          "received_at": null
+        }
+      ],
+      "risk_dossiers": [],
+      "article_detail": {
+        "summary": "Die Wahlbörse von Politologe Oliver Strijbis sieht den Tessiner Ständerat Marco Chiesa als klaren Favoriten für die Bundesratswahl. Trotzdem warnt Strijbis davor, Chiesa als Westschweizer Vertreter anzusehen. «Wenn Aeschi nicht mit Graber oder Wyssmann aufs Ticket kommt, wird er nicht gewählt»: Das sagte Politologe Oliver Strijbis am 20. November zu watson. Damals diskutierte die SVP, wer von den acht Bewerberinnen und Bewerbern aus der Partei es auf das Bundesratsticket schafft. Tatsächlich setzte die SVP neben Thomas Aeschi den politisch weitaus weniger erfahrenen Michael Graber aufs Ticket.",
+        "topics": [
+          "Bundesrat",
+          "Ständerat",
+          "Parteiticket"
+        ],
+        "figures": [],
+        "relevance": "Bundesrat · Ständerat · Parteiticket",
+        "basis": "Titel, Untertitel und strukturierte Monitorsignale",
+        "section": null,
+        "author": null,
+        "page_end": null,
+        "raw_scores": null,
+        "rationale": null,
+        "political_angle": null,
+        "risk_note": null,
+        "primary_sources": []
+      },
+      "published_at": "2026-12-08T17:26:07+00:00",
+      "updated_at": "2026-12-08T17:26:08+00:00",
+      "discovered_at": "2026-12-08T18:58:43.586204+00:00",
+      "published_date": "2026-12-08",
+      "updated_date": "2026-12-08",
+      "date_source": "structured_feed_or_api",
+      "freshness_basis": "published_today",
+      "relevance_score": 8,
+      "novelty_score": 7,
+      "quality_score": 7.6,
+      "quality_reasons": [
+        "core-topic:bundesratswahl",
+        "supporting-topic:bundesrat,ständerat",
+        "new-action:warnt",
+        "published-today"
+      ],
+      "quality_qualified": true
+    },
+    {
+      "event_id": "EV-B38A838650F7",
+      "weekday": "Dienstag",
+      "date": "2026-12-08",
+      "status": "Update",
       "source_stage": null,
       "headline": "INTERVIEW - Albert Rösti widerspricht Doris Leuthard: «Neue Kernkraftwerke sind viel sicherer",
       "summary": "Im Februar entscheidet die Schweiz über das AKW-Neubau-Verbot. Im Interview sagt Energieminister Albert Rösti, warum kleine Reaktoren schon vor 2050 realisiert werden könnten und seine Vorgängerin in der Atomdebatte falschliege.",
@@ -62,10 +832,10 @@
           {
             "id": "rss",
             "source_id": "nzz-schweiz",
-            "discovered_at": "2026-12-08T08:02:05.786199+00:00"
+            "discovered_at": "2026-12-08T18:58:39.305342+00:00"
           }
         ],
-        "discovered_at": "2026-12-08T08:02:05.786199+00:00",
+        "discovered_at": "2026-12-08T18:58:39.305342+00:00",
         "canonical_url": "https://nzz.ch/schweiz/albert-roesti-widerspricht-doris-leuthard-neue-kernkraftwerke-sind-viel-sicherer-ld.10081149",
         "published_at": "2026-12-08T04:30:00+00:00",
         "updated_at": null,
@@ -121,10 +891,10 @@
             {
               "id": "rss",
               "source_id": "nzz-schweiz",
-              "discovered_at": "2026-12-08T08:02:05.786199+00:00"
+              "discovered_at": "2026-12-08T18:58:39.305342+00:00"
             }
           ],
-          "discovered_at": "2026-12-08T08:02:05.786199+00:00",
+          "discovered_at": "2026-12-08T18:58:39.305342+00:00",
           "canonical_url": "https://nzz.ch/schweiz/albert-roesti-widerspricht-doris-leuthard-neue-kernkraftwerke-sind-viel-sicherer-ld.10081149",
           "published_at": "2026-12-08T04:30:00+00:00",
           "updated_at": null,
@@ -165,7 +935,7 @@
       },
       "published_at": "2026-12-08T04:30:00+00:00",
       "updated_at": null,
-      "discovered_at": "2026-12-08T08:02:05.786199+00:00",
+      "discovered_at": "2026-12-08T18:58:39.305342+00:00",
       "published_date": "2026-12-08",
       "date_source": "structured_feed_or_api",
       "updated_date": null,
@@ -182,10 +952,246 @@
       "quality_qualified": true
     },
     {
-      "event_id": "EV-A7CDC85F6D56",
+      "event_id": "EV-426B735560CD",
       "weekday": "Dienstag",
       "date": "2026-12-08",
       "status": "Neu",
+      "source_stage": null,
+      "headline": "SDA-MELDUNG Nationalrat ringt in EU-Debatte um Lohnschutz und Beihilfeaufsicht",
+      "summary": "(sda) Der Nationalrat hat am Dienstagvormittag die Detailberatung zum EU-Vertragspaket aufgenommen. Entscheide wurden noch keine getroffen - auch, weil die SVP die Debatte mit zahlreichen Fragen und Anträgen in die Länge zog.",
+      "why_important": "EU-Bezug · Nationalrat",
+      "post_approach": "(sda) Der Nationalrat hat am Dienstagvormittag die Detailberatung zum EU-Vertragspaket aufgenommen. Entscheide wurden noch keine getroffen - auch, weil die SVP die Debatte mit zahlreichen Fragen und Anträgen in die Länge zog. Der Monitor erfasst dazu 2 getrennte Quellen. Den Post auf EU-Bezug · Nationalrat zuspitzen und den konkreten politischen Konflikt bzw. die Folge für die Schweiz herausarbeiten.",
+      "source_display": "Schweizer Parlament",
+      "section": null,
+      "page": null,
+      "relevance_factors": [
+        "EU-Bezug",
+        "Nationalrat"
+      ],
+      "post_potential": 8,
+      "post_potential_exact": null,
+      "selected": true,
+      "source": {
+        "id": "ch-parlament",
+        "name": "Schweizer Parlament",
+        "title": "SDA-MELDUNG Nationalrat ringt in EU-Debatte um Lohnschutz und Beihilfeaufsicht",
+        "subtitle": "(sda) Der Nationalrat hat am Dienstagvormittag die Detailberatung zum EU-Vertragspaket aufgenommen. Entscheide wurden noch keine getroffen - auch, weil die SVP die Debatte mit zahlreichen Fragen und Anträgen in die Länge zog.",
+        "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261208131306112194158159026_bsd094.aspx",
+        "priority": "P1",
+        "class": "A",
+        "role": null,
+        "stage": null,
+        "page": null,
+        "article_facts": {},
+        "original_source": {
+          "id": "ch-parlament",
+          "name": "Schweizer Parlament",
+          "domain": "parlament.ch",
+          "class": "A",
+          "priority": "P1",
+          "source_type": "amtliche_primaerquelle",
+          "reliably_identified": true,
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "unique_configured_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          }
+        },
+        "original_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208131306112194158159026_bsd094.aspx",
+        "discovery_channels": [
+          {
+            "id": "rss",
+            "source_id": "ch-parlament",
+            "discovered_at": "2026-12-08T18:58:14.428987+00:00"
+          }
+        ],
+        "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+        "canonical_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208131306112194158159026_bsd094.aspx",
+        "published_at": "2026-12-08T11:13:02+00:00",
+        "updated_at": null,
+        "source_type": "amtliche_primaerquelle",
+        "source_confidence": {
+          "level": "high",
+          "score": 90,
+          "basis": "unique_configured_domain"
+        },
+        "source_usage": {
+          "independent_factcheck_eligible": true,
+          "legal_claim_preferred": false,
+          "note": null
+        },
+        "publication_date_status": "known",
+        "newsletter_sent_at": null,
+        "received_at": null
+      },
+      "sources": [
+        {
+          "id": "ch-parlament",
+          "name": "Schweizer Parlament",
+          "title": "SDA-MELDUNG Nationalrat ringt in EU-Debatte um Lohnschutz und Beihilfeaufsicht",
+          "subtitle": "(sda) Der Nationalrat hat am Dienstagvormittag die Detailberatung zum EU-Vertragspaket aufgenommen. Entscheide wurden noch keine getroffen - auch, weil die SVP die Debatte mit zahlreichen Fragen und Anträgen in die Länge zog.",
+          "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261208131306112194158159026_bsd094.aspx",
+          "priority": "P1",
+          "class": "A",
+          "role": null,
+          "stage": null,
+          "page": null,
+          "article_facts": {},
+          "original_source": {
+            "id": "ch-parlament",
+            "name": "Schweizer Parlament",
+            "domain": "parlament.ch",
+            "class": "A",
+            "priority": "P1",
+            "source_type": "amtliche_primaerquelle",
+            "reliably_identified": true,
+            "source_confidence": {
+              "level": "high",
+              "score": 90,
+              "basis": "unique_configured_domain"
+            },
+            "source_usage": {
+              "independent_factcheck_eligible": true,
+              "legal_claim_preferred": false,
+              "note": null
+            }
+          },
+          "original_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208131306112194158159026_bsd094.aspx",
+          "discovery_channels": [
+            {
+              "id": "rss",
+              "source_id": "ch-parlament",
+              "discovered_at": "2026-12-08T18:58:14.428987+00:00"
+            }
+          ],
+          "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+          "canonical_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208131306112194158159026_bsd094.aspx",
+          "published_at": "2026-12-08T11:13:02+00:00",
+          "updated_at": null,
+          "source_type": "amtliche_primaerquelle",
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "unique_configured_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          },
+          "publication_date_status": "known",
+          "newsletter_sent_at": null,
+          "received_at": null
+        },
+        {
+          "id": "ch-parlament",
+          "name": "Schweizer Parlament",
+          "title": "SDA-MELDUNG Nationalrat ringt in EU-Debatte um Lohnschutz und Beihilfeaufsicht",
+          "subtitle": "(sda) Der Nationalrat hat am Dienstagvormittag die Detailberatung zum EU-Vertragspaket aufgenommen. Entscheide wurden noch keine getroffen - auch, weil die SVP die Debatte mit zahlreichen Fragen und Anträgen in die Länge zog.",
+          "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261208124902722194158159026_bsd090.aspx",
+          "priority": "P1",
+          "class": "A",
+          "role": null,
+          "stage": null,
+          "page": null,
+          "article_facts": {},
+          "original_source": {
+            "id": "ch-parlament",
+            "name": "Schweizer Parlament",
+            "domain": "parlament.ch",
+            "class": "A",
+            "priority": "P1",
+            "source_type": "amtliche_primaerquelle",
+            "reliably_identified": true,
+            "source_confidence": {
+              "level": "high",
+              "score": 90,
+              "basis": "unique_configured_domain"
+            },
+            "source_usage": {
+              "independent_factcheck_eligible": true,
+              "legal_claim_preferred": false,
+              "note": null
+            }
+          },
+          "original_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208124902722194158159026_bsd090.aspx",
+          "discovery_channels": [
+            {
+              "id": "rss",
+              "source_id": "ch-parlament",
+              "discovered_at": "2026-12-08T18:58:14.428987+00:00"
+            }
+          ],
+          "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+          "canonical_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208124902722194158159026_bsd090.aspx",
+          "published_at": "2026-12-08T10:48:55+00:00",
+          "updated_at": null,
+          "source_type": "amtliche_primaerquelle",
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "unique_configured_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          },
+          "publication_date_status": "known",
+          "newsletter_sent_at": null,
+          "received_at": null
+        }
+      ],
+      "risk_dossiers": [],
+      "article_detail": {
+        "summary": "(sda) Der Nationalrat hat am Dienstagvormittag die Detailberatung zum EU-Vertragspaket aufgenommen. Entscheide wurden noch keine getroffen - auch, weil die SVP die Debatte mit zahlreichen Fragen und Anträgen in die Länge zog.",
+        "topics": [
+          "EU-Bezug",
+          "Nationalrat"
+        ],
+        "figures": [],
+        "relevance": "EU-Bezug · Nationalrat",
+        "basis": "Titel, Untertitel und strukturierte Monitorsignale",
+        "section": null,
+        "author": null,
+        "page_end": null,
+        "raw_scores": null,
+        "rationale": null,
+        "political_angle": null,
+        "risk_note": null,
+        "primary_sources": []
+      },
+      "published_at": "2026-12-08T10:48:55+00:00",
+      "updated_at": null,
+      "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+      "published_date": "2026-12-08",
+      "date_source": "structured_feed_or_api",
+      "updated_date": null,
+      "freshness_basis": "published_today",
+      "relevance_score": 8,
+      "novelty_score": 8,
+      "quality_score": 8.0,
+      "quality_reasons": [
+        "core-topic:vertragspaket",
+        "supporting-topic:nationalrat",
+        "primary-source",
+        "new-action:entscheid",
+        "published-today",
+        "multi-source",
+        "guard:primary-source-promoted"
+      ],
+      "quality_qualified": true
+    },
+    {
+      "event_id": "EV-A7CDC85F6D56",
+      "weekday": "Dienstag",
+      "date": "2026-12-08",
+      "status": "Update",
       "source_stage": null,
       "headline": "Bilaterale III – EU-Vertragspaket nimmt im Nationalrat erste Hürde – die Stimmen",
       "summary": "Nach langer Diskussion und SVP-Gegenwind der Entscheid: Der Nationalrat berät die Bilateralen III im Detail.",
@@ -237,10 +1243,10 @@
           {
             "id": "rss",
             "source_id": "srf-schweiz",
-            "discovered_at": "2026-12-08T08:02:08.623087+00:00"
+            "discovered_at": "2026-12-08T18:58:40.905383+00:00"
           }
         ],
-        "discovered_at": "2026-12-08T08:02:08.623087+00:00",
+        "discovered_at": "2026-12-08T18:58:40.905383+00:00",
         "canonical_url": "https://srf.ch/news/schweiz/bilaterale-iii-eu-vertragspaket-nimmt-im-nationalrat-erste-huerde-die-stimmen",
         "published_at": "2026-12-08T03:36:57+00:00",
         "updated_at": null,
@@ -296,10 +1302,10 @@
             {
               "id": "rss",
               "source_id": "srf-schweiz",
-              "discovered_at": "2026-12-08T08:02:08.623087+00:00"
+              "discovered_at": "2026-12-08T18:58:40.905383+00:00"
             }
           ],
-          "discovered_at": "2026-12-08T08:02:08.623087+00:00",
+          "discovered_at": "2026-12-08T18:58:40.905383+00:00",
           "canonical_url": "https://srf.ch/news/schweiz/bilaterale-iii-eu-vertragspaket-nimmt-im-nationalrat-erste-huerde-die-stimmen",
           "published_at": "2026-12-08T03:36:57+00:00",
           "updated_at": null,
@@ -340,7 +1346,7 @@
       },
       "published_at": "2026-12-08T03:36:57+00:00",
       "updated_at": null,
-      "discovered_at": "2026-12-08T08:02:08.623087+00:00",
+      "discovered_at": "2026-12-08T18:58:40.905383+00:00",
       "published_date": "2026-12-08",
       "date_source": "structured_feed_or_api",
       "updated_date": null,
@@ -359,10 +1365,780 @@
   ],
   "news_candidates": [
     {
-      "event_id": "EV-B38A838650F7",
+      "event_id": "EV-3EF07C5C506F",
       "weekday": "Dienstag",
       "date": "2026-12-08",
       "status": "Neu",
+      "source_stage": null,
+      "headline": "SDA-MELDUNG Räte streiten weiter um Rüstungsfonds",
+      "summary": "(sda) Der Nationalrat will die Schaffung des geplanten Rüstungsfonds weiterhin von der Erhöhung der Mehrwertsteuer abhängig machen. Volk und Stände müssten dieser damit zustimmen. Die grosse Kammer stellt sich gegen den Ständerat. Dieser möchte den Fonds schon 2027 starten lassen.",
+      "why_important": "Mehrwertsteuer · Nationalrat · Ständerat",
+      "post_approach": "(sda) Der Nationalrat will die Schaffung des geplanten Rüstungsfonds weiterhin von der Erhöhung der Mehrwertsteuer abhängig machen. Volk und Stände müssten dieser damit zustimmen. Die grosse Kammer stellt sich gegen den Ständerat. Dieser möchte den Fonds schon 2027 starten lassen. Der Monitor erfasst dazu 2 getrennte Quellen. Den Post auf Mehrwertsteuer · Nationalrat zuspitzen und den konkreten politischen Konflikt bzw. die Folge für die Schweiz herausarbeiten.",
+      "source_display": "Schweizer Parlament",
+      "section": null,
+      "page": null,
+      "relevance_factors": [
+        "Mehrwertsteuer",
+        "Nationalrat",
+        "Ständerat"
+      ],
+      "post_potential": 10,
+      "post_potential_exact": null,
+      "selected": true,
+      "source": {
+        "id": "ch-parlament",
+        "name": "Schweizer Parlament",
+        "title": "SDA-MELDUNG Räte streiten weiter um Rüstungsfonds",
+        "subtitle": "(sda) Der Nationalrat will die Schaffung des geplanten Rüstungsfonds weiterhin von der Erhöhung der Mehrwertsteuer abhängig machen. Volk und Stände müssten dieser damit zustimmen. Die grosse Kammer stellt sich gegen den Ständerat. Dieser möchte den Fonds schon 2027 starten lassen.",
+        "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261208105242175194158159026_bsd062.aspx",
+        "priority": "P1",
+        "class": "A",
+        "role": null,
+        "stage": null,
+        "page": null,
+        "article_facts": {},
+        "original_source": {
+          "id": "ch-parlament",
+          "name": "Schweizer Parlament",
+          "domain": "parlament.ch",
+          "class": "A",
+          "priority": "P1",
+          "source_type": "amtliche_primaerquelle",
+          "reliably_identified": true,
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "unique_configured_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          }
+        },
+        "original_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208105242175194158159026_bsd062.aspx",
+        "discovery_channels": [
+          {
+            "id": "rss",
+            "source_id": "ch-parlament",
+            "discovered_at": "2026-12-08T18:58:14.428987+00:00"
+          }
+        ],
+        "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+        "canonical_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208105242175194158159026_bsd062.aspx",
+        "published_at": "2026-12-08T08:52:39+00:00",
+        "updated_at": null,
+        "source_type": "amtliche_primaerquelle",
+        "source_confidence": {
+          "level": "high",
+          "score": 90,
+          "basis": "unique_configured_domain"
+        },
+        "source_usage": {
+          "independent_factcheck_eligible": true,
+          "legal_claim_preferred": false,
+          "note": null
+        },
+        "publication_date_status": "known",
+        "newsletter_sent_at": null,
+        "received_at": null
+      },
+      "sources": [
+        {
+          "id": "ch-parlament",
+          "name": "Schweizer Parlament",
+          "title": "SDA-MELDUNG Räte streiten weiter um Rüstungsfonds",
+          "subtitle": "(sda) Der Nationalrat will die Schaffung des geplanten Rüstungsfonds weiterhin von der Erhöhung der Mehrwertsteuer abhängig machen. Volk und Stände müssten dieser damit zustimmen. Die grosse Kammer stellt sich gegen den Ständerat. Dieser möchte den Fonds schon 2027 starten lassen.",
+          "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261208105242175194158159026_bsd062.aspx",
+          "priority": "P1",
+          "class": "A",
+          "role": null,
+          "stage": null,
+          "page": null,
+          "article_facts": {},
+          "original_source": {
+            "id": "ch-parlament",
+            "name": "Schweizer Parlament",
+            "domain": "parlament.ch",
+            "class": "A",
+            "priority": "P1",
+            "source_type": "amtliche_primaerquelle",
+            "reliably_identified": true,
+            "source_confidence": {
+              "level": "high",
+              "score": 90,
+              "basis": "unique_configured_domain"
+            },
+            "source_usage": {
+              "independent_factcheck_eligible": true,
+              "legal_claim_preferred": false,
+              "note": null
+            }
+          },
+          "original_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208105242175194158159026_bsd062.aspx",
+          "discovery_channels": [
+            {
+              "id": "rss",
+              "source_id": "ch-parlament",
+              "discovered_at": "2026-12-08T18:58:14.428987+00:00"
+            }
+          ],
+          "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+          "canonical_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208105242175194158159026_bsd062.aspx",
+          "published_at": "2026-12-08T08:52:39+00:00",
+          "updated_at": null,
+          "source_type": "amtliche_primaerquelle",
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "unique_configured_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          },
+          "publication_date_status": "known",
+          "newsletter_sent_at": null,
+          "received_at": null
+        },
+        {
+          "id": "ch-parlament",
+          "name": "Schweizer Parlament",
+          "title": "SDA-MELDUNG Räte streiten weiter um Rüstungsfonds",
+          "subtitle": "(sda) National- und Ständerat streiten weiterhin um die Bedingungen für den geplanten Rüstungsfonds. Die grosse Kammer will die Schaffung des Fonds weiterhin von der Erhöhung der Mehrwertsteuer abhängig machen.",
+          "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261208101123243194158159026_bsd049.aspx",
+          "priority": "P1",
+          "class": "A",
+          "role": null,
+          "stage": null,
+          "page": null,
+          "article_facts": {},
+          "original_source": {
+            "id": "ch-parlament",
+            "name": "Schweizer Parlament",
+            "domain": "parlament.ch",
+            "class": "A",
+            "priority": "P1",
+            "source_type": "amtliche_primaerquelle",
+            "reliably_identified": true,
+            "source_confidence": {
+              "level": "high",
+              "score": 90,
+              "basis": "unique_configured_domain"
+            },
+            "source_usage": {
+              "independent_factcheck_eligible": true,
+              "legal_claim_preferred": false,
+              "note": null
+            }
+          },
+          "original_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208101123243194158159026_bsd049.aspx",
+          "discovery_channels": [
+            {
+              "id": "rss",
+              "source_id": "ch-parlament",
+              "discovered_at": "2026-12-08T18:58:14.428987+00:00"
+            }
+          ],
+          "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+          "canonical_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208101123243194158159026_bsd049.aspx",
+          "published_at": "2026-12-08T08:11:19+00:00",
+          "updated_at": null,
+          "source_type": "amtliche_primaerquelle",
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "unique_configured_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          },
+          "publication_date_status": "known",
+          "newsletter_sent_at": null,
+          "received_at": null
+        }
+      ],
+      "risk_dossiers": [],
+      "article_detail": {
+        "summary": "(sda) Der Nationalrat will die Schaffung des geplanten Rüstungsfonds weiterhin von der Erhöhung der Mehrwertsteuer abhängig machen. Volk und Stände müssten dieser damit zustimmen. Die grosse Kammer stellt sich gegen den Ständerat. Dieser möchte den Fonds schon 2027 starten lassen.",
+        "topics": [
+          "Mehrwertsteuer",
+          "Nationalrat",
+          "Ständerat"
+        ],
+        "figures": [],
+        "relevance": "Mehrwertsteuer · Nationalrat · Ständerat",
+        "basis": "Titel, Untertitel und strukturierte Monitorsignale",
+        "section": null,
+        "author": null,
+        "page_end": null,
+        "raw_scores": null,
+        "rationale": null,
+        "political_angle": null,
+        "risk_note": null,
+        "primary_sources": []
+      },
+      "published_at": "2026-12-08T08:11:19+00:00",
+      "updated_at": null,
+      "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+      "published_date": "2026-12-08",
+      "date_source": "structured_feed_or_api",
+      "updated_date": null,
+      "freshness_basis": "published_today",
+      "relevance_score": 9,
+      "novelty_score": 8,
+      "quality_score": 8.6,
+      "quality_reasons": [
+        "core-topic:mehrwertsteuer",
+        "supporting-topic:nationalrat,ständerat",
+        "primary-source",
+        "new-action:stellt sich gegen",
+        "published-today",
+        "multi-source",
+        "guard:primary-source-promoted"
+      ],
+      "quality_qualified": true
+    },
+    {
+      "event_id": "EV-3FD8389F338B",
+      "weekday": "Dienstag",
+      "date": "2026-12-08",
+      "status": "Neu",
+      "source_stage": null,
+      "headline": "Stimmen aus der Community – «dialog»-Community lehnt höhere Mehrwertsteuer für Armee ab",
+      "summary": "Fast 80 Prozent der «dialog»-Community sind gegen eine Mehrwertsteuererhöhung für die Armee und fordern andere Lösungen.",
+      "why_important": "Mehrwertsteuer · Armee/Finanzierung",
+      "post_approach": "Fast 80 Prozent der «dialog»-Community sind gegen eine Mehrwertsteuererhöhung für die Armee und fordern andere Lösungen. Den Post auf Mehrwertsteuer · Armee/Finanzierung zuspitzen und den konkreten politischen Konflikt bzw. die Folge für die Schweiz herausarbeiten.",
+      "source_display": "SRF",
+      "section": null,
+      "page": null,
+      "relevance_factors": [
+        "Mehrwertsteuer",
+        "Armee/Finanzierung"
+      ],
+      "post_potential": 10,
+      "post_potential_exact": null,
+      "selected": true,
+      "source": {
+        "id": "srf-latest",
+        "name": "SRF – Das Neueste",
+        "title": "Stimmen aus der Community – «dialog»-Community lehnt höhere Mehrwertsteuer für Armee ab",
+        "subtitle": "Fast 80 Prozent der «dialog»-Community sind gegen eine Mehrwertsteuererhöhung für die Armee und fordern andere Lösungen.",
+        "url": "https://www.srf.ch/news/dialog/stimmen-aus-der-community-dialog-community-lehnt-hoehere-mehrwertsteuer-fuer-armee-ab",
+        "priority": "M2",
+        "class": "C",
+        "role": null,
+        "stage": null,
+        "page": null,
+        "article_facts": {},
+        "original_source": {
+          "id": "srf-latest",
+          "name": "SRF – Das Neueste",
+          "domain": "srf.ch",
+          "class": "C",
+          "priority": "M2",
+          "source_type": "medienbericht",
+          "reliably_identified": true,
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "configured_source_and_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          }
+        },
+        "original_url": "https://srf.ch/news/dialog/stimmen-aus-der-community-dialog-community-lehnt-hoehere-mehrwertsteuer-fuer-armee-ab",
+        "discovery_channels": [
+          {
+            "id": "rss",
+            "source_id": "srf-latest",
+            "discovered_at": "2026-12-08T18:58:41.444045+00:00"
+          }
+        ],
+        "discovered_at": "2026-12-08T18:58:41.444045+00:00",
+        "canonical_url": "https://srf.ch/news/dialog/stimmen-aus-der-community-dialog-community-lehnt-hoehere-mehrwertsteuer-fuer-armee-ab",
+        "published_at": "2026-12-08T17:48:34+00:00",
+        "updated_at": null,
+        "source_type": "medienbericht",
+        "source_confidence": {
+          "level": "high",
+          "score": 90,
+          "basis": "configured_source_and_domain"
+        },
+        "source_usage": {
+          "independent_factcheck_eligible": true,
+          "legal_claim_preferred": false,
+          "note": null
+        },
+        "publication_date_status": "known",
+        "newsletter_sent_at": null,
+        "received_at": null
+      },
+      "sources": [
+        {
+          "id": "srf-latest",
+          "name": "SRF – Das Neueste",
+          "title": "Stimmen aus der Community – «dialog»-Community lehnt höhere Mehrwertsteuer für Armee ab",
+          "subtitle": "Fast 80 Prozent der «dialog»-Community sind gegen eine Mehrwertsteuererhöhung für die Armee und fordern andere Lösungen.",
+          "url": "https://www.srf.ch/news/dialog/stimmen-aus-der-community-dialog-community-lehnt-hoehere-mehrwertsteuer-fuer-armee-ab",
+          "priority": "M2",
+          "class": "C",
+          "role": null,
+          "stage": null,
+          "page": null,
+          "article_facts": {},
+          "original_source": {
+            "id": "srf-latest",
+            "name": "SRF – Das Neueste",
+            "domain": "srf.ch",
+            "class": "C",
+            "priority": "M2",
+            "source_type": "medienbericht",
+            "reliably_identified": true,
+            "source_confidence": {
+              "level": "high",
+              "score": 90,
+              "basis": "configured_source_and_domain"
+            },
+            "source_usage": {
+              "independent_factcheck_eligible": true,
+              "legal_claim_preferred": false,
+              "note": null
+            }
+          },
+          "original_url": "https://srf.ch/news/dialog/stimmen-aus-der-community-dialog-community-lehnt-hoehere-mehrwertsteuer-fuer-armee-ab",
+          "discovery_channels": [
+            {
+              "id": "rss",
+              "source_id": "srf-latest",
+              "discovered_at": "2026-12-08T18:58:41.444045+00:00"
+            }
+          ],
+          "discovered_at": "2026-12-08T18:58:41.444045+00:00",
+          "canonical_url": "https://srf.ch/news/dialog/stimmen-aus-der-community-dialog-community-lehnt-hoehere-mehrwertsteuer-fuer-armee-ab",
+          "published_at": "2026-12-08T17:48:34+00:00",
+          "updated_at": null,
+          "source_type": "medienbericht",
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "configured_source_and_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          },
+          "publication_date_status": "known",
+          "newsletter_sent_at": null,
+          "received_at": null
+        }
+      ],
+      "risk_dossiers": [
+        "ahv13"
+      ],
+      "article_detail": {
+        "summary": "Fast 80 Prozent der «dialog»-Community sind gegen eine Mehrwertsteuererhöhung für die Armee und fordern andere Lösungen.",
+        "topics": [
+          "Mehrwertsteuer",
+          "Armee/Finanzierung"
+        ],
+        "figures": [],
+        "relevance": "Mehrwertsteuer · Armee/Finanzierung",
+        "basis": "Titel, Untertitel und strukturierte Monitorsignale",
+        "section": null,
+        "author": null,
+        "page_end": null,
+        "raw_scores": null,
+        "rationale": null,
+        "political_angle": null,
+        "risk_note": null,
+        "primary_sources": []
+      },
+      "published_at": "2026-12-08T17:48:34+00:00",
+      "updated_at": null,
+      "discovered_at": "2026-12-08T18:58:41.444045+00:00",
+      "published_date": "2026-12-08",
+      "date_source": "structured_feed_or_api",
+      "updated_date": null,
+      "freshness_basis": "published_today",
+      "relevance_score": 10,
+      "novelty_score": 6,
+      "quality_score": 8.4,
+      "quality_reasons": [
+        "core-topic:mehrwertsteuer,steuererhöhung",
+        "supporting-topic:armee,finanzierung",
+        "risk-dossier:ahv13",
+        "new-figure",
+        "published-today"
+      ],
+      "quality_qualified": true
+    },
+    {
+      "event_id": "EV-CD93E7F77C0F",
+      "weekday": "Dienstag",
+      "date": "2026-12-08",
+      "status": "Neu",
+      "source_stage": null,
+      "headline": "SDA-MELDUNG Ständerat befürwortet Kürzung beim SRG-Auslandsangebot",
+      "summary": "(sda) Für das SRG-Auslandsangebot soll im nächsten Jahr weniger Geld zur Verfügung stehen. Der Ständerat wollte in der Budgetberatung am Dienstag bei den vom Bundesrat beantragten 16 Millionen Franken bleiben.",
+      "why_important": "Bundesrat · Ständerat",
+      "post_approach": "(sda) Für das SRG-Auslandsangebot soll im nächsten Jahr weniger Geld zur Verfügung stehen. Der Ständerat wollte in der Budgetberatung am Dienstag bei den vom Bundesrat beantragten 16 Millionen Franken bleiben. Den Post auf Bundesrat · Ständerat zuspitzen und den konkreten politischen Konflikt bzw. die Folge für die Schweiz herausarbeiten.",
+      "source_display": "Schweizer Parlament",
+      "section": null,
+      "page": null,
+      "relevance_factors": [
+        "Bundesrat",
+        "Ständerat"
+      ],
+      "post_potential": 10,
+      "post_potential_exact": null,
+      "selected": true,
+      "source": {
+        "id": "ch-parlament",
+        "name": "Schweizer Parlament",
+        "title": "SDA-MELDUNG Ständerat befürwortet Kürzung beim SRG-Auslandsangebot",
+        "subtitle": "(sda) Für das SRG-Auslandsangebot soll im nächsten Jahr weniger Geld zur Verfügung stehen. Der Ständerat wollte in der Budgetberatung am Dienstag bei den vom Bundesrat beantragten 16 Millionen Franken bleiben.",
+        "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261208121057176194158159026_bsd077.aspx",
+        "priority": "P1",
+        "class": "A",
+        "role": null,
+        "stage": null,
+        "page": null,
+        "article_facts": {},
+        "original_source": {
+          "id": "ch-parlament",
+          "name": "Schweizer Parlament",
+          "domain": "parlament.ch",
+          "class": "A",
+          "priority": "P1",
+          "source_type": "amtliche_primaerquelle",
+          "reliably_identified": true,
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "unique_configured_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          }
+        },
+        "original_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208121057176194158159026_bsd077.aspx",
+        "discovery_channels": [
+          {
+            "id": "rss",
+            "source_id": "ch-parlament",
+            "discovered_at": "2026-12-08T18:58:14.428987+00:00"
+          }
+        ],
+        "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+        "canonical_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208121057176194158159026_bsd077.aspx",
+        "published_at": "2026-12-08T10:10:48+00:00",
+        "updated_at": null,
+        "source_type": "amtliche_primaerquelle",
+        "source_confidence": {
+          "level": "high",
+          "score": 90,
+          "basis": "unique_configured_domain"
+        },
+        "source_usage": {
+          "independent_factcheck_eligible": true,
+          "legal_claim_preferred": false,
+          "note": null
+        },
+        "publication_date_status": "known",
+        "newsletter_sent_at": null,
+        "received_at": null
+      },
+      "sources": [
+        {
+          "id": "ch-parlament",
+          "name": "Schweizer Parlament",
+          "title": "SDA-MELDUNG Ständerat befürwortet Kürzung beim SRG-Auslandsangebot",
+          "subtitle": "(sda) Für das SRG-Auslandsangebot soll im nächsten Jahr weniger Geld zur Verfügung stehen. Der Ständerat wollte in der Budgetberatung am Dienstag bei den vom Bundesrat beantragten 16 Millionen Franken bleiben.",
+          "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261208121057176194158159026_bsd077.aspx",
+          "priority": "P1",
+          "class": "A",
+          "role": null,
+          "stage": null,
+          "page": null,
+          "article_facts": {},
+          "original_source": {
+            "id": "ch-parlament",
+            "name": "Schweizer Parlament",
+            "domain": "parlament.ch",
+            "class": "A",
+            "priority": "P1",
+            "source_type": "amtliche_primaerquelle",
+            "reliably_identified": true,
+            "source_confidence": {
+              "level": "high",
+              "score": 90,
+              "basis": "unique_configured_domain"
+            },
+            "source_usage": {
+              "independent_factcheck_eligible": true,
+              "legal_claim_preferred": false,
+              "note": null
+            }
+          },
+          "original_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208121057176194158159026_bsd077.aspx",
+          "discovery_channels": [
+            {
+              "id": "rss",
+              "source_id": "ch-parlament",
+              "discovered_at": "2026-12-08T18:58:14.428987+00:00"
+            }
+          ],
+          "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+          "canonical_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208121057176194158159026_bsd077.aspx",
+          "published_at": "2026-12-08T10:10:48+00:00",
+          "updated_at": null,
+          "source_type": "amtliche_primaerquelle",
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "unique_configured_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          },
+          "publication_date_status": "known",
+          "newsletter_sent_at": null,
+          "received_at": null
+        }
+      ],
+      "risk_dossiers": [],
+      "article_detail": {
+        "summary": "(sda) Für das SRG-Auslandsangebot soll im nächsten Jahr weniger Geld zur Verfügung stehen. Der Ständerat wollte in der Budgetberatung am Dienstag bei den vom Bundesrat beantragten 16 Millionen Franken bleiben.",
+        "topics": [
+          "Bundesrat",
+          "Ständerat"
+        ],
+        "figures": [],
+        "relevance": "Bundesrat · Ständerat",
+        "basis": "Titel, Untertitel und strukturierte Monitorsignale",
+        "section": null,
+        "author": null,
+        "page_end": null,
+        "raw_scores": null,
+        "rationale": null,
+        "political_angle": null,
+        "risk_note": null,
+        "primary_sources": []
+      },
+      "published_at": "2026-12-08T10:10:48+00:00",
+      "updated_at": null,
+      "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+      "published_date": "2026-12-08",
+      "date_source": "structured_feed_or_api",
+      "updated_date": null,
+      "freshness_basis": "published_today",
+      "relevance_score": 9,
+      "novelty_score": 7,
+      "quality_score": 8.2,
+      "quality_reasons": [
+        "core-topic:srg",
+        "supporting-topic:bundesrat,ständerat",
+        "primary-source",
+        "new-action:beantragt",
+        "published-today",
+        "guard:primary-source-promoted"
+      ],
+      "quality_qualified": true
+    },
+    {
+      "event_id": "EV-3830796DE400",
+      "weekday": "Dienstag",
+      "date": "2026-12-08",
+      "status": "Neu",
+      "source_stage": null,
+      "headline": "«Ich lege meine Hand ins Feuer, dass Chiesa Bundesrat wird",
+      "summary": "Die Wahlbörse von Politologe Oliver Strijbis sieht den Tessiner Ständerat Marco Chiesa als klaren Favoriten für die Bundesratswahl. Trotzdem warnt Strijbis davor, Chiesa als Westschweizer Vertreter anzusehen. «Wenn Aeschi nicht mit Graber oder Wyssmann aufs Ticket kommt, wird er nicht gewählt»: Das sagte Politologe Oliver Strijbis am 20. November zu watson. Damals diskutierte die SVP, wer von den acht Bewerberinnen und Bewerbern aus der Partei es auf das Bundesratsticket schafft. Tatsächlich setzte die SVP neben Thomas Aeschi den politisch weitaus weniger erfahrenen Michael Graber aufs Ticket.",
+      "why_important": "Bundesrat · Ständerat · Parteiticket",
+      "post_approach": "Die Wahlbörse von Politologe Oliver Strijbis sieht den Tessiner Ständerat Marco Chiesa als klaren Favoriten für die Bundesratswahl. Trotzdem warnt Strijbis davor, Chiesa als Westschweizer Vertreter anzusehen. «Wenn Aeschi nicht mit Graber oder Wyssmann aufs Ticket kommt, wird er nicht gewählt»: Das sagte Politologe Oliver Strijbis am 20. November zu watson. Damals diskutierte die SVP, wer von den acht Bewerberinnen und Bewerbern aus der Partei es auf das Bundesratsticket schafft. Tatsächlich setzte die SVP neben Thomas Aeschi den politisch weitaus weniger erfahrenen Michael Graber aufs Ticket. Den Post auf Bundesrat · Ständerat zuspitzen und den konkreten politischen Konflikt bzw. die Folge für die Schweiz herausarbeiten.",
+      "source_display": "Watson – Schweiz",
+      "section": null,
+      "page": null,
+      "relevance_factors": [
+        "Bundesrat",
+        "Ständerat",
+        "Parteiticket"
+      ],
+      "post_potential": 10,
+      "post_potential_exact": null,
+      "selected": true,
+      "source": {
+        "id": "watson-schweiz",
+        "name": "Watson – Schweiz",
+        "title": "«Ich lege meine Hand ins Feuer, dass Chiesa Bundesrat wird",
+        "subtitle": "Die Wahlbörse von Politologe Oliver Strijbis sieht den Tessiner Ständerat Marco Chiesa als klaren Favoriten für die Bundesratswahl. Trotzdem warnt Strijbis davor, Chiesa als Westschweizer Vertreter anzusehen. «Wenn Aeschi nicht mit Graber oder Wyssmann aufs Ticket kommt, wird er nicht gewählt»: Das sagte Politologe Oliver Strijbis am 20. November zu watson. Damals diskutierte die SVP, wer von den acht Bewerberinnen und Bewerbern aus der Partei es auf das Bundesratsticket schafft. Tatsächlich setzte die SVP neben Thomas Aeschi den politisch weitaus weniger erfahrenen Michael Graber aufs Ticket.",
+        "url": "https://www.watson.ch/schweiz/bundesrat/965068609-wer-wird-neuer-bundesrat-diese-wahlchancen-haben-aeschi-chiesa-und-co",
+        "priority": "M2",
+        "class": "C",
+        "role": null,
+        "stage": null,
+        "page": null,
+        "article_facts": {},
+        "original_source": {
+          "id": "watson-schweiz",
+          "name": "Watson – Schweiz",
+          "domain": "watson.ch",
+          "class": "C",
+          "priority": "M2",
+          "source_type": "medienbericht",
+          "reliably_identified": true,
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "configured_source_and_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          }
+        },
+        "original_url": "https://watson.ch/schweiz/bundesrat/965068609-wer-wird-neuer-bundesrat-diese-wahlchancen-haben-aeschi-chiesa-und-co",
+        "discovery_channels": [
+          {
+            "id": "rss",
+            "source_id": "watson-schweiz",
+            "discovered_at": "2026-12-08T18:58:43.586204+00:00"
+          }
+        ],
+        "discovered_at": "2026-12-08T18:58:43.586204+00:00",
+        "canonical_url": "https://watson.ch/schweiz/bundesrat/965068609-wer-wird-neuer-bundesrat-diese-wahlchancen-haben-aeschi-chiesa-und-co",
+        "published_at": "2026-12-08T17:26:07+00:00",
+        "updated_at": "2026-12-08T17:26:08+00:00",
+        "source_type": "medienbericht",
+        "source_confidence": {
+          "level": "high",
+          "score": 90,
+          "basis": "configured_source_and_domain"
+        },
+        "source_usage": {
+          "independent_factcheck_eligible": true,
+          "legal_claim_preferred": false,
+          "note": null
+        },
+        "publication_date_status": "known",
+        "newsletter_sent_at": null,
+        "received_at": null
+      },
+      "sources": [
+        {
+          "id": "watson-schweiz",
+          "name": "Watson – Schweiz",
+          "title": "«Ich lege meine Hand ins Feuer, dass Chiesa Bundesrat wird",
+          "subtitle": "Die Wahlbörse von Politologe Oliver Strijbis sieht den Tessiner Ständerat Marco Chiesa als klaren Favoriten für die Bundesratswahl. Trotzdem warnt Strijbis davor, Chiesa als Westschweizer Vertreter anzusehen. «Wenn Aeschi nicht mit Graber oder Wyssmann aufs Ticket kommt, wird er nicht gewählt»: Das sagte Politologe Oliver Strijbis am 20. November zu watson. Damals diskutierte die SVP, wer von den acht Bewerberinnen und Bewerbern aus der Partei es auf das Bundesratsticket schafft. Tatsächlich setzte die SVP neben Thomas Aeschi den politisch weitaus weniger erfahrenen Michael Graber aufs Ticket.",
+          "url": "https://www.watson.ch/schweiz/bundesrat/965068609-wer-wird-neuer-bundesrat-diese-wahlchancen-haben-aeschi-chiesa-und-co",
+          "priority": "M2",
+          "class": "C",
+          "role": null,
+          "stage": null,
+          "page": null,
+          "article_facts": {},
+          "original_source": {
+            "id": "watson-schweiz",
+            "name": "Watson – Schweiz",
+            "domain": "watson.ch",
+            "class": "C",
+            "priority": "M2",
+            "source_type": "medienbericht",
+            "reliably_identified": true,
+            "source_confidence": {
+              "level": "high",
+              "score": 90,
+              "basis": "configured_source_and_domain"
+            },
+            "source_usage": {
+              "independent_factcheck_eligible": true,
+              "legal_claim_preferred": false,
+              "note": null
+            }
+          },
+          "original_url": "https://watson.ch/schweiz/bundesrat/965068609-wer-wird-neuer-bundesrat-diese-wahlchancen-haben-aeschi-chiesa-und-co",
+          "discovery_channels": [
+            {
+              "id": "rss",
+              "source_id": "watson-schweiz",
+              "discovered_at": "2026-12-08T18:58:43.586204+00:00"
+            }
+          ],
+          "discovered_at": "2026-12-08T18:58:43.586204+00:00",
+          "canonical_url": "https://watson.ch/schweiz/bundesrat/965068609-wer-wird-neuer-bundesrat-diese-wahlchancen-haben-aeschi-chiesa-und-co",
+          "published_at": "2026-12-08T17:26:07+00:00",
+          "updated_at": "2026-12-08T17:26:08+00:00",
+          "source_type": "medienbericht",
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "configured_source_and_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          },
+          "publication_date_status": "known",
+          "newsletter_sent_at": null,
+          "received_at": null
+        }
+      ],
+      "risk_dossiers": [],
+      "article_detail": {
+        "summary": "Die Wahlbörse von Politologe Oliver Strijbis sieht den Tessiner Ständerat Marco Chiesa als klaren Favoriten für die Bundesratswahl. Trotzdem warnt Strijbis davor, Chiesa als Westschweizer Vertreter anzusehen. «Wenn Aeschi nicht mit Graber oder Wyssmann aufs Ticket kommt, wird er nicht gewählt»: Das sagte Politologe Oliver Strijbis am 20. November zu watson. Damals diskutierte die SVP, wer von den acht Bewerberinnen und Bewerbern aus der Partei es auf das Bundesratsticket schafft. Tatsächlich setzte die SVP neben Thomas Aeschi den politisch weitaus weniger erfahrenen Michael Graber aufs Ticket.",
+        "topics": [
+          "Bundesrat",
+          "Ständerat",
+          "Parteiticket"
+        ],
+        "figures": [],
+        "relevance": "Bundesrat · Ständerat · Parteiticket",
+        "basis": "Titel, Untertitel und strukturierte Monitorsignale",
+        "section": null,
+        "author": null,
+        "page_end": null,
+        "raw_scores": null,
+        "rationale": null,
+        "political_angle": null,
+        "risk_note": null,
+        "primary_sources": []
+      },
+      "published_at": "2026-12-08T17:26:07+00:00",
+      "updated_at": "2026-12-08T17:26:08+00:00",
+      "discovered_at": "2026-12-08T18:58:43.586204+00:00",
+      "published_date": "2026-12-08",
+      "updated_date": "2026-12-08",
+      "date_source": "structured_feed_or_api",
+      "freshness_basis": "published_today",
+      "relevance_score": 8,
+      "novelty_score": 7,
+      "quality_score": 7.6,
+      "quality_reasons": [
+        "core-topic:bundesratswahl",
+        "supporting-topic:bundesrat,ständerat",
+        "new-action:warnt",
+        "published-today"
+      ],
+      "quality_qualified": true
+    },
+    {
+      "event_id": "EV-B38A838650F7",
+      "weekday": "Dienstag",
+      "date": "2026-12-08",
+      "status": "Update",
       "source_stage": null,
       "headline": "INTERVIEW - Albert Rösti widerspricht Doris Leuthard: «Neue Kernkraftwerke sind viel sicherer",
       "summary": "Im Februar entscheidet die Schweiz über das AKW-Neubau-Verbot. Im Interview sagt Energieminister Albert Rösti, warum kleine Reaktoren schon vor 2050 realisiert werden könnten und seine Vorgängerin in der Atomdebatte falschliege.",
@@ -414,10 +2190,10 @@
           {
             "id": "rss",
             "source_id": "nzz-schweiz",
-            "discovered_at": "2026-12-08T08:02:05.786199+00:00"
+            "discovered_at": "2026-12-08T18:58:39.305342+00:00"
           }
         ],
-        "discovered_at": "2026-12-08T08:02:05.786199+00:00",
+        "discovered_at": "2026-12-08T18:58:39.305342+00:00",
         "canonical_url": "https://nzz.ch/schweiz/albert-roesti-widerspricht-doris-leuthard-neue-kernkraftwerke-sind-viel-sicherer-ld.10081149",
         "published_at": "2026-12-08T04:30:00+00:00",
         "updated_at": null,
@@ -473,10 +2249,10 @@
             {
               "id": "rss",
               "source_id": "nzz-schweiz",
-              "discovered_at": "2026-12-08T08:02:05.786199+00:00"
+              "discovered_at": "2026-12-08T18:58:39.305342+00:00"
             }
           ],
-          "discovered_at": "2026-12-08T08:02:05.786199+00:00",
+          "discovered_at": "2026-12-08T18:58:39.305342+00:00",
           "canonical_url": "https://nzz.ch/schweiz/albert-roesti-widerspricht-doris-leuthard-neue-kernkraftwerke-sind-viel-sicherer-ld.10081149",
           "published_at": "2026-12-08T04:30:00+00:00",
           "updated_at": null,
@@ -517,7 +2293,7 @@
       },
       "published_at": "2026-12-08T04:30:00+00:00",
       "updated_at": null,
-      "discovered_at": "2026-12-08T08:02:05.786199+00:00",
+      "discovered_at": "2026-12-08T18:58:39.305342+00:00",
       "published_date": "2026-12-08",
       "date_source": "structured_feed_or_api",
       "updated_date": null,
@@ -534,10 +2310,246 @@
       "quality_qualified": true
     },
     {
-      "event_id": "EV-A7CDC85F6D56",
+      "event_id": "EV-426B735560CD",
       "weekday": "Dienstag",
       "date": "2026-12-08",
       "status": "Neu",
+      "source_stage": null,
+      "headline": "SDA-MELDUNG Nationalrat ringt in EU-Debatte um Lohnschutz und Beihilfeaufsicht",
+      "summary": "(sda) Der Nationalrat hat am Dienstagvormittag die Detailberatung zum EU-Vertragspaket aufgenommen. Entscheide wurden noch keine getroffen - auch, weil die SVP die Debatte mit zahlreichen Fragen und Anträgen in die Länge zog.",
+      "why_important": "EU-Bezug · Nationalrat",
+      "post_approach": "(sda) Der Nationalrat hat am Dienstagvormittag die Detailberatung zum EU-Vertragspaket aufgenommen. Entscheide wurden noch keine getroffen - auch, weil die SVP die Debatte mit zahlreichen Fragen und Anträgen in die Länge zog. Der Monitor erfasst dazu 2 getrennte Quellen. Den Post auf EU-Bezug · Nationalrat zuspitzen und den konkreten politischen Konflikt bzw. die Folge für die Schweiz herausarbeiten.",
+      "source_display": "Schweizer Parlament",
+      "section": null,
+      "page": null,
+      "relevance_factors": [
+        "EU-Bezug",
+        "Nationalrat"
+      ],
+      "post_potential": 8,
+      "post_potential_exact": null,
+      "selected": true,
+      "source": {
+        "id": "ch-parlament",
+        "name": "Schweizer Parlament",
+        "title": "SDA-MELDUNG Nationalrat ringt in EU-Debatte um Lohnschutz und Beihilfeaufsicht",
+        "subtitle": "(sda) Der Nationalrat hat am Dienstagvormittag die Detailberatung zum EU-Vertragspaket aufgenommen. Entscheide wurden noch keine getroffen - auch, weil die SVP die Debatte mit zahlreichen Fragen und Anträgen in die Länge zog.",
+        "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261208131306112194158159026_bsd094.aspx",
+        "priority": "P1",
+        "class": "A",
+        "role": null,
+        "stage": null,
+        "page": null,
+        "article_facts": {},
+        "original_source": {
+          "id": "ch-parlament",
+          "name": "Schweizer Parlament",
+          "domain": "parlament.ch",
+          "class": "A",
+          "priority": "P1",
+          "source_type": "amtliche_primaerquelle",
+          "reliably_identified": true,
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "unique_configured_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          }
+        },
+        "original_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208131306112194158159026_bsd094.aspx",
+        "discovery_channels": [
+          {
+            "id": "rss",
+            "source_id": "ch-parlament",
+            "discovered_at": "2026-12-08T18:58:14.428987+00:00"
+          }
+        ],
+        "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+        "canonical_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208131306112194158159026_bsd094.aspx",
+        "published_at": "2026-12-08T11:13:02+00:00",
+        "updated_at": null,
+        "source_type": "amtliche_primaerquelle",
+        "source_confidence": {
+          "level": "high",
+          "score": 90,
+          "basis": "unique_configured_domain"
+        },
+        "source_usage": {
+          "independent_factcheck_eligible": true,
+          "legal_claim_preferred": false,
+          "note": null
+        },
+        "publication_date_status": "known",
+        "newsletter_sent_at": null,
+        "received_at": null
+      },
+      "sources": [
+        {
+          "id": "ch-parlament",
+          "name": "Schweizer Parlament",
+          "title": "SDA-MELDUNG Nationalrat ringt in EU-Debatte um Lohnschutz und Beihilfeaufsicht",
+          "subtitle": "(sda) Der Nationalrat hat am Dienstagvormittag die Detailberatung zum EU-Vertragspaket aufgenommen. Entscheide wurden noch keine getroffen - auch, weil die SVP die Debatte mit zahlreichen Fragen und Anträgen in die Länge zog.",
+          "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261208131306112194158159026_bsd094.aspx",
+          "priority": "P1",
+          "class": "A",
+          "role": null,
+          "stage": null,
+          "page": null,
+          "article_facts": {},
+          "original_source": {
+            "id": "ch-parlament",
+            "name": "Schweizer Parlament",
+            "domain": "parlament.ch",
+            "class": "A",
+            "priority": "P1",
+            "source_type": "amtliche_primaerquelle",
+            "reliably_identified": true,
+            "source_confidence": {
+              "level": "high",
+              "score": 90,
+              "basis": "unique_configured_domain"
+            },
+            "source_usage": {
+              "independent_factcheck_eligible": true,
+              "legal_claim_preferred": false,
+              "note": null
+            }
+          },
+          "original_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208131306112194158159026_bsd094.aspx",
+          "discovery_channels": [
+            {
+              "id": "rss",
+              "source_id": "ch-parlament",
+              "discovered_at": "2026-12-08T18:58:14.428987+00:00"
+            }
+          ],
+          "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+          "canonical_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208131306112194158159026_bsd094.aspx",
+          "published_at": "2026-12-08T11:13:02+00:00",
+          "updated_at": null,
+          "source_type": "amtliche_primaerquelle",
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "unique_configured_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          },
+          "publication_date_status": "known",
+          "newsletter_sent_at": null,
+          "received_at": null
+        },
+        {
+          "id": "ch-parlament",
+          "name": "Schweizer Parlament",
+          "title": "SDA-MELDUNG Nationalrat ringt in EU-Debatte um Lohnschutz und Beihilfeaufsicht",
+          "subtitle": "(sda) Der Nationalrat hat am Dienstagvormittag die Detailberatung zum EU-Vertragspaket aufgenommen. Entscheide wurden noch keine getroffen - auch, weil die SVP die Debatte mit zahlreichen Fragen und Anträgen in die Länge zog.",
+          "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261208124902722194158159026_bsd090.aspx",
+          "priority": "P1",
+          "class": "A",
+          "role": null,
+          "stage": null,
+          "page": null,
+          "article_facts": {},
+          "original_source": {
+            "id": "ch-parlament",
+            "name": "Schweizer Parlament",
+            "domain": "parlament.ch",
+            "class": "A",
+            "priority": "P1",
+            "source_type": "amtliche_primaerquelle",
+            "reliably_identified": true,
+            "source_confidence": {
+              "level": "high",
+              "score": 90,
+              "basis": "unique_configured_domain"
+            },
+            "source_usage": {
+              "independent_factcheck_eligible": true,
+              "legal_claim_preferred": false,
+              "note": null
+            }
+          },
+          "original_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208124902722194158159026_bsd090.aspx",
+          "discovery_channels": [
+            {
+              "id": "rss",
+              "source_id": "ch-parlament",
+              "discovered_at": "2026-12-08T18:58:14.428987+00:00"
+            }
+          ],
+          "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+          "canonical_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208124902722194158159026_bsd090.aspx",
+          "published_at": "2026-12-08T10:48:55+00:00",
+          "updated_at": null,
+          "source_type": "amtliche_primaerquelle",
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "unique_configured_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          },
+          "publication_date_status": "known",
+          "newsletter_sent_at": null,
+          "received_at": null
+        }
+      ],
+      "risk_dossiers": [],
+      "article_detail": {
+        "summary": "(sda) Der Nationalrat hat am Dienstagvormittag die Detailberatung zum EU-Vertragspaket aufgenommen. Entscheide wurden noch keine getroffen - auch, weil die SVP die Debatte mit zahlreichen Fragen und Anträgen in die Länge zog.",
+        "topics": [
+          "EU-Bezug",
+          "Nationalrat"
+        ],
+        "figures": [],
+        "relevance": "EU-Bezug · Nationalrat",
+        "basis": "Titel, Untertitel und strukturierte Monitorsignale",
+        "section": null,
+        "author": null,
+        "page_end": null,
+        "raw_scores": null,
+        "rationale": null,
+        "political_angle": null,
+        "risk_note": null,
+        "primary_sources": []
+      },
+      "published_at": "2026-12-08T10:48:55+00:00",
+      "updated_at": null,
+      "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+      "published_date": "2026-12-08",
+      "date_source": "structured_feed_or_api",
+      "updated_date": null,
+      "freshness_basis": "published_today",
+      "relevance_score": 8,
+      "novelty_score": 8,
+      "quality_score": 8.0,
+      "quality_reasons": [
+        "core-topic:vertragspaket",
+        "supporting-topic:nationalrat",
+        "primary-source",
+        "new-action:entscheid",
+        "published-today",
+        "multi-source",
+        "guard:primary-source-promoted"
+      ],
+      "quality_qualified": true
+    },
+    {
+      "event_id": "EV-A7CDC85F6D56",
+      "weekday": "Dienstag",
+      "date": "2026-12-08",
+      "status": "Update",
       "source_stage": null,
       "headline": "Bilaterale III – EU-Vertragspaket nimmt im Nationalrat erste Hürde – die Stimmen",
       "summary": "Nach langer Diskussion und SVP-Gegenwind der Entscheid: Der Nationalrat berät die Bilateralen III im Detail.",
@@ -589,10 +2601,10 @@
           {
             "id": "rss",
             "source_id": "srf-schweiz",
-            "discovered_at": "2026-12-08T08:02:08.623087+00:00"
+            "discovered_at": "2026-12-08T18:58:40.905383+00:00"
           }
         ],
-        "discovered_at": "2026-12-08T08:02:08.623087+00:00",
+        "discovered_at": "2026-12-08T18:58:40.905383+00:00",
         "canonical_url": "https://srf.ch/news/schweiz/bilaterale-iii-eu-vertragspaket-nimmt-im-nationalrat-erste-huerde-die-stimmen",
         "published_at": "2026-12-08T03:36:57+00:00",
         "updated_at": null,
@@ -648,10 +2660,10 @@
             {
               "id": "rss",
               "source_id": "srf-schweiz",
-              "discovered_at": "2026-12-08T08:02:08.623087+00:00"
+              "discovered_at": "2026-12-08T18:58:40.905383+00:00"
             }
           ],
-          "discovered_at": "2026-12-08T08:02:08.623087+00:00",
+          "discovered_at": "2026-12-08T18:58:40.905383+00:00",
           "canonical_url": "https://srf.ch/news/schweiz/bilaterale-iii-eu-vertragspaket-nimmt-im-nationalrat-erste-huerde-die-stimmen",
           "published_at": "2026-12-08T03:36:57+00:00",
           "updated_at": null,
@@ -692,7 +2704,7 @@
       },
       "published_at": "2026-12-08T03:36:57+00:00",
       "updated_at": null,
-      "discovered_at": "2026-12-08T08:02:08.623087+00:00",
+      "discovered_at": "2026-12-08T18:58:40.905383+00:00",
       "published_date": "2026-12-08",
       "date_source": "structured_feed_or_api",
       "updated_date": null,
@@ -710,7 +2722,7 @@
     }
   ],
   "candidate_sources": {
-    "web": 69,
+    "web": 90,
     "epaper": 0,
     "rescored": true
   },
@@ -828,10 +2840,10 @@
     }
   ],
   "quality": {
-    "source_warnings": 4,
+    "source_warnings": 2,
     "procedure_warnings": 0,
     "sources_attempted": 29,
-    "sources_successful": 25,
+    "sources_successful": 27,
     "source_statuses": [
       {
         "id": "ch-bund-news",
@@ -1049,16 +3061,16 @@
       {
         "id": "watson-schweiz",
         "name": "Watson – Schweiz",
-        "status": "unreachable",
-        "ok": false,
+        "status": "new_publication",
+        "ok": true,
         "retry": null,
         "diagnostics": null
       },
       {
         "id": "watson-front",
         "name": "Watson – Front",
-        "status": "unreachable",
-        "ok": false,
+        "status": "new_publication",
+        "ok": true,
         "retry": null,
         "diagnostics": null
       },
@@ -1074,7 +3086,7 @@
           "duplicates": 0,
           "additional_unknown_articles": 0,
           "last_successful_gmail_fetch_at": "2026-11-11T13:31:10.858160+00:00",
-          "feed_age_seconds": 2313261,
+          "feed_age_seconds": 2352454,
           "feed_stale": true,
           "stale_after_seconds": 2700
         }
@@ -1087,7 +3099,7 @@
       "duplicates": 0,
       "additional_unknown_articles": 0,
       "last_successful_gmail_fetch_at": "2026-11-11T13:31:10.858160+00:00",
-      "feed_age_seconds": 2313261,
+      "feed_age_seconds": 2352454,
       "feed_stale": true,
       "stale_after_seconds": 2700,
       "article_hints_total": 200,
@@ -1114,22 +3126,609 @@
       "quality_excluded_article_hints": 0
     },
     "selection_trace_counts": {
-      "selected": 2,
-      "excluded_freshness_or_post_potential": 235,
-      "excluded_quality": 2,
+      "selected": 7,
+      "excluded_freshness_or_post_potential": 246,
+      "excluded_quality": 20,
       "qualified_outside_top_10": 0
     }
   },
   "structured_date_enrichment": {
     "report_date": "2026-12-08",
-    "sources_checked": 10,
-    "items_enriched": 77,
-    "errors": [
-      "watson-schweiz: URLError: <urlopen error [Errno 101] Network is unreachable>",
-      "watson-front: URLError: <urlopen error [Errno 101] Network is unreachable>"
-    ]
+    "sources_checked": 12,
+    "items_enriched": 97,
+    "errors": []
   },
-  "news_delta": [],
+  "news_delta": [
+    {
+      "event_id": "EV-3EF07C5C506F",
+      "weekday": "Dienstag",
+      "date": "2026-12-08",
+      "status": "Neu",
+      "source_stage": null,
+      "headline": "SDA-MELDUNG Räte streiten weiter um Rüstungsfonds",
+      "summary": "(sda) Der Nationalrat will die Schaffung des geplanten Rüstungsfonds weiterhin von der Erhöhung der Mehrwertsteuer abhängig machen. Volk und Stände müssten dieser damit zustimmen. Die grosse Kammer stellt sich gegen den Ständerat. Dieser möchte den Fonds schon 2027 starten lassen. Der Monitor erfasst dazu 2 getrennte Quellen.",
+      "why_important": "Mehrwertsteuer · Nationalrat · Ständerat",
+      "post_approach": "(sda) Der Nationalrat will die Schaffung des geplanten Rüstungsfonds weiterhin von der Erhöhung der Mehrwertsteuer abhängig machen. Volk und Stände müssten dieser damit zustimmen. Die grosse Kammer stellt sich gegen den Ständerat. Dieser möchte den Fonds schon 2027 starten lassen. Der Monitor erfasst dazu 2 getrennte Quellen. Den Post auf Mehrwertsteuer · Nationalrat zuspitzen und den konkreten politischen Konflikt bzw. die Folge für die Schweiz herausarbeiten.",
+      "source_display": "Schweizer Parlament",
+      "section": null,
+      "page": null,
+      "relevance_factors": [
+        "Mehrwertsteuer",
+        "Nationalrat",
+        "Ständerat"
+      ],
+      "post_potential": 10,
+      "post_potential_exact": null,
+      "selected": true,
+      "source": {
+        "id": "ch-parlament",
+        "name": "Schweizer Parlament",
+        "title": "SDA-MELDUNG Räte streiten weiter um Rüstungsfonds",
+        "subtitle": "(sda) Der Nationalrat will die Schaffung des geplanten Rüstungsfonds weiterhin von der Erhöhung der Mehrwertsteuer abhängig machen. Volk und Stände müssten dieser damit zustimmen. Die grosse Kammer stellt sich gegen den Ständerat. Dieser möchte den Fonds schon 2027 starten lassen.",
+        "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261208105242175194158159026_bsd062.aspx",
+        "priority": "P1",
+        "class": "A",
+        "role": null,
+        "stage": null,
+        "page": null,
+        "article_facts": {},
+        "original_source": {
+          "id": "ch-parlament",
+          "name": "Schweizer Parlament",
+          "domain": "parlament.ch",
+          "class": "A",
+          "priority": "P1",
+          "source_type": "amtliche_primaerquelle",
+          "reliably_identified": true,
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "unique_configured_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          }
+        },
+        "original_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208105242175194158159026_bsd062.aspx",
+        "discovery_channels": [
+          {
+            "id": "rss",
+            "source_id": "ch-parlament",
+            "discovered_at": "2026-12-08T18:58:14.428987+00:00"
+          }
+        ],
+        "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+        "canonical_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208105242175194158159026_bsd062.aspx",
+        "published_at": "2026-12-08T08:52:39+00:00",
+        "updated_at": null,
+        "source_type": "amtliche_primaerquelle",
+        "source_confidence": {
+          "level": "high",
+          "score": 90,
+          "basis": "unique_configured_domain"
+        },
+        "source_usage": {
+          "independent_factcheck_eligible": true,
+          "legal_claim_preferred": false,
+          "note": null
+        },
+        "publication_date_status": "known",
+        "newsletter_sent_at": null,
+        "received_at": null
+      },
+      "sources": [
+        {
+          "id": "ch-parlament",
+          "name": "Schweizer Parlament",
+          "title": "SDA-MELDUNG Räte streiten weiter um Rüstungsfonds",
+          "subtitle": "(sda) Der Nationalrat will die Schaffung des geplanten Rüstungsfonds weiterhin von der Erhöhung der Mehrwertsteuer abhängig machen. Volk und Stände müssten dieser damit zustimmen. Die grosse Kammer stellt sich gegen den Ständerat. Dieser möchte den Fonds schon 2027 starten lassen.",
+          "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261208105242175194158159026_bsd062.aspx",
+          "priority": "P1",
+          "class": "A",
+          "role": null,
+          "stage": null,
+          "page": null,
+          "article_facts": {},
+          "original_source": {
+            "id": "ch-parlament",
+            "name": "Schweizer Parlament",
+            "domain": "parlament.ch",
+            "class": "A",
+            "priority": "P1",
+            "source_type": "amtliche_primaerquelle",
+            "reliably_identified": true,
+            "source_confidence": {
+              "level": "high",
+              "score": 90,
+              "basis": "unique_configured_domain"
+            },
+            "source_usage": {
+              "independent_factcheck_eligible": true,
+              "legal_claim_preferred": false,
+              "note": null
+            }
+          },
+          "original_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208105242175194158159026_bsd062.aspx",
+          "discovery_channels": [
+            {
+              "id": "rss",
+              "source_id": "ch-parlament",
+              "discovered_at": "2026-12-08T18:58:14.428987+00:00"
+            }
+          ],
+          "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+          "canonical_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208105242175194158159026_bsd062.aspx",
+          "published_at": "2026-12-08T08:52:39+00:00",
+          "updated_at": null,
+          "source_type": "amtliche_primaerquelle",
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "unique_configured_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          },
+          "publication_date_status": "known",
+          "newsletter_sent_at": null,
+          "received_at": null
+        },
+        {
+          "id": "ch-parlament",
+          "name": "Schweizer Parlament",
+          "title": "SDA-MELDUNG Räte streiten weiter um Rüstungsfonds",
+          "subtitle": "(sda) National- und Ständerat streiten weiterhin um die Bedingungen für den geplanten Rüstungsfonds. Die grosse Kammer will die Schaffung des Fonds weiterhin von der Erhöhung der Mehrwertsteuer abhängig machen.",
+          "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261208101123243194158159026_bsd049.aspx",
+          "priority": "P1",
+          "class": "A",
+          "role": null,
+          "stage": null,
+          "page": null,
+          "article_facts": {},
+          "original_source": {
+            "id": "ch-parlament",
+            "name": "Schweizer Parlament",
+            "domain": "parlament.ch",
+            "class": "A",
+            "priority": "P1",
+            "source_type": "amtliche_primaerquelle",
+            "reliably_identified": true,
+            "source_confidence": {
+              "level": "high",
+              "score": 90,
+              "basis": "unique_configured_domain"
+            },
+            "source_usage": {
+              "independent_factcheck_eligible": true,
+              "legal_claim_preferred": false,
+              "note": null
+            }
+          },
+          "original_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208101123243194158159026_bsd049.aspx",
+          "discovery_channels": [
+            {
+              "id": "rss",
+              "source_id": "ch-parlament",
+              "discovered_at": "2026-12-08T18:58:14.428987+00:00"
+            }
+          ],
+          "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+          "canonical_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208101123243194158159026_bsd049.aspx",
+          "published_at": "2026-12-08T08:11:19+00:00",
+          "updated_at": null,
+          "source_type": "amtliche_primaerquelle",
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "unique_configured_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          },
+          "publication_date_status": "known",
+          "newsletter_sent_at": null,
+          "received_at": null
+        }
+      ],
+      "risk_dossiers": [],
+      "article_detail": {
+        "summary": "(sda) Der Nationalrat will die Schaffung des geplanten Rüstungsfonds weiterhin von der Erhöhung der Mehrwertsteuer abhängig machen. Volk und Stände müssten dieser damit zustimmen. Die grosse Kammer stellt sich gegen den Ständerat. Dieser möchte den Fonds schon 2027 starten lassen. Der Monitor erfasst dazu 2 getrennte Quellen.",
+        "topics": [
+          "Mehrwertsteuer",
+          "Nationalrat",
+          "Ständerat"
+        ],
+        "figures": [],
+        "relevance": "Mehrwertsteuer · Nationalrat · Ständerat",
+        "basis": "Titel, Untertitel und strukturierte Monitorsignale",
+        "section": null,
+        "author": null,
+        "page_end": null,
+        "raw_scores": null,
+        "rationale": null,
+        "political_angle": null,
+        "risk_note": null,
+        "primary_sources": []
+      },
+      "published_at": "2026-12-08T08:11:19+00:00",
+      "updated_at": null,
+      "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+      "published_date": "2026-12-08",
+      "date_source": "structured_feed_or_api",
+      "updated_date": null,
+      "freshness_basis": "published_today",
+      "relevance_score": 9,
+      "novelty_score": 8,
+      "quality_score": 8.6,
+      "quality_reasons": [
+        "core-topic:mehrwertsteuer",
+        "supporting-topic:nationalrat,ständerat",
+        "primary-source",
+        "new-action:stellt sich gegen",
+        "published-today",
+        "multi-source"
+      ],
+      "quality_qualified": true
+    },
+    {
+      "event_id": "EV-CD93E7F77C0F",
+      "weekday": "Dienstag",
+      "date": "2026-12-08",
+      "status": "Neu",
+      "source_stage": null,
+      "headline": "SDA-MELDUNG Ständerat befürwortet Kürzung beim SRG-Auslandsangebot",
+      "summary": "(sda) Für das SRG-Auslandsangebot soll im nächsten Jahr weniger Geld zur Verfügung stehen. Der Ständerat wollte in der Budgetberatung am Dienstag bei den vom Bundesrat beantragten 16 Millionen Franken bleiben.",
+      "why_important": "Bundesrat · Ständerat",
+      "post_approach": "(sda) Für das SRG-Auslandsangebot soll im nächsten Jahr weniger Geld zur Verfügung stehen. Der Ständerat wollte in der Budgetberatung am Dienstag bei den vom Bundesrat beantragten 16 Millionen Franken bleiben. Den Post auf Bundesrat · Ständerat zuspitzen und den konkreten politischen Konflikt bzw. die Folge für die Schweiz herausarbeiten.",
+      "source_display": "Schweizer Parlament",
+      "section": null,
+      "page": null,
+      "relevance_factors": [
+        "Bundesrat",
+        "Ständerat"
+      ],
+      "post_potential": 10,
+      "post_potential_exact": null,
+      "selected": true,
+      "source": {
+        "id": "ch-parlament",
+        "name": "Schweizer Parlament",
+        "title": "SDA-MELDUNG Ständerat befürwortet Kürzung beim SRG-Auslandsangebot",
+        "subtitle": "(sda) Für das SRG-Auslandsangebot soll im nächsten Jahr weniger Geld zur Verfügung stehen. Der Ständerat wollte in der Budgetberatung am Dienstag bei den vom Bundesrat beantragten 16 Millionen Franken bleiben.",
+        "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261208121057176194158159026_bsd077.aspx",
+        "priority": "P1",
+        "class": "A",
+        "role": null,
+        "stage": null,
+        "page": null,
+        "article_facts": {},
+        "original_source": {
+          "id": "ch-parlament",
+          "name": "Schweizer Parlament",
+          "domain": "parlament.ch",
+          "class": "A",
+          "priority": "P1",
+          "source_type": "amtliche_primaerquelle",
+          "reliably_identified": true,
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "unique_configured_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          }
+        },
+        "original_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208121057176194158159026_bsd077.aspx",
+        "discovery_channels": [
+          {
+            "id": "rss",
+            "source_id": "ch-parlament",
+            "discovered_at": "2026-12-08T18:58:14.428987+00:00"
+          }
+        ],
+        "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+        "canonical_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208121057176194158159026_bsd077.aspx",
+        "published_at": "2026-12-08T10:10:48+00:00",
+        "updated_at": null,
+        "source_type": "amtliche_primaerquelle",
+        "source_confidence": {
+          "level": "high",
+          "score": 90,
+          "basis": "unique_configured_domain"
+        },
+        "source_usage": {
+          "independent_factcheck_eligible": true,
+          "legal_claim_preferred": false,
+          "note": null
+        },
+        "publication_date_status": "known",
+        "newsletter_sent_at": null,
+        "received_at": null
+      },
+      "sources": [
+        {
+          "id": "ch-parlament",
+          "name": "Schweizer Parlament",
+          "title": "SDA-MELDUNG Ständerat befürwortet Kürzung beim SRG-Auslandsangebot",
+          "subtitle": "(sda) Für das SRG-Auslandsangebot soll im nächsten Jahr weniger Geld zur Verfügung stehen. Der Ständerat wollte in der Budgetberatung am Dienstag bei den vom Bundesrat beantragten 16 Millionen Franken bleiben.",
+          "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261208121057176194158159026_bsd077.aspx",
+          "priority": "P1",
+          "class": "A",
+          "role": null,
+          "stage": null,
+          "page": null,
+          "article_facts": {},
+          "original_source": {
+            "id": "ch-parlament",
+            "name": "Schweizer Parlament",
+            "domain": "parlament.ch",
+            "class": "A",
+            "priority": "P1",
+            "source_type": "amtliche_primaerquelle",
+            "reliably_identified": true,
+            "source_confidence": {
+              "level": "high",
+              "score": 90,
+              "basis": "unique_configured_domain"
+            },
+            "source_usage": {
+              "independent_factcheck_eligible": true,
+              "legal_claim_preferred": false,
+              "note": null
+            }
+          },
+          "original_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208121057176194158159026_bsd077.aspx",
+          "discovery_channels": [
+            {
+              "id": "rss",
+              "source_id": "ch-parlament",
+              "discovered_at": "2026-12-08T18:58:14.428987+00:00"
+            }
+          ],
+          "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+          "canonical_url": "https://parlament.ch/de/services/news/Seiten/2026/20261208121057176194158159026_bsd077.aspx",
+          "published_at": "2026-12-08T10:10:48+00:00",
+          "updated_at": null,
+          "source_type": "amtliche_primaerquelle",
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "unique_configured_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          },
+          "publication_date_status": "known",
+          "newsletter_sent_at": null,
+          "received_at": null
+        }
+      ],
+      "risk_dossiers": [],
+      "article_detail": {
+        "summary": "(sda) Für das SRG-Auslandsangebot soll im nächsten Jahr weniger Geld zur Verfügung stehen. Der Ständerat wollte in der Budgetberatung am Dienstag bei den vom Bundesrat beantragten 16 Millionen Franken bleiben.",
+        "topics": [
+          "Bundesrat",
+          "Ständerat"
+        ],
+        "figures": [],
+        "relevance": "Bundesrat · Ständerat",
+        "basis": "Titel, Untertitel und strukturierte Monitorsignale",
+        "section": null,
+        "author": null,
+        "page_end": null,
+        "raw_scores": null,
+        "rationale": null,
+        "political_angle": null,
+        "risk_note": null,
+        "primary_sources": []
+      },
+      "published_at": "2026-12-08T10:10:48+00:00",
+      "updated_at": null,
+      "discovered_at": "2026-12-08T18:58:14.428987+00:00",
+      "published_date": "2026-12-08",
+      "date_source": "structured_feed_or_api",
+      "updated_date": null,
+      "freshness_basis": "published_today",
+      "relevance_score": 9,
+      "novelty_score": 7,
+      "quality_score": 8.2,
+      "quality_reasons": [
+        "core-topic:srg",
+        "supporting-topic:bundesrat,ständerat",
+        "primary-source",
+        "new-action:beantragt",
+        "published-today"
+      ],
+      "quality_qualified": true
+    },
+    {
+      "event_id": "EV-4DDDDEA808E3",
+      "weekday": "Dienstag",
+      "date": "2026-12-08",
+      "status": "Update",
+      "source_stage": null,
+      "headline": "Die Macht der Alpen-Opec: Wie das Stromabkommen im Ständerat kippte",
+      "summary": "Weil die Bergkantone um ihre Hoheit über die Wasserkraft fürchten, scheiterte der Stromdeal mit der EU im Ständerat. Ihn abzuschreiben, wäre allerdings verfrüht.",
+      "why_important": "EU-Bezug · Ständerat · Stromabkommen Schweiz–EU",
+      "post_approach": "Weil die Bergkantone um ihre Hoheit über die Wasserkraft fürchten, scheiterte der Stromdeal mit der EU im Ständerat. Ihn abzuschreiben, wäre allerdings verfrüht. Den Post auf EU-Bezug · Ständerat zuspitzen und den konkreten politischen Konflikt bzw. die Folge für die Schweiz herausarbeiten.",
+      "source_display": "NZZ",
+      "section": null,
+      "page": null,
+      "relevance_factors": [
+        "EU-Bezug",
+        "Ständerat",
+        "Stromabkommen Schweiz–EU"
+      ],
+      "post_potential": 10,
+      "post_potential_exact": null,
+      "selected": false,
+      "source": {
+        "id": "nzz-schweiz",
+        "name": "NZZ – Schweiz",
+        "title": "Die Macht der Alpen-Opec: Wie das Stromabkommen im Ständerat kippte",
+        "subtitle": "Weil die Bergkantone um ihre Hoheit über die Wasserkraft fürchten, scheiterte der Stromdeal mit der EU im Ständerat. Ihn abzuschreiben, wäre allerdings verfrüht.",
+        "url": "https://www.nzz.ch/schweiz/die-bergkantone-bringen-den-stromdeal-mit-der-eu-ins-wanken-aber-nicht-zu-fall-ld.10085629",
+        "priority": "M1",
+        "class": "B",
+        "role": null,
+        "stage": null,
+        "page": null,
+        "article_facts": {},
+        "original_source": {
+          "id": "nzz-schweiz",
+          "name": "NZZ – Schweiz",
+          "domain": "nzz.ch",
+          "class": "B",
+          "priority": "M1",
+          "source_type": "medienbericht",
+          "reliably_identified": true,
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "configured_source_and_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          }
+        },
+        "original_url": "https://nzz.ch/schweiz/die-bergkantone-bringen-den-stromdeal-mit-der-eu-ins-wanken-aber-nicht-zu-fall-ld.10085629",
+        "discovery_channels": [
+          {
+            "id": "rss",
+            "source_id": "nzz-schweiz",
+            "discovered_at": "2026-12-08T18:58:39.305342+00:00"
+          }
+        ],
+        "discovered_at": "2026-12-08T18:58:39.305342+00:00",
+        "canonical_url": "https://nzz.ch/schweiz/die-bergkantone-bringen-den-stromdeal-mit-der-eu-ins-wanken-aber-nicht-zu-fall-ld.10085629",
+        "published_at": "2026-12-08T16:22:32+00:00",
+        "updated_at": null,
+        "source_type": "medienbericht",
+        "source_confidence": {
+          "level": "high",
+          "score": 90,
+          "basis": "configured_source_and_domain"
+        },
+        "source_usage": {
+          "independent_factcheck_eligible": true,
+          "legal_claim_preferred": false,
+          "note": null
+        },
+        "publication_date_status": "known",
+        "newsletter_sent_at": null,
+        "received_at": null
+      },
+      "sources": [
+        {
+          "id": "nzz-schweiz",
+          "name": "NZZ – Schweiz",
+          "title": "Die Macht der Alpen-Opec: Wie das Stromabkommen im Ständerat kippte",
+          "subtitle": "Weil die Bergkantone um ihre Hoheit über die Wasserkraft fürchten, scheiterte der Stromdeal mit der EU im Ständerat. Ihn abzuschreiben, wäre allerdings verfrüht.",
+          "url": "https://www.nzz.ch/schweiz/die-bergkantone-bringen-den-stromdeal-mit-der-eu-ins-wanken-aber-nicht-zu-fall-ld.10085629",
+          "priority": "M1",
+          "class": "B",
+          "role": null,
+          "stage": null,
+          "page": null,
+          "article_facts": {},
+          "original_source": {
+            "id": "nzz-schweiz",
+            "name": "NZZ – Schweiz",
+            "domain": "nzz.ch",
+            "class": "B",
+            "priority": "M1",
+            "source_type": "medienbericht",
+            "reliably_identified": true,
+            "source_confidence": {
+              "level": "high",
+              "score": 90,
+              "basis": "configured_source_and_domain"
+            },
+            "source_usage": {
+              "independent_factcheck_eligible": true,
+              "legal_claim_preferred": false,
+              "note": null
+            }
+          },
+          "original_url": "https://nzz.ch/schweiz/die-bergkantone-bringen-den-stromdeal-mit-der-eu-ins-wanken-aber-nicht-zu-fall-ld.10085629",
+          "discovery_channels": [
+            {
+              "id": "rss",
+              "source_id": "nzz-schweiz",
+              "discovered_at": "2026-12-08T18:58:39.305342+00:00"
+            }
+          ],
+          "discovered_at": "2026-12-08T18:58:39.305342+00:00",
+          "canonical_url": "https://nzz.ch/schweiz/die-bergkantone-bringen-den-stromdeal-mit-der-eu-ins-wanken-aber-nicht-zu-fall-ld.10085629",
+          "published_at": "2026-12-08T16:22:32+00:00",
+          "updated_at": null,
+          "source_type": "medienbericht",
+          "source_confidence": {
+            "level": "high",
+            "score": 90,
+            "basis": "configured_source_and_domain"
+          },
+          "source_usage": {
+            "independent_factcheck_eligible": true,
+            "legal_claim_preferred": false,
+            "note": null
+          },
+          "publication_date_status": "known",
+          "newsletter_sent_at": null,
+          "received_at": null
+        }
+      ],
+      "risk_dossiers": [],
+      "article_detail": {
+        "summary": "Weil die Bergkantone um ihre Hoheit über die Wasserkraft fürchten, scheiterte der Stromdeal mit der EU im Ständerat. Ihn abzuschreiben, wäre allerdings verfrüht.",
+        "topics": [
+          "EU-Bezug",
+          "Ständerat",
+          "Stromabkommen Schweiz–EU"
+        ],
+        "figures": [],
+        "relevance": "EU-Bezug · Ständerat · Stromabkommen Schweiz–EU",
+        "basis": "Titel, Untertitel und strukturierte Monitorsignale",
+        "section": null,
+        "author": null,
+        "page_end": null,
+        "raw_scores": null,
+        "rationale": null,
+        "political_angle": null,
+        "risk_note": null,
+        "primary_sources": []
+      },
+      "published_at": "2026-12-08T16:22:32+00:00",
+      "updated_at": null,
+      "discovered_at": "2026-12-08T18:58:39.305342+00:00",
+      "published_date": "2026-12-08",
+      "date_source": "structured_feed_or_api",
+      "updated_date": null,
+      "freshness_basis": "published_today",
+      "relevance_score": 8,
+      "novelty_score": 4,
+      "quality_score": 6.4,
+      "quality_reasons": [
+        "core-topic:schweiz–eu,stromabkommen",
+        "supporting-topic:ständerat",
+        "published-today"
+      ],
+      "quality_qualified": false
+    }
+  ],
   "freshness_policy": {
     "timezone": "Europe/Zurich",
     "rule": "published_today_or_material_update_today",
@@ -1137,11 +3736,11 @@
     "report_date": "2026-12-08",
     "public_list_semantics": "fresh_today_and_quality_qualified",
     "structured_dates_preferred": true,
-    "html_date_fallback_items": 15,
-    "fresh_delta_count": 0,
-    "fresh_pool_count": 4,
-    "public_news_count": 2,
-    "filtered_candidates": 10
+    "html_date_fallback_items": 16,
+    "fresh_delta_count": 3,
+    "fresh_pool_count": 27,
+    "public_news_count": 8,
+    "filtered_candidates": 6
   },
   "quality_policy": {
     "max_items": 10,
@@ -1150,14 +3749,14 @@
     "novelty_min": 5,
     "quality_min": 5.8,
     "quality_formula": "0.6*relevance + 0.4*novelty",
-    "qualified_count": 2,
+    "qualified_count": 7,
     "contextual_guard": true,
     "stage_counts": {
-      "fresh_pool": 4,
-      "qualified_before_context_guard": 2,
-      "qualified_after_context_guard": 2,
-      "qualified_after_clustering_and_digest_guard": 2,
-      "published_candidates": 2
+      "fresh_pool": 27,
+      "qualified_before_context_guard": 8,
+      "qualified_after_context_guard": 7,
+      "qualified_after_clustering_and_digest_guard": 7,
+      "published_candidates": 7
     },
     "foreign_comparison_is_not_swiss_relevance": true,
     "srg_wahlbarometer_exception": true,
@@ -1324,9 +3923,9 @@
   "delta": {
     "mode": "new_or_materially_changed_since_last_complete_run",
     "baseline_generated_at": "2026-11-10T09:14:30.605713+01:00",
-    "news_count": 2,
+    "news_count": 7,
     "procedure_count": 2,
     "risk_count": 1,
-    "hit_count": 5
+    "hit_count": 10
   }
 }

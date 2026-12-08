@@ -1161,7 +1161,7 @@
       "auto_resolve": false,
       "reminder_id": "procedure:eu-ch-package-2025-0162r-nle:oeil_interim:review",
       "created_at": "2026-10-27T20:45:56.056821+00:00",
-      "updated_at": "2026-12-08T08:09:49.359858+00:00",
+      "updated_at": "2026-12-08T19:07:43.643295+00:00",
       "status": "open",
       "history": [
         {
@@ -1287,7 +1287,7 @@
       "auto_resolve": false,
       "reminder_id": "risk:patriot:website-review",
       "created_at": "2026-10-29T00:26:54.954314+00:00",
-      "updated_at": "2026-12-08T08:09:49.359858+00:00",
+      "updated_at": "2026-12-08T19:07:43.643295+00:00",
       "status": "open",
       "history": [
         {
@@ -2075,7 +2075,7 @@
       "auto_resolve": false,
       "reminder_id": "procedure:eu-ch-package-2025-0162r-nle:oeil_consent:review",
       "created_at": "2026-11-11T08:18:33.037472+00:00",
-      "updated_at": "2026-12-08T08:09:49.359858+00:00",
+      "updated_at": "2026-12-08T19:07:43.643295+00:00",
       "status": "open",
       "history": [
         {
@@ -3238,8 +3238,50 @@
           "action": "opened"
         }
       ]
+    },
+    "event:EV-C6EE64CA323C:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-C6EE64CA323C",
+      "title": "Stimmen aus der Community – «dialog»-Community lehnt höhere Mehrwertsteuer für Armee ab",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "ahv13"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-C6EE64CA323C:primary-source",
+      "created_at": "2026-12-08T19:07:43.643295+00:00",
+      "updated_at": "2026-12-08T19:07:43.643295+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-08T19:07:43.643295+00:00",
+          "action": "opened"
+        }
+      ]
+    },
+    "event:EV-9DDEB592E4EC:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-9DDEB592E4EC",
+      "title": "Zürcher Stadtfinanzen: Zürcher SP-Präsident: «Wir dürfen der UBS kein Steuergeschenk machen",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "ubs"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-9DDEB592E4EC:primary-source",
+      "created_at": "2026-12-08T19:07:43.643295+00:00",
+      "updated_at": "2026-12-08T19:07:43.643295+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-08T19:07:43.643295+00:00",
+          "action": "opened"
+        }
+      ]
     }
   },
-  "open_count": 50,
-  "updated_at": "2026-12-08T08:09:49.359858+00:00"
+  "open_count": 52,
+  "updated_at": "2026-12-08T19:07:43.643295+00:00"
 }
