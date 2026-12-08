@@ -100,6 +100,12 @@
   <main class="nv nn" id="nn">
 
     <div id="nnFehler" hidden></div>
+    <section id="ngoBegrenzterFokus" class="ngo-hinweis" data-api-basis="https://raspireto.tail0f8191.ts.net:10000" aria-labelledby="ngoFokusTitel" hidden>
+      <h2 id="ngoFokusTitel" hidden></h2>
+      <p role="status" aria-live="polite"></p>
+      <ul class="ngo-fokus-beziehungen" hidden></ul>
+      <p><a href="./cockpit.html">Zurück zum Cockpit</a></p>
+    </section>
 
     <div class="ngo-steuerung">
       <div class="ngo-steuerzeile">
@@ -402,7 +408,6 @@
   <!-- Lokal gebuendelt: keine Schriften, kein Tailwind, keine
        Grafikbibliothek von aussen. Ausnahme ist die Besuchszaehlung
        am Dateiende. -->
-  <script src="../assets/vendor/d3-force-bundle.min.js"></script>
   <script>
     (() => {
       const box = document.getElementById('nnFehler');
@@ -413,6 +418,9 @@
         .forEach(element => { element.hidden = true; });
     })();
   </script>
+
+  <script src="../assets/ngo/ngo-api-client.js?v=20261125a"></script>
+  <script src="../assets/ngo/ngo-fokus.js?v=20261208"></script>
 
   <!-- Besuchszaehlung wie auf den uebrigen Seiten. Einzige Ressource dieser
        Seiten, die zur Laufzeit von aussen kommt. -->
