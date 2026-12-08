@@ -27,6 +27,18 @@ def validate(rows):
         if not isinstance(day, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
             raise ValueError(f"{qid}: gueltig_ab muss YYYY-MM-DD sein.")
         date.fromisoformat(day)
+        if "pairs" in row:
+            pairs = row["pairs"]
+            if (row.get("fragetyp") != "matching" or not isinstance(pairs, list)
+                    or not 2 <= len(pairs) <= 8
+                    or any(not isinstance(p, dict) or set(p) != {"left", "right"}
+                           or any(not isinstance(s, str) or not s.strip() for s in p.values())
+                           for p in pairs)
+                    or len({p["left"] for p in pairs}) != len(pairs)
+                    or len({p["right"] for p in pairs}) < 2
+                    or any(k in row for k in ("optionen", "korrekte_option", "richtige_antwort"))):
+                raise ValueError(f"{qid}: ungültige Zuordnungsfrage.")
+            continue
         choices, answer = row.get("optionen"), row.get("korrekte_option")
         if (not isinstance(choices, list) or len(choices) < 2
                 or any(not isinstance(choice, str) or not choice.strip() for choice in choices)

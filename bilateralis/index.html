@@ -250,6 +250,13 @@ h1.page-title{font-family:var(--serif);font-size:1.85rem;font-weight:800;margin:
 .center{text-align:center;}
 footer.foot{text-align:center;color:var(--muted-2);font-size:.76rem;padding:30px 0 10px;}
 
+.match-row{display:grid;gap:.35rem;border:1px solid #d8d8d3;border-radius:.65rem;padding:.75rem}
+.match-row select{max-width:100%;width:100%;font:inherit;padding:.45rem;color:inherit;background:white;border:1px solid #777;border-radius:.3rem}
+.match-feedback:empty{display:none}
+.match-correct{color:var(--correct)}
+.match-incorrect{color:var(--incorrect)}
+.q-glossary{margin:.6rem 0;line-height:1.5}
+.q-glossary summary{cursor:pointer;font-weight:600}
 </style>
 </head>
 <body>
@@ -880,9 +887,11 @@ function renderQuestion(){
   const diff=(q.schwierigkeit||"mittel").toLowerCase();
   const neu=isNeu(q);
   const isMatching = q.fragetyp==="matching";
+  const pairMatching = isMatching && Array.isArray(q.pairs);
+  const pairChoices = pairMatching ? shuffle([...new Set(q.pairs.map(pair=>pair.right))]) : [];
 
   const typeHints = {
-    matching:"Ordne die Vertragsstellen korrekt zu – wähle die stimmige Zuordnung.",
+    matching:"Ordne die Begriffe oder Aussagen korrekt zu.",
     was_steht_wirklich_drin:"Was steht wirklich im Vertragstext?",
     mythos_oder_fakt:"Mythos oder Fakt – wähle die zutreffende Aussage.",
     schaetzfrage:"Schätzfrage – welche Zahl/Frist/Schwelle stimmt?",
@@ -907,8 +916,15 @@ function renderQuestion(){
       </div>
       <div class="q-text">${esc(q.frage)}</div>
       <div class="q-type-hint">${esc(typeHints[q.fragetyp]||"")}</div>
+      ${q.tooltip?`<details class="q-glossary"><summary>Begriffshilfe</summary>${esc(q.tooltip)}</details>`:""}
       <div class="answers" id="answers">`;
 
+  if(pairMatching){
+    q.pairs.forEach((pair,index)=>{
+      html+=`<label class="match-row"><span>${esc(pair.left)}</span><select class="match-select" data-pair="${index}"><option value="">Bitte auswählen</option>${pairChoices.map((choice,i)=>`<option value="${i}">${esc(choice)}</option>`).join("")}</select><small class="match-feedback"></small></label>`;
+    });
+    html+=`<button type="button" id="checkMatch" class="btn btn-gold" disabled>Zuordnung prüfen</button>`;
+  }else{
   const letters=["A","B","C","D","E","F"];
   q.optionen.forEach((opt,i)=>{
     // Matching-Optionen mit " / " hübsch in Zeilen aufteilen
@@ -924,6 +940,7 @@ function renderQuestion(){
       <span class="res"></span>
     </button>`;
   });
+  }
 
   html += `</div></div>
     <div id="explainSlot"></div>
@@ -941,15 +958,31 @@ function renderQuestion(){
       SESSION=null; renderDashboard();
     }
   });
-  APP.querySelectorAll(".answer").forEach(el=>el.addEventListener("click",()=>handleAnswer(parseInt(el.dataset.i,10))));
+  if(pairMatching){
+    const selects=Array.from(APP.querySelectorAll(".match-select"));
+    const button=$("#checkMatch");
+    selects.forEach(select=>select.addEventListener("change",()=>{
+      button.disabled=selects.some(item=>item.value==="");
+    }));
+    button.addEventListener("click",()=>{
+      const chosen=selects.map(select=>pairChoices[Number(select.value)]);
+      const correct=chosen.map((choice,i)=>choice===q.pairs[i].right);
+      button.disabled=true;
+      selects.forEach((select,i)=>{
+        select.disabled=true;
+        const feedback=select.parentElement.querySelector(".match-feedback");
+        feedback.textContent=correct[i] ? "✓ Richtig" : "✗ Richtig: "+q.pairs[i].right;
+        feedback.classList.add(correct[i]?"match-correct":"match-incorrect");
+      });
+      recordAnswer(chosen,correct.every(Boolean));
+    },{once:true});
+  }else APP.querySelectorAll(".answer").forEach(el=>el.addEventListener("click",()=>handleAnswer(parseInt(el.dataset.i,10))));
 }
 
 function handleAnswer(chosen){
   const S=SESSION, q=S.questions[S.idx];
   const correctIdx = q.korrekte_option;
   const isCorrect = chosen===correctIdx;
-  const isMatching = q.fragetyp==="matching";
-  const diff=(q.schwierigkeit||"mittel").toLowerCase();
 
   // Buttons sperren + einfärben
   APP.querySelectorAll(".answer").forEach(el=>{
@@ -959,6 +992,13 @@ function handleAnswer(chosen){
     else if(i===chosen){ el.classList.add("incorrect"); el.querySelector(".res").textContent="✗"; }
   });
 
+  recordAnswer(chosen,isCorrect);
+}
+
+function recordAnswer(chosen,isCorrect){
+  const S=SESSION, q=S.questions[S.idx];
+  const isMatching = q.fragetyp==="matching";
+  const diff=(q.schwierigkeit||"mittel").toLowerCase();
   // VP berechnen
   let gained=0;
   if(isCorrect){
