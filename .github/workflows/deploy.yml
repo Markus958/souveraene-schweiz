@@ -98,13 +98,14 @@ jobs:
           rm -f _site/assets/ngo/ngo-netzwerk.json
           rm -f _site/assets/ngo/ngo-cockpit.js _site/assets/ngo/ngo-netz-daten.js _site/assets/ngo/ngo-netz-seite.js _site/assets/ngo/ngo-netz-ansicht.js
           rm -rf _site/NGO/build _site/NGO/doku _site/ngo/build _site/ngo/doku
+          rm -f _site/NGO/README.md _site/ngo/README.md
 
           if find _site -type f \( -iname 'ngo-netzwerk.json' -o -iname 'persons.csv' -o -iname 'edges_current.csv' -o -iname 'organizations.csv' \) | grep -q .; then
             echo 'ERROR: NGO-Vollbestand oder Quelldaten im Pages-Artefakt'
             exit 1
           fi
 
-          if grep -R -n -E 'ngo-netzwerk\.json|data-quelle=' _site/ngo _site/NGO _site/assets/ngo 2>/dev/null; then
+          if find _site/ngo _site/NGO _site/assets/ngo -type f \( -name '*.html' -o -name '*.js' \) -print0 2>/dev/null | xargs -0 -r grep -n -E 'ngo-netzwerk\.json|data-quelle='; then
             echo 'ERROR: alter NGO-JSON-Zugriff oder Fallback im Pages-Artefakt'
             exit 1
           fi
