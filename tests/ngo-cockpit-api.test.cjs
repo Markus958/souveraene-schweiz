@@ -7,6 +7,7 @@ const root = path.resolve(__dirname, '..');
 const clientSource = fs.readFileSync(path.join(root, 'assets/ngo/ngo-api-client.js'), 'utf8');
 const cockpitSource = fs.readFileSync(path.join(root, 'assets/ngo/ngo-cockpit-api.js'), 'utf8');
 const cockpitHtml = fs.readFileSync(path.join(root, 'NGO/cockpit.html'), 'utf8');
+const deploySource = fs.readFileSync(path.join(root, '.github/workflows/deploy.yml'), 'utf8');
 
 const calls = [];
 const context = {
@@ -54,6 +55,8 @@ const api = context.window.NgoApi({basis: 'https://api.example.test:10000/'});
   assert.match(cockpitHtml, /ngo-api-client\.js/);
   assert.match(cockpitHtml, /ngo-cockpit-api\.js/);
   assert.doesNotMatch(cockpitHtml, /ngo-netz-daten\.js/);
+  assert.match(deploySource, /rm -f _site\/assets\/ngo\/ngo-netzwerk\.json/);
+  assert.match(deploySource, /alter NGO-JSON-Zugriff oder Fallback/);
 
   console.log('NGO cockpit API integration tests passed');
 })().catch((error) => {

@@ -263,7 +263,14 @@
     if (q.length < 3) { ziel.hidden = true; return; }
     suchTimer = setTimeout(function () { suchLaufend = new AbortController(); Promise.all([api.suchen('organisation', q, {}, suchLaufend.signal), api.suchen('person', q, {}, suchLaufend.signal)]).then(function (antworten) {
       ziel.textContent = ''; var liste = [];
-      antworten.forEach(function (a, i) { (a.treffer || []).forEach(function (t) { liste.push({ typ: i ? 'person' : 'organisation', name: t.name, ref: t.ref }); }); });
+      var gesehen = {};
+      antworten.forEach(function (a, i) { (a.treffer || []).forEach(function (t) {
+        var typ = i ? 'person' : 'organisation';
+        var schluessel = typ + ':' + t.ref;
+        if (!t.ref || gesehen[schluessel]) return;
+        gesehen[schluessel] = true;
+        liste.push({ typ: typ, name: t.name, ref: t.ref });
+      }); });
       if (!liste.length) ziel.appendChild(knoten('p', 'c2-treffer-leer', 'Kein Treffer.'));
       liste.slice(0, 12).forEach(function (t) { var b = knoten('button', null, t.name); b.type = 'button'; b.appendChild(knoten('span', 'c2-treffer-art', t.typ === 'person' ? 'Person' : 'Organisation')); b.onclick = function () { window.location.href = referenzLink(t.ref, t.typ); }; ziel.appendChild(b); });
       ziel.hidden = false;
