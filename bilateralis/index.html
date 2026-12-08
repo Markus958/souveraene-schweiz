@@ -300,10 +300,6 @@ const DATA_URL = "./Quiz/quiz_fragen.json";
 const STORE_KEY = "bilateralis_state_v1";
 const NEU_TAGE = 14;                 // "NEU"-Markierung: gueltig_ab innerhalb der letzten 14 Tage
 
-// TESTPHASE: gueltig_ab-Stichtag ignorieren – ALLE Fragen sind sofort sichtbar.
-// Nach der Testphase auf false setzen, dann gilt wieder die gestaffelte Freischaltung per gueltig_ab.
-const TESTPHASE_IGNORE_GUELTIG_AB = true;
-
 // Vertrags-Punkte je Schwierigkeit
 const VP_DIFF = { leicht:10, mittel:15, schwer:25 };
 const VP_ERKLAERUNG = 5;             // Erklärung gelesen
@@ -420,6 +416,11 @@ function todayStr(d=new Date()){
   const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0");
   return `${y}-${m}-${day}`;
 }
+function releaseDate(){
+  const parts = new Intl.DateTimeFormat("en-GB", {timeZone:"Europe/Zurich",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+  const value = type => parts.find(part => part.type===type).value;
+  return value("year")+"-"+value("month")+"-"+value("day");
+}
 function daysBetween(aStr,bStr){
   const a=new Date(aStr+"T00:00:00"), b=new Date(bStr+"T00:00:00");
   return Math.round((b-a)/86400000);
@@ -467,7 +468,7 @@ function applyQuestionData(json, source){
   ALL_QUESTIONS = [];
   EARLIEST_FUTURE = null;
 
-  const today = todayStr();
+  const today = releaseDate();
   let ignoredNoDate = 0, futureCount = 0;
 
   for(const q of json){
@@ -479,8 +480,8 @@ function applyQuestionData(json, source){
       continue;
     }
     RAW_VALID.push(q);
-    const isVisible = TESTPHASE_IGNORE_GUELTIG_AB || (q.gueltig_ab <= today);
-    if(isVisible || STATE.settings.preview){
+    const isVisible = q.gueltig_ab <= today;
+    if(isVisible || (source.type==="test" && STATE.settings.preview)){
       ALL_QUESTIONS.push(q);
     }
     if(!isVisible){
@@ -495,8 +496,8 @@ function applyQuestionData(json, source){
 
 // "Sichtbare" Fragen je nach Vorschau-Einstellung (rechnet nicht neu fetch)
 function recomputeVisible(){
-  const today = todayStr();
-  ALL_QUESTIONS = RAW_VALID.filter(q => TESTPHASE_IGNORE_GUELTIG_AB || STATE.settings.preview || q.gueltig_ab <= today);
+  const today = releaseDate();
+  ALL_QUESTIONS = RAW_VALID.filter(q => (DATA_SOURCE.type==="test" && STATE.settings.preview) || q.gueltig_ab <= today);
 }
 
 /* ---- Neu-Erkennung & NEU-Markierung ---- */
@@ -692,7 +693,7 @@ function renderDashboard(){
   }
 
   // Banner: Vorschau aktiv
-  if(STATE.settings.preview){
+  if(DATA_SOURCE.type==="test" && STATE.settings.preview){
     html += `<div class="card" style="padding:11px 15px;margin-top:16px;border-color:rgba(0,51,182,.3);font-size:.86rem;display:flex;gap:10px;align-items:center">
       <span style="font-size:1.1rem">👁️</span>
       <span><b style="color:var(--gold)">Vorschau-Modus aktiv</b> – auch noch nicht freigeschaltete Fragen werden angezeigt.</span>
@@ -1181,10 +1182,10 @@ function openSettings(){
   ov.innerHTML=`<div class="card modal">
     <h3>⚙ Einstellungen</h3>
 
-    <div class="setting-row">
-      <div class="lab"><b>Vorschau-Modus</b><small>Künftige (noch nicht freigeschaltete) Fragen anzeigen – nur zum Testen.</small></div>
+    ${DATA_SOURCE.type==="test" ? `<div class="setting-row">
+      <div class="lab"><b>Vorschau-Modus</b><small>Künftige Fragen aus deiner lokalen Testdatei anzeigen.</small></div>
       <label class="switch"><input type="checkbox" id="setPreview" ${STATE.settings.preview?"checked":""}><span class="sl"></span></label>
-    </div>
+    </div>` : ""}
 
     <div class="setting-row">
       <div class="lab"><b>Aktive Datenquelle</b><small>${DATA_SOURCE.type==="test"?"🧪 ":""}${esc(DATA_SOURCE.label)} · ${RAW_VALID.length} Fragen<br>geladen: ${fmtDateTime(DATA_SOURCE.loadedAt)}</small></div>
@@ -1196,11 +1197,11 @@ function openSettings(){
     </div>
 
     <div class="setting-row">
-      <div class="lab"><b>Fortschritt exportieren</b><small>Alle Daten als JSON-Datei sichern.</small></div>
+      <div class="lab"><b>Fortschritt exportieren</b><small>Spielstand als JSON-Datei sichern und auf einem anderen Gerät importieren.</small></div>
       <button class="btn btn-ghost btn-sm" id="setExport">Export</button>
     </div>
     <div class="setting-row">
-      <div class="lab"><b>Fortschritt importieren</b><small>Zuvor exportierte JSON-Datei laden.</small></div>
+      <div class="lab"><b>Fortschritt importieren</b><small>Der Import ersetzt den bisherigen Spielstand erst nach Bestätigung.</small></div>
       <button class="btn btn-ghost btn-sm" id="setImport">Import</button>
     </div>
     <div class="setting-row">
@@ -1219,7 +1220,7 @@ function openSettings(){
   ov.addEventListener("click",e=>{ if(e.target===ov) ov.remove(); });
   $("#setClose").addEventListener("click",()=>ov.remove());
 
-  $("#setPreview").addEventListener("change",e=>{
+  $("#setPreview")?.addEventListener("change",e=>{
     STATE.settings.preview=e.target.checked; saveState();
     recomputeVisible(); EARLIEST_FUTURE=null;
     showToast(e.target.checked?"👁️":"🔒","Vorschau "+(e.target.checked?"aktiviert":"deaktiviert"),
@@ -1270,31 +1271,77 @@ function exportProgress(){
   const a=document.createElement("a");
   a.href=url; a.download=`bilateralis-fortschritt-${todayStr()}.json`;
   document.body.appendChild(a); a.click(); a.remove();
-  URL.revokeObjectURL(url);
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
   showToast("💾","Exportiert","Fortschritt als JSON gespeichert.");
 }
 
-function importProgress(e){
-  const file=e.target.files[0]; if(!file) return;
-  const reader=new FileReader();
-  reader.onload=()=>{
-    try{
-      const data=JSON.parse(reader.result);
-      if(typeof data!=="object"||Array.isArray(data)) throw new Error("Unerwartetes Format");
-      STATE=Object.assign(defaultState(), data, {
-        streak:Object.assign({count:0,lastDate:null,max:0}, data.streak||{}),
-        settings:Object.assign({preview:false}, data.settings||{}),
-      });
-      saveState(); recomputeVisible();
-      const m=$("#settingsModal"); if(m) m.remove();
-      renderDashboard();
-      showToast("✅","Importiert","Fortschritt erfolgreich geladen.");
-    }catch(err){
-      console.error("Import fehlgeschlagen:",err);
-      showToast("⚠️","Import fehlgeschlagen","Die Datei ist keine gültige Fortschritts-Datei.");
-    }
+function validatedProgress(data){
+  const own=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
+  const record=v=>v!==null && typeof v==="object" && Object.getPrototypeOf(v)===Object.prototype;
+  const check=ok=>{if(!ok) throw new Error("Ungültiger Spielstand");};
+  const int=v=>Number.isSafeInteger(v) && v>=0;
+  const bool=v=>typeof v==="boolean";
+  const day=v=>typeof v==="string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+  const nullableDay=v=>v===null || day(v);
+  const id=v=>typeof v==="string" && v.length>0 && v.length<=128 && !own(Object.prototype,v) && v!=="prototype";
+  const shape=(obj,keys)=>record(obj) && Object.keys(obj).length===keys.length && keys.every(k=>own(obj,k));
+  const map=(obj,validate)=>{
+    check(record(obj));
+    const entries=Object.entries(obj);
+    check(entries.length<=20000);
+    const safe=Object.create(null);
+    for(const [key,value] of entries){check(id(key)); safe[key]=validate(value);}
+    return safe;
   };
-  reader.readAsText(file);
+  const next=defaultState();
+  check(shape(data,Object.keys(next)) && data.v===next.v);
+  for(const key of ["totalVP","explanationsRead","sessionsPlayed","perfectSessions","dailyChallengesDone","examPassed"]){
+    check(int(data[key])); next[key]=data[key];
+  }
+  check(shape(data.streak,["count","lastDate","max"]) && int(data.streak.count) && nullableDay(data.streak.lastDate) && int(data.streak.max));
+  next.streak={count:data.streak.count,lastDate:data.streak.lastDate,max:data.streak.max};
+  for(const key of ["lastSessionDate","dailyDoneDate"]){check(nullableDay(data[key])); next[key]=data[key];}
+  check(bool(data.seenIntro)); next.seenIntro=data.seenIntro;
+  check(shape(data.settings,["preview"]) && bool(data.settings.preview));
+  next.answers=map(data.answers,value=>{
+    check(shape(value,["correctOnce","lastCorrect","attempts"]) && bool(value.correctOnce) && bool(value.lastCorrect) && int(value.attempts));
+    return {correctOnce:value.correctOnce,lastCorrect:value.lastCorrect,attempts:value.attempts};
+  });
+  next.readQuestions=map(data.readQuestions,value=>{check(value===true); return true;});
+  next.badges=map(data.badges,value=>{check(day(value)); return value;});
+  check(Array.isArray(data.knownIds) && data.knownIds.length<=20000 && data.knownIds.every(id));
+  next.knownIds=[...new Set(data.knownIds)];
+  return next;
+}
+
+async function importProgress(e){
+  const input=e.currentTarget;
+  const file=input.files[0];
+  input.value="";
+  if(!file) return;
+  if(!/\.json$/i.test(file.name) || file.size===0 || file.size>2*1024*1024){
+    showToast("⚠️","Import fehlgeschlagen","Bitte eine Spielstand-JSON-Datei bis 2 MB wählen.");
+    return;
+  }
+  input.disabled=true;
+  try{
+    const next=validatedProgress(JSON.parse((await file.text()).replace(/^\uFEFF/,"")));
+    if(!input.isConnected || !confirm("Den lokalen Fortschritt durch diese Datei ersetzen? Sichere den bisherigen Spielstand bei Bedarf zuerst per Export.")) return;
+    try{ localStorage.setItem(STORE_KEY,JSON.stringify(next)); }
+    catch(err){
+      showToast("⚠️","Import nicht gespeichert","Der Browser konnte den Spielstand nicht speichern. Dein bisheriger Fortschritt bleibt erhalten.");
+      return;
+    }
+    if(SESSION && SESSION.timerId) clearInterval(SESSION.timerId);
+    SESSION=null;
+    STATE=next; recomputeVisible();
+    const modal=document.getElementById("settingsModal"); if(modal) modal.remove();
+    renderDashboard();
+    showToast("✅","Importiert","Fortschritt in diesem Browser gespeichert.");
+  }catch(err){
+    console.error("Import fehlgeschlagen:",err);
+    showToast("⚠️","Import fehlgeschlagen","Keine gültige Bilateralis-Fortschrittsdatei. Der bisherige Fortschritt bleibt erhalten.");
+  }finally{ input.disabled=false; }
 }
 
 /* =========================================================================

@@ -38,6 +38,9 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Validate released Bilateralis questions
+        run: python .github/scripts/bilateralis_release.py
+
       - name: GoatCounter Stats abrufen
         continue-on-error: true
         env:
