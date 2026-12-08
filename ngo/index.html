@@ -97,7 +97,7 @@
 
   <hr class="divider" />
 
-  <main class="nv nn" id="nn" data-quelle="../assets/ngo/ngo-netzwerk.json?v=20260901c">
+  <main class="nv nn" id="nn">
 
     <div id="nnFehler" hidden></div>
 
@@ -403,9 +403,16 @@
        Grafikbibliothek von aussen. Ausnahme ist die Besuchszaehlung
        am Dateiende. -->
   <script src="../assets/vendor/d3-force-bundle.min.js"></script>
-  <script src="../assets/ngo/ngo-netz-daten.js?v=20260901c"></script>
-  <script src="../assets/ngo/ngo-netz-ansicht.js?v=20260901c"></script>
-  <script src="../assets/ngo/ngo-netz-seite.js?v=20260901c"></script>
+  <script>
+    (() => {
+      const box = document.getElementById('nnFehler');
+      box.hidden = false;
+      box.className = 'nv-fehler';
+      box.textContent = 'Die Netzwerkgrafik ist vorübergehend nicht verfügbar. Die begrenzte Suche und die Filter bleiben im Cockpit verfügbar.';
+      document.querySelectorAll('.ngo-steuerung, .ngo-brotkrumen, .nv-buehne, .nv-status, .nv-legende')
+        .forEach(element => { element.hidden = true; });
+    })();
+  </script>
 
   <!-- Besuchszaehlung wie auf den uebrigen Seiten. Einzige Ressource dieser
        Seiten, die zur Laufzeit von aussen kommt. -->
