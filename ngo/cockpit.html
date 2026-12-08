@@ -452,7 +452,14 @@
   <script src="../assets/ngo/ngo-api-client.js?v=20261125a"></script>
   <script src="../assets/ngo/ngo-cockpit-api.js?v=20261125a"></script>
 
-  <!-- Besuchszaehlung wie auf den uebrigen Seiten. Einzige Ressource dieser
-       Seiten, die zur Laufzeit von aussen kommt. -->
-    </body>
+  <!-- GoatCounter: fester Seitenpfad; keine Suchparameter oder Ereignisse. -->
+  <script>
+  (function () {
+    if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || navigator.webdriver) return;
+    var pixel = new Image(1, 1);
+    pixel.referrerPolicy = 'no-referrer';
+    pixel.src = 'https://souveraene-schweiz.goatcounter.com/count?p=%2Fngo%2Fcockpit.html&rnd=' + Math.random().toString(36).slice(2);
+  })();
+  </script>
+</body>
 </html>

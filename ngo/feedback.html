@@ -252,7 +252,14 @@
     })();
   </script>
 
-  <!-- Besuchszaehlung wie auf den uebrigen Seiten. Einzige Ressource dieser
-       Seiten, die zur Laufzeit von aussen kommt. -->
-    </body>
+  <!-- GoatCounter: fester Seitenpfad; keine Suchparameter oder Ereignisse. -->
+  <script>
+  (function () {
+    if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || navigator.webdriver) return;
+    var pixel = new Image(1, 1);
+    pixel.referrerPolicy = 'no-referrer';
+    pixel.src = 'https://souveraene-schweiz.goatcounter.com/count?p=%2Fngo%2Ffeedback.html&rnd=' + Math.random().toString(36).slice(2);
+  })();
+  </script>
+</body>
 </html>
