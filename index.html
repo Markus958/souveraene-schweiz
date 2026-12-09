@@ -63,7 +63,7 @@
         <a href="risiko.html"      class="text-sm text-gray-600 transition hover:text-swiss">Risiko</a>
         <a href="faktenchecks.html" class="text-sm text-gray-600 transition hover:text-swiss">Faktenchecks</a>
         <a href="interaktiv.html" class="text-sm text-gray-600 transition hover:text-swiss">Interaktiv</a>
-        <a href="reaktionen.html"   class="text-sm text-gray-600 transition hover:text-swiss">Reaktionen</a>
+        <a href="/spiele/" class="text-sm text-gray-600 transition hover:text-swiss">Spiele</a>
         <div class="group relative">
           <button type="button" aria-haspopup="true" class="flex items-center gap-1 text-sm text-gray-600 transition hover:text-swiss group-focus-within:text-swiss">
             Mehr
@@ -71,6 +71,7 @@
           </button>
           <div class="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-2 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
             <div class="min-w-[9rem] rounded-md border border-gray-200 bg-white py-1 shadow-lg">
+              <a href="reaktionen.html" class="block px-4 py-2 text-sm text-gray-600 transition hover:bg-gray-50 hover:text-swiss">Reaktionen</a>
               <a href="mediathek.html" class="block px-4 py-2 text-sm text-gray-600 transition hover:bg-gray-50 hover:text-swiss">Mediathek</a>
               <a href="archiv.html" class="block px-4 py-2 text-sm text-gray-600 transition hover:bg-gray-50 hover:text-swiss">Archiv</a>
               <a href="ueber.html" class="block px-4 py-2 text-sm text-gray-600 transition hover:bg-gray-50 hover:text-swiss">Über</a>
@@ -99,6 +100,7 @@
         <a href="risiko.html"      class="border-b border-gray-100 py-2.5 text-sm text-gray-700">Risiko</a>
         <a href="faktenchecks.html" class="border-b border-gray-100 py-2.5 text-sm text-gray-700">Faktenchecks</a>
         <a href="interaktiv.html" class="border-b border-gray-100 py-2.5 text-sm text-gray-700">Interaktiv</a>
+        <a href="/spiele/" class="border-b border-gray-100 py-2.5 text-sm text-gray-700">Spiele</a>
         <a href="reaktionen.html"   class="border-b border-gray-100 py-2.5 text-sm text-gray-700">Reaktionen</a>
         <a href="mediathek.html"    class="border-b border-gray-100 py-2.5 text-sm text-gray-700">Mediathek</a>
         <a href="archiv.html"        class="border-b border-gray-100 py-2.5 text-sm text-gray-700">Archiv</a>
@@ -288,6 +290,16 @@
     </section>
 
     <!-- =================== Wichtige Dossiers =================== -->
+    <section id="spiele" class="border-t border-gray-200 py-7">
+      <div class="flex items-baseline justify-between gap-4"><h2 class="font-serif text-xl font-bold text-gray-900">Politik spielerisch entdecken</h2><a href="/spiele/" class="shrink-0 text-sm font-medium text-gray-500 transition hover:text-swiss">Alle Spiele →</a></div>
+      <a href="/bilateralis/index.html" class="group mt-4 block rounded-lg border border-gray-200 bg-gray-50 p-5 transition hover:border-swiss" data-game="bilateralis">
+        <span class="text-xs font-semibold uppercase tracking-wide text-swiss">Wissensspiel</span>
+        <h3 class="mt-1 font-serif text-2xl font-bold text-gray-900 group-hover:text-swiss">Bilateralis</h3>
+        <p class="mt-2 text-sm leading-6 text-gray-600">Teste dein Wissen über die Beziehungen zwischen der Schweiz und der EU und entwickle deinen persönlichen Spielfortschritt.</p>
+        <span class="mt-3 inline-block text-sm font-semibold text-swiss">Jetzt spielen →</span>
+      </a>
+    </section>
+
     <section id="dossiers" class="border-t border-gray-200 py-7">
       <div class="flex items-baseline justify-between gap-4">
         <h2 class="font-serif text-xl font-bold text-gray-900">Weitere Dossiers</h2>
@@ -370,6 +382,7 @@
         <a href="risiko.html"      class="transition hover:text-swiss">Risiko</a>
         <a href="faktenchecks.html" class="transition hover:text-swiss">Faktenchecks</a>
         <a href="interaktiv.html" class="transition hover:text-swiss">Interaktiv</a>
+        <a href="/spiele/" class="transition hover:text-swiss">Spiele</a>
         <a href="reaktionen.html" class="transition hover:text-swiss">Reaktionen</a>
         <a href="mediathek.html" class="transition hover:text-swiss">Mediathek</a>
         <a href="archiv.html" class="transition hover:text-swiss">Archiv</a>
@@ -417,6 +430,8 @@
         if (!offen) { trackEvent('index/frueher-beitraege'); }
       });
     })();
+
+    document.querySelectorAll("[data-game]").forEach(a => a.addEventListener("click", () => trackEvent("spiele/klick/" + a.dataset.game)));
 
     function trackEvent(pfad) {
       try { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: pfad, event: true }); } } catch (e) {}
