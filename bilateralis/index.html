@@ -454,7 +454,7 @@ let ALL_QUESTIONS = [];     // gültige & (nach Datum/Settings) sichtbare Fragen
 let RAW_VALID = [];         // alle strukturell gültigen Fragen (unabhängig vom Datum)
 let DATA_ERROR = null;
 let EARLIEST_FUTURE = null; // früheste gueltig_ab, die noch in der Zukunft liegt
-let DATA_SOURCE = {type:"default", label:"Standard-Fragen"}; // {type:"default"|"test", label}
+let DATA_SOURCE = {type:"default", label:"Standard-Fragen"}; // Regulärer Fragenbestand
 
 async function loadData(){
   let json;
@@ -470,7 +470,7 @@ async function loadData(){
   applyQuestionData(json, {type:"default", label:"Standard-Fragen"});
 }
 
-// Verarbeitet ein Fragen-Array (egal ob per fetch oder per Datei-Upload geladen)
+// Verarbeitet das reguläre Fragen-Array
 // und ersetzt den aktuellen Datenbestand vollständig.
 function applyQuestionData(json, source){
   if(!Array.isArray(json)){ DATA_ERROR = new Error("JSON ist kein Array."); return; }
@@ -493,7 +493,7 @@ function applyQuestionData(json, source){
     }
     RAW_VALID.push(q);
     const isVisible = q.gueltig_ab <= today;
-    if(isVisible || (source.type==="test" && STATE.settings.preview)){
+    if(isVisible){
       ALL_QUESTIONS.push(q);
     }
     if(!isVisible){
@@ -509,7 +509,7 @@ function applyQuestionData(json, source){
 // "Sichtbare" Fragen je nach Vorschau-Einstellung (rechnet nicht neu fetch)
 function recomputeVisible(){
   const today = releaseDate();
-  ALL_QUESTIONS = RAW_VALID.filter(q => (DATA_SOURCE.type==="test" && STATE.settings.preview) || q.gueltig_ab <= today);
+  ALL_QUESTIONS = RAW_VALID.filter(q => q.gueltig_ab <= today);
 }
 
 /* ---- Neu-Erkennung & NEU-Markierung ---- */
@@ -695,23 +695,6 @@ function renderDashboard(){
 
   let html = `<div class="view">`;
 
-  // Banner: Test-Fragen aktiv (über Upload geladen, statt Standard-Datei)
-  if(DATA_SOURCE.type==="test"){
-    html += `<div class="card" style="padding:11px 15px;margin-top:16px;border-color:rgba(227,6,19,.35);font-size:.86rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-      <span style="font-size:1.1rem">🧪</span>
-      <span><b style="color:var(--primary)">Testfragen aktiv:</b> ${esc(DATA_SOURCE.label)} · ${RAW_VALID.length} Fragen · geladen ${fmtDateTime(DATA_SOURCE.loadedAt)}</span>
-      <button class="btn btn-ghost btn-sm" id="bannerResetData" style="margin-left:auto">Standard laden</button>
-    </div>`;
-  }
-
-  // Banner: Vorschau aktiv
-  if(DATA_SOURCE.type==="test" && STATE.settings.preview){
-    html += `<div class="card" style="padding:11px 15px;margin-top:16px;border-color:rgba(0,51,182,.3);font-size:.86rem;display:flex;gap:10px;align-items:center">
-      <span style="font-size:1.1rem">👁️</span>
-      <span><b style="color:var(--gold)">Vorschau-Modus aktiv</b> – auch noch nicht freigeschaltete Fragen werden angezeigt.</span>
-    </div>`;
-  }
-
   // Hinweis: aktuell keine Fragen freigeschaltet
   if(noneVisible){
     let when = EARLIEST_FUTURE ? ` Die ersten Fragen werden am <b>${EARLIEST_FUTURE}</b> freigeschaltet.` : "";
@@ -801,13 +784,6 @@ function renderDashboard(){
   const dn=$("#dismissNew"); if(dn) dn.addEventListener("click",()=>{ markAllKnown(); renderDashboard(); });
   $("#goProfile").addEventListener("click",renderProfile);
   $("#goSettings2").addEventListener("click",openSettings);
-  const br=$("#bannerResetData");
-  if(br) br.addEventListener("click", async ()=>{
-    await loadData();
-    renderDashboard();
-    showToast("🔄","Standard-Fragen geladen", RAW_VALID.length+" Fragen");
-  });
-
   // Bekannte IDs aktualisieren (nach Anzeige), damit nächster Besuch korrekt erkennt
   // (erst nach Klick auf "OK" oder beim Start einer Session)
 }
@@ -1227,20 +1203,6 @@ function openSettings(){
   ov.innerHTML=`<div class="card modal">
     <h3>⚙ Einstellungen</h3>
 
-    ${DATA_SOURCE.type==="test" ? `<div class="setting-row">
-      <div class="lab"><b>Vorschau-Modus</b><small>Künftige Fragen aus deiner lokalen Testdatei anzeigen.</small></div>
-      <label class="switch"><input type="checkbox" id="setPreview" ${STATE.settings.preview?"checked":""}><span class="sl"></span></label>
-    </div>` : ""}
-
-    <div class="setting-row">
-      <div class="lab"><b>Aktive Datenquelle</b><small>${DATA_SOURCE.type==="test"?"🧪 ":""}${esc(DATA_SOURCE.label)} · ${RAW_VALID.length} Fragen<br>geladen: ${fmtDateTime(DATA_SOURCE.loadedAt)}</small></div>
-      ${DATA_SOURCE.type==="test" ? `<button class="btn btn-ghost btn-sm" id="setResetQuestions">Standard laden</button>` : ""}
-    </div>
-    <div class="setting-row">
-      <div class="lab"><b>Test-Fragen hochladen</b><small>Eigene quiz_fragen.json laden, um neue Fragen zu testen – beliebiger Dateiname, funktioniert auch ohne Server.</small></div>
-      <button class="btn btn-ghost btn-sm" id="setUploadQuestions">Hochladen</button>
-    </div>
-
     <div class="setting-row">
       <div class="lab"><b>Fortschritt exportieren</b><small>Spielstand als JSON-Datei sichern und auf einem anderen Gerät importieren.</small></div>
       <button class="btn btn-ghost btn-sm" id="setExport">Export</button>
@@ -1258,48 +1220,15 @@ function openSettings(){
       <button class="btn btn-gold btn-sm" id="setClose">Schliessen</button>
     </div>
     <input type="file" id="importFile" accept="application/json,.json" class="hidden">
-    <input type="file" id="questionsFile" accept="application/json,.json" class="hidden">
   </div>`;
   document.body.appendChild(ov);
 
   ov.addEventListener("click",e=>{ if(e.target===ov) ov.remove(); });
   $("#setClose").addEventListener("click",()=>ov.remove());
 
-  $("#setPreview")?.addEventListener("change",e=>{
-    STATE.settings.preview=e.target.checked; saveState();
-    recomputeVisible(); EARLIEST_FUTURE=null;
-    showToast(e.target.checked?"👁️":"🔒","Vorschau "+(e.target.checked?"aktiviert":"deaktiviert"),
-      ALL_QUESTIONS.length+" Fragen verfügbar");
-  });
   $("#setExport").addEventListener("click",exportProgress);
   $("#setImport").addEventListener("click",()=>$("#importFile").click());
   $("#importFile").addEventListener("change",importProgress);
-  $("#setUploadQuestions").addEventListener("click",()=>$("#questionsFile").click());
-  $("#questionsFile").addEventListener("change",e=>{
-    const file=e.target.files[0]; if(!file) return;
-    const reader=new FileReader();
-    reader.onload=()=>{
-      try{
-        const json=JSON.parse(reader.result);
-        applyQuestionData(json, {type:"test", label:file.name});
-        if(DATA_ERROR) throw DATA_ERROR;
-        ov.remove();
-        renderDashboard();
-        showToast("🧪","Testfragen geladen",`${file.name} · ${RAW_VALID.length} Fragen`);
-      }catch(err){
-        console.error("Testfragen konnten nicht geladen werden:",err);
-        showToast("⚠️","Laden fehlgeschlagen","Die Datei ist kein gültiges Fragen-JSON (Array erwartet).");
-      }
-    };
-    reader.readAsText(file);
-  });
-  const setResetQ=$("#setResetQuestions");
-  if(setResetQ) setResetQ.addEventListener("click",async ()=>{
-    await loadData();
-    ov.remove();
-    renderDashboard();
-    showToast("🔄","Standard-Fragen geladen", RAW_VALID.length+" Fragen");
-  });
   $("#setReset").addEventListener("click",()=>{
     if(confirm("Wirklich ALLE Daten löschen? Das kann nicht rückgängig gemacht werden.")){
       localStorage.removeItem(STORE_KEY);
@@ -1413,7 +1342,6 @@ function renderError(){
     <p>1. Liegt <code>quiz_fragen.json</code> im Unterordner <code>Quiz/</code> neben dieser Seite?</p>
     <p>2. Wird die Seite über einen <b>Webserver</b> geöffnet (nicht per Doppelklick als <code>file://</code>)?<br>
        <small>Lokaler Server, z. B.: <code>python -m http.server</code> im Projektordner, dann <code>http://localhost:8000</code> öffnen.</small></p>
-    <p style="margin-top:8px"><b>Alternative ohne Server:</b> Über <b>⚙ Einstellungen → Test-Fragen hochladen</b> lässt sich eine JSON-Datei direkt vom Computer laden – das funktioniert auch unter <code>file://</code>.</p>
     <p style="margin-top:10px;color:var(--muted-2);font-size:.8rem">Technische Meldung: ${esc(DATA_ERROR&&DATA_ERROR.message||"unbekannt")}</p>
     <div style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
       <button class="btn btn-gold" id="retryBtn">Erneut versuchen</button>
