@@ -431,6 +431,8 @@
       });
     })();
 
+    document.querySelectorAll("[data-game]").forEach(a => a.addEventListener("click", () => trackEvent("spiele/klick/" + a.dataset.game)));
+
     function trackEvent(pfad) {
       try { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: pfad, event: true }); } } catch (e) {}
     }
