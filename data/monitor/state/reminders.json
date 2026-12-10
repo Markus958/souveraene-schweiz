@@ -568,29 +568,29 @@
         {
           "source_id": "ch-bund-news",
           "source_name": "Bundesrat / News Service Bund",
-          "title": "Fixpreis F-35A: Bundesrat verabschiedet Stellungnahme zum Bericht der GPK-N",
-          "url": "https://www.admin.ch/de/newnsb/IXuaTbYOxVJu",
-          "fingerprint": "e89ed12b7cf6e1d1c12ab0715fd5167e52d62cf8f00a122eefd39a842b70e13e"
+          "title": "Air2030: Modernisierung der vier Radarstandorte abgeschlossen",
+          "url": "https://www.admin.ch/de/newnsb/c8bUArmgMgSA",
+          "fingerprint": "e8fca46de3ddf0a01f2193a5473b7c8f2822834f8f0e2357647cd1bb88ce4f1b"
         },
         {
           "source_id": "ch-vbs",
           "source_name": "VBS",
-          "title": "Mehr über «Fixpreis F-35A: Bundesrat verabschiedet Stellungnahme zum Bericht der GPK-N»",
-          "url": "https://www.vbs.admin.ch/de/newnsb/IXuaTbYOxVJu",
-          "fingerprint": "d59311ae6315cfa179531e3dbe3db73e07ddc4dc28641914ff09146886940ba9"
+          "title": "Mehr über «Air2030: Modernisierung der vier Radarstandorte abgeschlossen»",
+          "url": "https://www.vbs.admin.ch/de/newnsb/c8bUArmgMgSA",
+          "fingerprint": "367baabba5111fc0192caf57265d54b8bda2baeac22a05fc7f7ec398358e4c91"
         },
         {
           "source_id": "ch-armasuisse",
           "source_name": "armasuisse",
-          "title": "Mehr über «Fixpreis F-35A: Bundesrat verabschiedet Stellungnahme zum Bericht der GPK-N»",
-          "url": "https://www.ar.admin.ch/de/newnsb/IXuaTbYOxVJu",
-          "fingerprint": "24c912f7a773d2a6accd8c98054f00a4ef8588171a4019bda4e9dc0c927e77e0"
+          "title": "Mehr über «Air2030: Modernisierung der vier Radarstandorte abgeschlossen»",
+          "url": "https://www.ar.admin.ch/de/newnsb/c8bUArmgMgSA",
+          "fingerprint": "b043abea60860744878aaac1f157c6e29be55e5db9c513d94289e107de611238"
         }
       ],
       "auto_resolve": false,
       "reminder_id": "risk:f35:website-review",
       "created_at": "2026-10-23T08:11:52.570330+00:00",
-      "updated_at": "2026-10-23T08:11:52.570330+00:00",
+      "updated_at": "2026-12-10T23:34:23.655563+00:00",
       "status": "open",
       "history": [
         {
@@ -1161,7 +1161,7 @@
       "auto_resolve": false,
       "reminder_id": "procedure:eu-ch-package-2025-0162r-nle:oeil_interim:review",
       "created_at": "2026-10-27T20:45:56.056821+00:00",
-      "updated_at": "2026-12-09T21:36:33.647537+00:00",
+      "updated_at": "2026-12-10T23:34:23.655563+00:00",
       "status": "open",
       "history": [
         {
@@ -1287,7 +1287,7 @@
       "auto_resolve": false,
       "reminder_id": "risk:patriot:website-review",
       "created_at": "2026-10-29T00:26:54.954314+00:00",
-      "updated_at": "2026-12-09T21:36:33.647537+00:00",
+      "updated_at": "2026-12-10T23:34:23.655563+00:00",
       "status": "open",
       "history": [
         {
@@ -2075,7 +2075,7 @@
       "auto_resolve": false,
       "reminder_id": "procedure:eu-ch-package-2025-0162r-nle:oeil_consent:review",
       "created_at": "2026-11-11T08:18:33.037472+00:00",
-      "updated_at": "2026-12-09T21:36:33.647537+00:00",
+      "updated_at": "2026-12-10T23:34:23.655563+00:00",
       "status": "open",
       "history": [
         {
@@ -3280,8 +3280,29 @@
           "action": "opened"
         }
       ]
+    },
+    "event:EV-B2B7A501A990:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-B2B7A501A990",
+      "title": "«Die hätten das besser im Detail anschauen sollen»: Amherd wehrt sich nach F-35-Debakel",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "f35"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-B2B7A501A990:primary-source",
+      "created_at": "2026-12-10T23:34:23.655563+00:00",
+      "updated_at": "2026-12-10T23:34:23.655563+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-10T23:34:23.655563+00:00",
+          "action": "opened"
+        }
+      ]
     }
   },
-  "open_count": 52,
-  "updated_at": "2026-12-09T21:36:33.647537+00:00"
+  "open_count": 53,
+  "updated_at": "2026-12-10T23:34:23.655563+00:00"
 }
