@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "last_run": {
-    "checked_at": "2026-12-10T23:34:23.383140+00:00",
+    "checked_at": "2026-12-12T00:02:03.882938+00:00",
     "risk_count": 4,
     "baseline_advanced": false
   },
@@ -13,7 +13,7 @@
       "risk_id": "ubs",
       "title": "UBS",
       "baseline_created_at": "2026-10-12T10:08:15.315960+00:00",
-      "last_checked": "2026-12-10T23:34:23.383140+00:00",
+      "last_checked": "2026-12-12T00:02:03.882938+00:00",
       "last_changed": "2026-11-04T13:34:32.003565+00:00",
       "baseline_seen_fingerprints": [
         "6c6561417e3018a1c0e1b3cf8113dfff220c54a6b732263d6c15f19981b2858e",
@@ -22,22 +22,28 @@
         "c8c95b8a163381c273dfadcf8d6d6d90911bdba3d60855235bca0a8ea283b021"
       ],
       "observed_fingerprints": [
+        "0949f583287a19f47501bdf5c1dca4834a1b8d403ad2ba33edc6b6e96befffa2",
         "10a70aff7937563e731e89400e1849704ac0dd45a0c42653c4aab1473315e72b",
         "357d82511424a92c18a1086de9da13da4d9a992feb826d60873ac1e2287de9d3",
         "49bc53b69d834c5fbe751814eee7b3ece69f669be54fdf339685bca09b414675",
         "5315bdfd0ad16cb7a9a6f2b064c8e649b32a58c872225d2a81ecd2f95f393160",
+        "5e80a60dada9bfb08f86d7cc69d0504b28e11a3e5c5676ecd6cafad44b1b870e",
         "6c6561417e3018a1c0e1b3cf8113dfff220c54a6b732263d6c15f19981b2858e",
+        "6cfddd2127d480db0ba1af37f2e24abffd996784842ba5c0b95c0787e69b08f3",
         "810435601ba31dbc1a7b51581c06d749aee8677f3699039ff448c5e241537d2b",
         "a3234c32170bf6cf1b377a723552d8f80453fc64657baf6224067cdadca38ae5",
         "b2da7d724010df80c3a053b520e952b02b929d17fb83a9038d8550498ddbde02",
         "c8c95b8a163381c273dfadcf8d6d6d90911bdba3d60855235bca0a8ea283b021"
       ],
       "seen_fingerprints": [
+        "0949f583287a19f47501bdf5c1dca4834a1b8d403ad2ba33edc6b6e96befffa2",
         "10a70aff7937563e731e89400e1849704ac0dd45a0c42653c4aab1473315e72b",
         "357d82511424a92c18a1086de9da13da4d9a992feb826d60873ac1e2287de9d3",
         "49bc53b69d834c5fbe751814eee7b3ece69f669be54fdf339685bca09b414675",
         "5315bdfd0ad16cb7a9a6f2b064c8e649b32a58c872225d2a81ecd2f95f393160",
+        "5e80a60dada9bfb08f86d7cc69d0504b28e11a3e5c5676ecd6cafad44b1b870e",
         "6c6561417e3018a1c0e1b3cf8113dfff220c54a6b732263d6c15f19981b2858e",
+        "6cfddd2127d480db0ba1af37f2e24abffd996784842ba5c0b95c0787e69b08f3",
         "810435601ba31dbc1a7b51581c06d749aee8677f3699039ff448c5e241537d2b",
         "a3234c32170bf6cf1b377a723552d8f80453fc64657baf6224067cdadca38ae5",
         "b2da7d724010df80c3a053b520e952b02b929d17fb83a9038d8550498ddbde02",
@@ -1833,6 +1839,38 @@
           "failed_p1_sources": [],
           "missing_p1_sources": [],
           "baseline_advanced": false
+        },
+        {
+          "checked_at": "2026-12-12T00:02:03.882938+00:00",
+          "status": "changed",
+          "new_items": 3,
+          "sources": [
+            {
+              "source_id": "ch-parlament",
+              "source_name": "Schweizer Parlament",
+              "title": "SDA-MELDUNG Strittige Eigenmittelregeln für UBS erst im Frühling im Nationalrat",
+              "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261211150659176194158159026_bsd123.aspx",
+              "fingerprint": "6cfddd2127d480db0ba1af37f2e24abffd996784842ba5c0b95c0787e69b08f3"
+            },
+            {
+              "source_id": "ch-parlament",
+              "source_name": "Schweizer Parlament",
+              "title": "SDA-MELDUNG Strittige Eigenmittelregeln für UBS erst im Frühling im Nationalrat",
+              "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261211133134303194158159026_bsd110.aspx",
+              "fingerprint": "5e80a60dada9bfb08f86d7cc69d0504b28e11a3e5c5676ecd6cafad44b1b870e"
+            },
+            {
+              "source_id": "ch-parlament",
+              "source_name": "Schweizer Parlament",
+              "title": "SDA-MELDUNG Strittige Eigenmittelregeln für UBS erst im Frühling im Nationalrat",
+              "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261211131824841194158159026_bsd107.aspx",
+              "fingerprint": "0949f583287a19f47501bdf5c1dca4834a1b8d403ad2ba33edc6b6e96befffa2"
+            }
+          ],
+          "source_check_complete": true,
+          "failed_p1_sources": [],
+          "missing_p1_sources": [],
+          "baseline_advanced": false
         }
       ]
     },
@@ -1840,7 +1878,7 @@
       "risk_id": "f35",
       "title": "F-35 / Air2030",
       "baseline_created_at": "2026-10-12T10:08:15.315960+00:00",
-      "last_checked": "2026-12-10T23:34:23.383140+00:00",
+      "last_checked": "2026-12-12T00:02:03.882938+00:00",
       "last_changed": "2026-10-23T08:11:52.249726+00:00",
       "baseline_seen_fingerprints": [
         "096605c8bb8a55cc6f61f42171cb68bb3ad02685f43049b0157ddb919db63718",
@@ -3531,6 +3569,24 @@
           "failed_p1_sources": [],
           "missing_p1_sources": [],
           "baseline_advanced": false
+        },
+        {
+          "checked_at": "2026-12-12T00:02:03.882938+00:00",
+          "status": "changed",
+          "new_items": 1,
+          "sources": [
+            {
+              "source_id": "ch-armasuisse",
+              "source_name": "armasuisse",
+              "title": "Mehr über «Air2030: Modernisierung der vier Radarstandorte abgeschlossen»",
+              "url": "https://www.ar.admin.ch/de/newnsb/c8bUArmgMgSA",
+              "fingerprint": "b043abea60860744878aaac1f157c6e29be55e5db9c513d94289e107de611238"
+            }
+          ],
+          "source_check_complete": true,
+          "failed_p1_sources": [],
+          "missing_p1_sources": [],
+          "baseline_advanced": false
         }
       ]
     },
@@ -3538,7 +3594,7 @@
       "risk_id": "patriot",
       "title": "Patriot / Bodluv GR",
       "baseline_created_at": "2026-10-12T10:08:15.315960+00:00",
-      "last_checked": "2026-12-10T23:34:23.383140+00:00",
+      "last_checked": "2026-12-12T00:02:03.882938+00:00",
       "last_changed": "2026-10-30T16:51:15.200002+00:00",
       "baseline_seen_fingerprints": [
         "0f0fa932c586a0ab20b70225551aa4451b7a4189645a2e0f0c1c40c0472181be",
@@ -5322,6 +5378,24 @@
           "failed_p1_sources": [],
           "missing_p1_sources": [],
           "baseline_advanced": false
+        },
+        {
+          "checked_at": "2026-12-12T00:02:03.882938+00:00",
+          "status": "changed",
+          "new_items": 1,
+          "sources": [
+            {
+              "source_id": "ch-armasuisse",
+              "source_name": "armasuisse",
+              "title": "Mehr über «Zusätzliche Feuereinheiten für Luftverteidigung mittlerer Reichweite über die European Sky Shield Initiative»",
+              "url": "https://www.ar.admin.ch/de/newnsb/pBuBazkiCIcN",
+              "fingerprint": "d725b2117cce931166ccadfda5f6ae9892514777e53cfc4564820aee7bc69527"
+            }
+          ],
+          "source_check_complete": true,
+          "failed_p1_sources": [],
+          "missing_p1_sources": [],
+          "baseline_advanced": false
         }
       ]
     },
@@ -5329,7 +5403,7 @@
       "risk_id": "ahv13",
       "title": "13. AHV-Rente",
       "baseline_created_at": "2026-10-12T10:08:15.315960+00:00",
-      "last_checked": "2026-12-10T23:34:23.383140+00:00",
+      "last_checked": "2026-12-12T00:02:03.882938+00:00",
       "last_changed": "2026-11-03T22:04:00.514297+00:00",
       "baseline_seen_fingerprints": [
         "07dfdefa38e1cd9d7ae4fc4a13d4627fa0804c5803b49d3b651b396108f4a9c5",
@@ -5343,6 +5417,7 @@
         "2a7f398644ee0d6110cd057b185ff0f58a685c00533a05368d45050d29cdd665",
         "42379290c47d979eba06d924e1f84b777b9535987162a69b75b47d5e8f09c274",
         "59a8e5358bf87fca282b9659702ca39083c7b587b2d375945b3ea7ed85bf0af9",
+        "69481a3e16b38607734ee215fc4b2c427ccd3e8f1ba84f0eaf007fc1ee08d958",
         "6b82c92447c13ae21d8e92044112119f678093d3b88ae889716a8fdeeef38897",
         "7e9f2a700a39ce8a0aa9943ebb1069a85c6e6290bc19fd64ba93437200873c30",
         "82678d7bae336999bf400b5c995dec18f0f1f71b771110d26110fce9b0e63391",
@@ -5355,6 +5430,7 @@
         "2a7f398644ee0d6110cd057b185ff0f58a685c00533a05368d45050d29cdd665",
         "42379290c47d979eba06d924e1f84b777b9535987162a69b75b47d5e8f09c274",
         "59a8e5358bf87fca282b9659702ca39083c7b587b2d375945b3ea7ed85bf0af9",
+        "69481a3e16b38607734ee215fc4b2c427ccd3e8f1ba84f0eaf007fc1ee08d958",
         "6b82c92447c13ae21d8e92044112119f678093d3b88ae889716a8fdeeef38897",
         "7e9f2a700a39ce8a0aa9943ebb1069a85c6e6290bc19fd64ba93437200873c30",
         "82678d7bae336999bf400b5c995dec18f0f1f71b771110d26110fce9b0e63391",
@@ -7078,6 +7154,24 @@
           "status": "unchanged",
           "new_items": 0,
           "sources": [],
+          "source_check_complete": true,
+          "failed_p1_sources": [],
+          "missing_p1_sources": [],
+          "baseline_advanced": false
+        },
+        {
+          "checked_at": "2026-12-12T00:02:03.882938+00:00",
+          "status": "changed",
+          "new_items": 1,
+          "sources": [
+            {
+              "source_id": "ch-bund-news",
+              "source_name": "Bundesrat / News Service Bund",
+              "title": "Bundesrat verabschiedet Botschaft zu Änderungen des Mehrwertsteuergesetzes",
+              "url": "https://www.admin.ch/de/newnsb/7cFS4ATsyqvP",
+              "fingerprint": "69481a3e16b38607734ee215fc4b2c427ccd3e8f1ba84f0eaf007fc1ee08d958"
+            }
+          ],
           "source_check_complete": true,
           "failed_p1_sources": [],
           "missing_p1_sources": [],
