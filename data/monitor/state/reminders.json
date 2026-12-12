@@ -576,7 +576,7 @@
       "auto_resolve": false,
       "reminder_id": "risk:f35:website-review",
       "created_at": "2026-10-23T08:11:52.570330+00:00",
-      "updated_at": "2026-12-12T00:02:04.431944+00:00",
+      "updated_at": "2026-12-12T22:46:29.259086+00:00",
       "status": "open",
       "history": [
         {
@@ -1092,7 +1092,7 @@
       "auto_resolve": false,
       "reminder_id": "risk:ahv13:website-review",
       "created_at": "2026-10-27T20:45:56.056821+00:00",
-      "updated_at": "2026-12-12T00:02:04.431944+00:00",
+      "updated_at": "2026-12-12T22:46:29.259086+00:00",
       "status": "open",
       "history": [
         {
@@ -1140,7 +1140,7 @@
       "auto_resolve": false,
       "reminder_id": "procedure:eu-ch-package-2025-0162r-nle:oeil_interim:review",
       "created_at": "2026-10-27T20:45:56.056821+00:00",
-      "updated_at": "2026-12-12T00:02:04.431944+00:00",
+      "updated_at": "2026-12-12T22:46:29.259086+00:00",
       "status": "open",
       "history": [
         {
@@ -1209,7 +1209,7 @@
       "auto_resolve": false,
       "reminder_id": "risk:ubs:website-review",
       "created_at": "2026-10-27T22:42:53.213773+00:00",
-      "updated_at": "2026-12-12T00:02:04.431944+00:00",
+      "updated_at": "2026-12-12T22:46:29.259086+00:00",
       "status": "open",
       "history": [
         {
@@ -1273,7 +1273,7 @@
       "auto_resolve": false,
       "reminder_id": "risk:patriot:website-review",
       "created_at": "2026-10-29T00:26:54.954314+00:00",
-      "updated_at": "2026-12-12T00:02:04.431944+00:00",
+      "updated_at": "2026-12-12T22:46:29.259086+00:00",
       "status": "open",
       "history": [
         {
@@ -2061,7 +2061,7 @@
       "auto_resolve": false,
       "reminder_id": "procedure:eu-ch-package-2025-0162r-nle:oeil_consent:review",
       "created_at": "2026-11-11T08:18:33.037472+00:00",
-      "updated_at": "2026-12-12T00:02:04.431944+00:00",
+      "updated_at": "2026-12-12T22:46:29.259086+00:00",
       "status": "open",
       "history": [
         {
@@ -3287,8 +3287,50 @@
           "action": "opened"
         }
       ]
+    },
+    "event:EV-38C2231076D1:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-38C2231076D1",
+      "title": "Debatte zur «Lex UBS» verschoben: Der Nationalrat plant um und fokussiert sich bis Ende Session auf die EU-Verträge, das Budget und die Armee",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "ubs"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-38C2231076D1:primary-source",
+      "created_at": "2026-12-12T22:46:29.259086+00:00",
+      "updated_at": "2026-12-12T22:46:29.259086+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-12T22:46:29.259086+00:00",
+          "action": "opened"
+        }
+      ]
+    },
+    "event:EV-79A3CC784094:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-79A3CC784094",
+      "title": "13. AHV? Nicht nötig! Bis zu 40 Senioren pro Tag wollen ihre Rente verschenken",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "ahv13"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-79A3CC784094:primary-source",
+      "created_at": "2026-12-12T22:46:29.259086+00:00",
+      "updated_at": "2026-12-12T22:46:29.259086+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-12T22:46:29.259086+00:00",
+          "action": "opened"
+        }
+      ]
     }
   },
-  "open_count": 53,
-  "updated_at": "2026-12-12T00:02:04.431944+00:00"
+  "open_count": 55,
+  "updated_at": "2026-12-12T22:46:29.259086+00:00"
 }
