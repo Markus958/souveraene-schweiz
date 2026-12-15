@@ -1,0 +1,150 @@
+name: Monitor isolated live validation
+on:
+  push:
+    branches:
+      - update/newsmonitor-quality-2026-12-15
+    paths:
+      - .github/workflows/monitor-live-validation.yml
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      MONITOR_MODE: daily-run
+      MONITOR_OUTPUT_DIR: monitor-out
+      # State changes are intentional inside the disposable checkout only.
+      MONITOR_PERSIST_STATE: '1'
+      EDITORIAL_AI_ENABLED: 'false'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Copy current production state and archive (read only)
+        uses: actions/checkout@v5
+        with:
+          ref: ce47b0baadb5923acd5a89068994f161f7af95df
+          path: production-snapshot
+          persist-credentials: false
+          sparse-checkout: |
+            data/monitor/state
+            data/monitor/reports
+      - name: Stage production data locally, retain development configuration
+        run: |
+          echo "Production snapshot: $(git -C production-snapshot rev-parse HEAD)"
+          echo "Development revision: $(git rev-parse HEAD)"
+          rm -rf data/monitor/state data/monitor/reports
+          cp -a production-snapshot/data/monitor/state data/monitor/state
+          cp -a production-snapshot/data/monitor/reports data/monitor/reports
+          python .github/scripts/monitor/archive_runs.py before
+      - name: Collect live sources and execute normal local report pipeline
+        env:
+          NZZ_COOKIE_HEADER: ${{ secrets.NZZ_COOKIE_HEADER }}
+          GMAIL_SOURCE_ENABLED: ${{ secrets.GMAIL_SOURCE_ENABLED }}
+          GMAIL_FEED_URL: ${{ secrets.GMAIL_FEED_URL }}
+          GMAIL_FEED_API_KEY: ${{ secrets.GMAIL_FEED_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_local() {
+            local script="$1"; shift
+            echo "Running $script"
+            # Raw logs may contain provider diagnostics or article information.
+            # Retain them in the runner only, never upload or display them.
+            if python ".github/scripts/monitor/$script.py" "$@" > "$RUNNER_TEMP/$script.log" 2>&1; then
+              echo "$script: completed"
+            else
+              echo "::error::$script failed; raw diagnostics not published"
+              exit 1
+            fi
+          }
+          run_local run_monitor
+          run_local review_feed daily --input monitor-out/monitor-daily-run.json
+          run_local retry_incomplete_run
+          run_local enrich_structured_dates
+          run_local filter_report_freshness
+          run_local post_quality_guard
+          run_local editorial_eval
+          run_local archive_runs after
+          run_local internal_view
+      - name: Check and report sanitised validation results
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          def load(path):
+              return json.loads(Path(path).read_text(encoding="utf-8"))
+
+          raw_path = Path("monitor-out/monitor-daily-run.json")
+          if not raw_path.exists():
+              raise SystemExit("No current live-run result: earlier step failed")
+          raw = load(raw_path)
+          day = datetime.now(ZoneInfo("Europe/Zurich")).date().isoformat()
+          report = load(f"data/monitor/reports/{day}.json")
+          news = raw["news_discovery"]
+          procedures = raw["procedure_monitoring"]
+          risks = raw["risk_monitoring"]
+          reminder = raw["reminders"]
+          print("RUN", json.dumps({
+              "status": raw["status"], "reliability": raw["run_reliability"],
+              "started_at": raw["started_at"], "finished_at": raw["finished_at"],
+              "source_count": raw["configuration"]["source_count"],
+              "sources_attempted": news["sources_attempted"], "sources_successful": news["sources_successful"],
+              "findings": news["normalized_findings"], "new_findings": news["new_findings"],
+              "procedure_status": procedures["status_counts"], "risk_status": risks["status_counts"],
+              "open_reminders": reminder["open_count"],
+              "report_delta": report.get("delta"), "candidate_sources": report.get("candidate_sources"),
+              "qualified_count": len(report.get("news_candidates", [])),
+              "new_count": len(report.get("news", [])),
+              "editorial_ai_status": raw.get("editorial_ai", {}).get("status"),
+              "configuration_errors": raw.get("errors", []),
+          }, ensure_ascii=False))
+          for s in news["source_runs"]:
+              print("SOURCE", json.dumps({k: s.get(k) for k in ("source_id","priority","status","http_status")}, ensure_ascii=False))
+          for p in procedures["results"]:
+              signal = p.get("signal") or {}
+              print("PROCEDURE", json.dumps({
+                  **{k: p.get(k) for k in ("watch_id","page","status","http_status")},
+                  "references": signal.get("expected_references_found", []),
+              }, ensure_ascii=False))
+          for r in risks["results"]:
+              print("RISK", json.dumps({k: r.get(k) for k in (
+                  "risk_id","status","change_recommended","matched_current_items","new_items",
+                  "source_check_complete","failed_p1_sources","missing_p1_sources","baseline_advanced")}, ensure_ascii=False))
+              for source in r.get("sources", []):
+                  # Only public news headline and source identifier, no message
+                  # content, URLs, raw diagnostics, fingerprints or drafts.
+                  if source.get("source_id") != "gmail-newsletters":
+                      print("RISK_HEADLINE", json.dumps({"risk_id": r["risk_id"],"source_id": source.get("source_id"),"title":source.get("title")}, ensure_ascii=False))
+              assert len({s.get("dedup_key") for s in r.get("sources", [])}) == len(r.get("sources", [])), "Duplicate risk keys"
+              if not r.get("source_check_complete"):
+                  assert not r.get("baseline_advanced") and r.get("change_recommended") == "Nein", "Incomplete risk advanced"
+          for item in report.get("news_candidates", []):
+              source = item.get("source") or {}
+              if source.get("id") == "gmail-newsletters":
+                  continue
+              print("NEWS", json.dumps({"headline":item.get("headline"),"score":item.get("post_potential"),"source":source.get("id"),"status":item.get("status"),"qualification_context":item.get("qualification_context")}, ensure_ascii=False))
+          for i in reminder.get("open_items", []):
+              print("REMINDER", json.dumps({k:i.get(k) for k in ("type","risk_id","status")}, ensure_ascii=False))
+          before = load("production-snapshot/data/monitor/state/procedure_state.json").get("pages", {})
+          after = load("data/monitor/state/procedure_state.json").get("pages", {})
+          for p in procedures["results"]:
+              key = p["state_key"]
+              if p["status"] not in ("baseline","unchanged","changed"):
+                  old = before.get(key, {})
+                  assert after.get(key, {}).get("baseline_fingerprint") == old.get("baseline_fingerprint", old.get("fingerprint")), "Failed procedure changed baseline"
+              else:
+                  assert after.get(key, {}).get("baseline_fingerprint") == p.get("fingerprint"), "Valid procedure failed to advance"
+          assert raw["status"] != "failed", "Configuration failure"
+          assert len(report.get("news", [])) <= 10, "News cap exceeded"
+          print("Live validation invariants passed; no commit, deployment or upload performed.")
+          PY
