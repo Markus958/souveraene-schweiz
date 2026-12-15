@@ -5,6 +5,7 @@ import json
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -266,7 +267,11 @@ class MonitorFeedTests(unittest.TestCase):
                 {"title": "A", "url": "https://example.org/a?utm_source=x", "canonical_url": "https://example.org/a", "fetched_at": "2026-11-04T10:00:00+00:00", "fingerprint": "1", "discovery_channels": [{"id": "gmail-newsletters", "newsletter_message_hash": "1"}]},
                 {"title": "A again", "url": "https://example.org/a", "canonical_url": "https://example.org/a", "fetched_at": "2026-11-04T10:01:00+00:00", "fingerprint": "2", "discovery_channels": [{"id": "gmail-newsletters", "newsletter_message_hash": "2"}]},
             ]
-            metrics = write_feed(path, findings, messages_processed=1)
+            # Freeze the clock so the original findings remain inside the
+            # 14-day retention window, regardless of when CI runs.
+            with patch("gmail_newsletter.datetime", wraps=datetime) as clock:
+                clock.now.return_value = datetime(2026, 11, 4, 12, tzinfo=timezone.utc)
+                metrics = write_feed(path, findings, messages_processed=1)
             payload = json.loads(path.read_text(encoding="utf-8"))
             self.assertEqual(len(payload["findings"]), 1)
             self.assertEqual(metrics["duplicates"], 1)

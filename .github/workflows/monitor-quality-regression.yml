@@ -26,19 +26,13 @@ jobs:
       - name: Syntax check
         if: always()
         run: python3 -m compileall -q .github/scripts/monitor
-  baseline:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          ref: d88dbcd840e6f258752c510abc1236ea89c6b200
-          persist-credentials: false
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - name: Pre-change Python suite
-        run: python3 -m unittest discover -s .github/scripts/monitor/tests -v
-      - name: Pre-change frontend regression
+      - name: Validate monitor configuration and JavaScript syntax
         if: always()
-        run: node monitor/test-current-news-visibility.js
+        run: |
+          python3 -m json.tool data/monitor/config/sources.json >/dev/null
+          python3 -m json.tool data/monitor/config/risks.json >/dev/null
+          node --check monitor/nzz-status.js
+          node --check monitor/monitor.js
+          node --check monitor/accordion.js
+          node --check monitor/test-current-news-visibility.js
+          node --check monitor/review.js

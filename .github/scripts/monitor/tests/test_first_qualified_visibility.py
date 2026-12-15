@@ -15,9 +15,9 @@ sys.path.insert(0, str(ROOT / ".github/scripts/monitor"))
 
 import archive_runs  # noqa: E402
 
-REPORT_DIR = ROOT / "data/monitor/reports"
-PREVIOUS_REAL = REPORT_DIR / "runs/2026-11-09/2026-11-09T074858576887.json"
-CURRENT_REAL = REPORT_DIR / "runs/2026-11-09/2026-11-09T105802928806.json"
+FIXTURE_DIR = Path(__file__).parent / "fixtures" / "first_qualified"
+PREVIOUS_REAL = FIXTURE_DIR / "2026-11-09T074858576887.json"
+CURRENT_REAL = FIXTURE_DIR / "2026-11-09T105802928806.json"
 
 
 def paper_item(*, qualified: bool, page: int = 23, title: str = "Die EU schafft 800 Gesetze pro Jahr") -> dict:
