@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de-CH"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-54/HMhycRSySo720+THkUdzQwqVuI8LR5dnW7xPQGqE='; connect-src https://raspireto.tail0f8191.ts.net:10000; base-uri 'none'; form-action 'none'">
+<title>Inhaber-Anmeldung · NGO-Cockpit</title>
+<main>
+<h1>NGO-Cockpit: Inhaber-Anmeldung</h1>
+<p>Dieser Zugang ist für den Inhaber bestimmt. Für Gäste gilt weiterhin das Einladungsverfahren.</p>
+<button id="passkey" type="button" disabled>Mit Passkey anmelden</button>
+<p id="status" role="status" aria-live="polite"></p>
+<p><a href="./cockpit.html">Zur öffentlichen Suche</a></p>
+</main>
+<script>
+(() => {
+  'use strict';
+  const api = 'https://raspireto.tail0f8191.ts.net:10000';
+  const matches = /^#einrichten=([A-Za-z0-9_-]{43})$/.exec(location.hash);
+  const activation = matches?.[1];
+  if (location.hash) history.replaceState(null, '', location.pathname);
+  const button = document.getElementById('passkey');
+  const status = document.getElementById('status');
+  if (!window.PublicKeyCredential || !navigator.credentials || !PublicKeyCredential.parseCreationOptionsFromJSON ||
+      !PublicKeyCredential.parseRequestOptionsFromJSON || !PublicKeyCredential.prototype.toJSON) {
+    status.textContent = 'Dieser Browser unterstützt diese Passkey-Anmeldung nicht. Öffne die Seite in einem aktuellen Chrome oder Edge.';
+    return;
+  }
+  const mode = activation ? 'register' : 'login';
+  if (activation) {
+    button.textContent = 'Passkey einmalig einrichten';
+    status.textContent = 'Bestätige deinen Passkey mit Windows Hello, deinem Smartphone oder deinem Sicherheitsschlüssel.';
+  }
+  const call = async (path, data) => {
+    let r;
+    try {
+      r = await fetch(api + '/private/v3/owner/' + path, {
+        method:'POST', credentials:'include', cache:'no-store', redirect:'error',
+        headers:{'Content-Type':'application/json'}, body:JSON.stringify(data),
+        signal:AbortSignal.timeout(9000)
+      });
+    } catch {
+      throw new Error('Anmeldedienst nicht erreichbar. Lade die Seite neu und versuche es nochmals.');
+    }
+    if (r.status===429) throw new Error('Zu viele Versuche. Warte eine Minute und versuche es nochmals.');
+    if (r.status===409) throw new Error('Der Passkey ist noch nicht eingerichtet. Öffne zuerst deinen persönlichen Einrichtungslink.');
+    if (r.status===403 && activation) throw new Error('Der Einrichtungslink ist abgelaufen oder wurde bereits verwendet.');
+    if (!r.ok) throw new Error('Die Anmeldung konnte nicht bestätigt werden.');
+    return r.json();
+  };
+  button.disabled = false;
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    status.textContent = 'Passkey wird vorbereitet …';
+    try {
+      const scope = activation ? {activation} : {};
+      const start = await call(mode + '/start', scope);
+      const parse = activation ? PublicKeyCredential.parseCreationOptionsFromJSON : PublicKeyCredential.parseRequestOptionsFromJSON;
+      const publicKey = parse.call(PublicKeyCredential, start.request.publicKey);
+      status.textContent = 'Bestätige den Passkey auf deinem Gerät.';
+      const credential = await (activation ? navigator.credentials.create({publicKey}) : navigator.credentials.get({publicKey}));
+      const result = await call(mode + '/finish', {...scope, flow:start.flow, reply:credential.toJSON()});
+      if (!result.authenticated) throw new Error('Die Anmeldung konnte nicht bestätigt werden.');
+      const session = await fetch(api + '/private/v3/pilot/session', {
+        credentials:'include', cache:'no-store', signal:AbortSignal.timeout(9000)
+      });
+      if (!session.ok || !(await session.json()).authenticated) {
+        throw new Error('Der Browser speichert die Sitzung nicht. Erlaube Cookies für diese Seite oder versuche es in Chrome oder Edge.');
+      }
+      location.replace('./cockpit.html');
+    } catch (e) {
+      status.textContent = e.name==='NotAllowedError' ? 'Der Passkey wurde nicht bestätigt. Du kannst es nochmals versuchen.' : e.message;
+      button.disabled = false;
+    }
+  });
+})();
+</script>
+</html>
