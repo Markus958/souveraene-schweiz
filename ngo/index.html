@@ -105,6 +105,17 @@
       <h2 id="ngoFokusTitel" hidden></h2>
       <p role="status" aria-live="polite"></p>
       <ul class="ngo-fokus-beziehungen" hidden></ul>
+      <section data-ngo-finanzierung aria-labelledby="ngoFinanzTitel" hidden>
+        <h3 id="ngoFinanzTitel">Wer finanziert diese Organisation?</h3>
+        <p data-finanz-status></p>
+        <div style="overflow-x:auto">
+          <table aria-label="Erfasste Auszahlungen des Bundes" hidden>
+            <caption>Quelle: IWP v2026.3</caption>
+            <thead><tr><th scope="col">Jahr</th><th scope="col">Zahlende Stelle</th><th scope="col">Betrag</th><th scope="col">Positionen</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
       <p><a href="./cockpit.html">Zurück zum Cockpit</a></p>
     </section>
 
@@ -421,7 +432,7 @@
   </script>
 
   <script src="../assets/ngo/ngo-api-client.js?v=20261125a"></script>
-  <script src="../assets/ngo/ngo-fokus.js?v=20261208-pilot1"></script>
+  <script src="../assets/ngo/ngo-fokus.js?v=20261215-finanz1"></script>
 
   <!-- GoatCounter: fester Seitenpfad; keine Suchparameter oder Ereignisse. -->
   <script>

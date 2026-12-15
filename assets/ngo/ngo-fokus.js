@@ -41,7 +41,59 @@
     return {name: focus.name, nodes: [...nodes.values()], abgeschnitten: body.abgeschnitten, limit: spec.limit, ohneGegenstelle};
   }
 
-  if (typeof module === 'object' && module.exports) { module.exports = normalisiere; return; }
+  const MAX_FINANZ_ZEILEN = 40;
+  const CHF = new Intl.NumberFormat('de-CH', { style: 'currency', currency: 'CHF' });
+
+  function normalisiereFinanzierung(data) {
+    if (!data || data.quelle !== 'IWP v2026.3' || !Array.isArray(data.zahlungen) ||
+        data.zahlungen.length > MAX_FINANZ_ZEILEN || typeof data.abgeschnitten !== 'boolean') {
+      throw new Error('Ungültige Finanzierungsantwort');
+    }
+    const seen = new Set();
+    const zahlungen = data.zahlungen.map(row => {
+      if (!row || ![2024, 2025].includes(row.jahr) || !label(row.zahlstelle) ||
+          row.zahlstelle.length > 200 || typeof row.betrag_chf !== 'string' ||
+          !/^\d{1,12}\.\d{2}$/.test(row.betrag_chf) || Number(row.betrag_chf) <= 0 ||
+          !Number.isSafeInteger(row.anzahl) || row.anzahl < 1) {
+        throw new Error('Ungültige Zahlungszeile');
+      }
+      const key = row.jahr + ':' + row.zahlstelle;
+      if (seen.has(key)) throw new Error('Doppelte Jahresposition');
+      seen.add(key);
+      return { jahr: row.jahr, zahlstelle: row.zahlstelle, betrag: CHF.format(row.betrag_chf), anzahl: row.anzahl };
+    });
+    return { zahlungen, abgeschnitten: data.abgeschnitten };
+  }
+
+  function zeigeFinanzierung(host, payload) {
+    const section = host.querySelector('[data-ngo-finanzierung]');
+    if (!section) return;
+    const info = section.querySelector('[data-finanz-status]');
+    const table = section.querySelector('table');
+    let data;
+    try {
+      data = normalisiereFinanzierung(payload);
+    } catch (error) {
+      info.textContent = 'Die Finanzierungsdaten sind derzeit nicht verfügbar.';
+      section.hidden = false;
+      return;
+    }
+    const rows = document.createDocumentFragment();
+    for (const entry of data.zahlungen) {
+      const row = element('tr');
+      [String(entry.jahr), entry.zahlstelle, entry.betrag, String(entry.anzahl)].forEach(value => row.append(element('td', value)));
+      rows.append(row);
+    }
+    table.querySelector('tbody').replaceChildren(rows);
+    table.hidden = !data.zahlungen.length;
+    info.textContent = data.zahlungen.length
+      ? 'Erfasste IWP-Auszahlungen des Bundes 2024 und 2025, je Zahlstelle und Jahr. Die Erfassung ist nicht vollständig.' +
+        (data.abgeschnitten ? ' Es werden höchstens 40 Zeilen angezeigt.' : '')
+      : 'Im bisher erfassten IWP-Bestand sind für diese Organisation keine Auszahlungen für 2024 oder 2025 belegt. Das bedeutet nicht, dass sie keine öffentlichen Gelder erhielt.';
+    section.hidden = false;
+  }
+
+  if (typeof module === 'object' && module.exports) { module.exports = normalisiere; module.exports.normalisiereFinanzierung = normalisiereFinanzierung; return; }
   const host = document.getElementById('ngoBegrenzterFokus');
   const params = new URLSearchParams(location.search), ref = params.get('ref'), typ = params.get('typ');
   if (!host || params.getAll('ref').length !== 1 || params.getAll('typ').length !== 1 ||
@@ -61,6 +113,7 @@
         row.append(roles);
         fragment.append(row);
       }
+      if (typ === 'organisation' && has(body, 'finanzierung')) zeigeFinanzierung(host, body.finanzierung);
       title.textContent = data.name;
       title.hidden = false;
       list.replaceChildren(fragment);
