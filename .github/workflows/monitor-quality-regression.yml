@@ -13,6 +13,9 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
       - name: List existing monitor tests
         run: find .github/scripts/monitor -type f \( -name "test_*.py" -o -name "*.test.js" -o -name "test_*.js" \) -print | sort
       - name: Full offline monitor suite
@@ -23,3 +26,19 @@ jobs:
       - name: Syntax check
         if: always()
         run: python3 -m compileall -q .github/scripts/monitor
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: d88dbcd840e6f258752c510abc1236ea89c6b200
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Pre-change Python suite
+        run: python3 -m unittest discover -s .github/scripts/monitor/tests -v
+      - name: Pre-change frontend regression
+        if: always()
+        run: node monitor/test-current-news-visibility.js
