@@ -142,7 +142,7 @@ def main() -> int:
             risks,
             normalized_findings,
             persist=persist_state,
-            advance_baseline=(run_reliability == "complete"),
+            advance_baseline=True,  # each dossier checks its own required sources
             source_runs=source_runs,
         )
 
@@ -215,7 +215,7 @@ def main() -> int:
             run_reliability=run_reliability,
         )
         save_news_state(state)
-        persist_procedure_results(procedure_results, advance_baseline=(run_reliability == "complete"))
+        persist_procedure_results(procedure_results, advance_baseline=True)  # only valid individual pages advance
 
     reminder_state = update_reminders(
         classified_events=classified_events,
@@ -302,13 +302,13 @@ def main() -> int:
             "status_counts": dict(procedure_counts),
             "results": procedure_results,
             "warnings": procedure_warnings,
-            "baseline_advanced": persist_state and run_reliability == "complete",
+            "baseline_advanced": persist_state and bool(procedure_results) and all(p.get("status") in {"baseline", "unchanged", "changed"} for p in procedure_results),
         },
         "risk_monitoring": {
             "dossiers_checked": len(risk_results),
             "status_counts": dict(risk_counts),
             "results": risk_results,
-            "baseline_advanced": persist_state and run_reliability == "complete" and all(r.get("source_check_complete") for r in risk_results),
+            "baseline_advanced": persist_state and bool(risk_results) and all(r.get("baseline_advanced") for r in risk_results),
         },
         "reminders": {
             "open_count": reminder_state.get("open_count", 0),

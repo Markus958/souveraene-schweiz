@@ -554,6 +554,16 @@ def build_public_report(result: dict[str, Any]) -> dict[str, Any]:
     procedures = result.get("procedure_monitoring", {}).get("results", [])
     risks = result.get("risk_monitoring", {}).get("results", [])
     source_statuses = _source_statuses(result)
+    open_reviews = {item.get("risk_id"): item for item in result.get("reminders", {}).get("open_items", []) if item.get("type") == "website-review"}
+    risk_views = []
+    for item in risks:
+        view = _risk_view(item)
+        pending = open_reviews.get(item.get("risk_id"))
+        if pending:
+            view["website_review_open"] = True
+            if view["change_recommended"] != "Ja":
+                view["news_text"] += " | Websiteprüfung weiterhin offen (keine neue bestätigte Änderung)."
+        risk_views.append(view)
     return {
         "schema_version": 9, "date": report_date, "weekday": WEEKDAYS_DE[local_now.weekday()], "generated_at": local_now.isoformat(),
         "status": result.get("status"), "run_reliability": result.get("run_reliability"),
@@ -561,7 +571,7 @@ def build_public_report(result: dict[str, Any]) -> dict[str, Any]:
         "news_candidates": [_event_view(event, local_now, selected_ids) for event in selection],
         "news_candidate_pool": [_event_view(event, local_now, selected_ids) for event in candidate_events],
         "candidate_sources": {"web": len(web_candidates), "epaper": len(epaper_candidates), "rescored": True},
-        "procedures": [_procedure_view(item) for item in procedures], "risks": [_risk_view(item) for item in risks],
+        "procedures": [_procedure_view(item) for item in procedures], "risks": risk_views,
         "quality": {
             "source_warnings": len(result.get("news_discovery", {}).get("warnings", [])),
             "procedure_warnings": len(result.get("procedure_monitoring", {}).get("warnings", [])),

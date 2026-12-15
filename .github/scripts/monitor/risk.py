@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from datetime import datetime, timezone
@@ -9,13 +10,14 @@ from config import REPO_ROOT
 from storage import write_json
 
 STATE_PATH = REPO_ROOT / "data" / "monitor" / "state" / "risk_state.json"
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 
 RISK_TERMS: dict[str, tuple[str, ...]] = {
     "ubs": ("ubs", "too big to fail", "too-big-to-fail", "kapitalanforder", "eigenmittel", "finma", "bankenregul"),
     "f35": ("f-35", "f35", "air2030", "kampfflugzeug", "lockheed martin"),
     "patriot": ("patriot", "bodluv", "bodengestützte luftverteidigung", "luftverteidigung"),
-    "ahv13": ("13. ahv", "13 ahv", "13. rente", "13 rente", "ahv-rente", "ahv rente", "mehrwertsteuer", "mwst"),
+    "ahv13": ("13. ahv", "13 ahv", "13. rente", "13 rente", "ahv-rente", "ahv rente", "ahv2030", "ahv 2030"),
+    "pfz": ("personenfreizügigkeit", "personenfreizuegigkeit", "freizügigkeitsabkommen", "unionsbürgerrichtlinie", "personenverkehr", "schutzklausel"),
 }
 
 RISK_EVENT_TERMS: dict[str, set[str]] = {
@@ -23,6 +25,7 @@ RISK_EVENT_TERMS: dict[str, set[str]] = {
     "f35": {"f-35", "f35"},
     "patriot": {"patriot"},
     "ahv13": {"ahv", "13. ahv"},
+    "pfz": {"personenfreizuegigkeit", "personenfreizügigkeit"},
 }
 
 RISK_SOURCE_IDS: dict[str, set[str]] = {
@@ -30,6 +33,7 @@ RISK_SOURCE_IDS: dict[str, set[str]] = {
     "f35": {"ch-bund-news", "ch-vbs", "ch-armasuisse", "ch-parlament", "ch-efk"},
     "patriot": {"ch-bund-news", "ch-vbs", "ch-armasuisse", "ch-parlament", "ch-efk"},
     "ahv13": {"ch-bund-news", "ch-bsv", "ch-bk", "ch-parlament", "ch-efd"},
+    "pfz": {"ch-parlament", "ch-bund-news"},
 }
 
 HEALTHY_SOURCE_STATUSES = {"new_publication", "checked_no_new"}
@@ -66,6 +70,15 @@ def _norm(text: str) -> str:
     return re.sub(r"\s+", " ", text.casefold()).strip()
 
 
+def _dedup_key(finding: dict[str, Any]) -> str:
+    title = _norm(str(finding.get("title") or ""))
+    # SDA republications on parliament.ch can have distinct URLs.
+    if finding.get("source_id") == "ch-parlament" and title.startswith("sda-meldung"):
+        day = str(finding.get("published_at") or finding.get("publication_date") or "")[:10]
+        return "sda:" + hashlib.sha256((day + "|" + title).encode()).hexdigest()
+    return str(finding.get("fingerprint") or "")
+
+
 def _finding_terms(finding: dict[str, Any]) -> set[str]:
     terms = {str(v).casefold() for v in finding.get("detected_terms", []) or []}
     title = _norm(str(finding.get("title", "")))
@@ -78,6 +91,8 @@ def _finding_terms(finding: dict[str, Any]) -> set[str]:
 
 def _title_matches_risk(risk_id: str, finding: dict[str, Any]) -> bool:
     title = _norm(str(finding.get("title", "")))
+    if risk_id == "ahv13":
+        return bool(re.search(r"\bahv\b|13\. rente|13 rente|ahv2030", title))
     return any(term in title for term in RISK_TERMS.get(risk_id, ()))
 
 
@@ -130,7 +145,15 @@ def _matches_primary(risk_id: str, finding: dict[str, Any]) -> bool:
     if allowed and str(finding.get("source_id")) not in allowed:
         return False
     title = _norm(str(finding.get("title", "")))
-    return any(term in title for term in RISK_TERMS.get(risk_id, ()))
+    subtitle = _norm(str(finding.get("subtitle") or ""))
+    text = title + " " + subtitle
+    if risk_id == "f35" and "radarstandort" in title and not any(t in title for t in ("f-35", "f35", "kampfflugzeug")):
+        return False
+    if risk_id == "pfz":
+        return (any(t in text for t in RISK_TERMS["pfz"])
+                and any(t in text for t in ("eu-paket", "schweiz–eu", "schweiz-eu", "bilateralen", "freizügigkeitsabkommen"))
+                and any(t in text for t in ("beschloss", "beschliesst", "genehmigt", "lehnte", "entscheid", "verabschiedet", "korrigiert", "stimmt", "differenzbereinigung")))
+    return _title_matches_risk(risk_id, {"title": text})
 
 
 def risk_links_for_event(event: dict[str, Any]) -> list[str]:
@@ -138,7 +161,7 @@ def risk_links_for_event(event: dict[str, Any]) -> list[str]:
     linked: list[str] = []
     sources = [src for src in event.get("sources", []) if isinstance(src, dict)]
     for risk_id in RISK_EVENT_TERMS:
-        title_hit = any(term in title for term in RISK_TERMS.get(risk_id, ()))
+        title_hit = _title_matches_risk(risk_id, {"title": title})
         context_hit = any(_context_matches_risk(risk_id, src) for src in sources)
         if title_hit or context_hit:
             linked.append(risk_id)
@@ -189,18 +212,26 @@ def check_risks(
         baseline_seen = {str(v) for v in previous.get("baseline_seen_fingerprints", previous.get("seen_fingerprints", []))}
         observed = {str(v) for v in previous.get("observed_fingerprints", previous.get("seen_fingerprints", []))}
         matching = [finding for finding in findings if _matches_primary(risk_id, finding)]
+        matching = [item for item in matching if item.get("fingerprint")]
+        known_keys = set(previous.get("baseline_seen_keys", []))
+        known_keys.update(_dedup_key(item) for item in matching if str(item["fingerprint"]) in baseline_seen)
+        unique_new = {}
+        for item in matching:
+            key = _dedup_key(item)
+            if str(item["fingerprint"]) not in baseline_seen and key not in known_keys:
+                unique_new.setdefault(key, item)
         matching_fps = {str(item.get("fingerprint", "")) for item in matching if item.get("fingerprint")}
         has_baseline = bool(previous.get("baseline_created_at")) or bool(baseline_seen)
         health = _risk_source_health(risk_id, source_runs)
 
         if not health["complete"]:
-            new_items = [item for item in matching if str(item.get("fingerprint", "")) not in baseline_seen] if has_baseline else []
+            new_items = list(unique_new.values()) if has_baseline else []
             status = "incomplete"
         elif not has_baseline:
-            new_items = []
-            status = "baseline"
+            new_items = list(unique_new.values()) if risk_id == "pfz" else []
+            status = "changed" if new_items else "baseline"
         else:
-            new_items = [item for item in matching if str(item.get("fingerprint", "")) not in baseline_seen]
+            new_items = list(unique_new.values())
             status = "changed" if new_items else "unchanged"
 
         sources = [{
@@ -209,7 +240,8 @@ def check_risks(
             "title": item.get("title"),
             "url": item.get("url"),
             "fingerprint": item.get("fingerprint"),
-        } for item in new_items[:10]]
+            "dedup_key": _dedup_key(item),
+        } for item in new_items]
 
         dossier_can_advance = bool(advance_baseline and health["complete"])
         result = {
@@ -258,6 +290,7 @@ def check_risks(
                 "last_checked": checked_at,
                 "last_changed": last_changed,
                 "baseline_seen_fingerprints": sorted(new_baseline),
+                "baseline_seen_keys": sorted(known_keys | ({_dedup_key(item) for item in matching} if dossier_can_advance else set())),
                 "observed_fingerprints": sorted(observed),
                 "seen_fingerprints": sorted(observed),
                 "source_check_complete": health["complete"],
