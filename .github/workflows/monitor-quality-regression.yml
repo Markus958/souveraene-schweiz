@@ -8,10 +8,14 @@ permissions:
 jobs:
   regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - name: Offline December replay
-        run: python3 -m unittest discover -s .github/scripts/monitor/tests -p test_quality_replay.py -v
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: List existing monitor tests
+        run: find .github/scripts/monitor -type f \( -name "test_*.py" -o -name "*.test.js" -o -name "test_*.js" \) -print | sort
+      - name: Full offline monitor suite
+        run: python3 -m unittest discover -s .github/scripts/monitor/tests -v
       - name: Syntax check
         run: python3 -m compileall -q .github/scripts/monitor
