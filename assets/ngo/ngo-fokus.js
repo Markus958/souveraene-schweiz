@@ -32,7 +32,7 @@
         continue;
       }
       if (!validRef(target) || !label(targetName)) throw new Error('Ungültige Gegenstelle');
-      if (!nodes.has(target)) nodes.set(target, {name: targetName, roles: []});
+      if (!nodes.has(target)) nodes.set(target, {name: targetName, ref: target, roles: []});
       const node = nodes.get(target);
       if (node.name !== targetName) throw new Error('Widersprüchliche Gegenstelle');
       const rolle = [...new Set([row.rolle, row.amt, row.klasse].filter(label))].join(' · ');
@@ -98,7 +98,9 @@
   const params = new URLSearchParams(location.search), ref = params.get('ref'), typ = params.get('typ');
   if (!host || params.getAll('ref').length !== 1 || params.getAll('typ').length !== 1 ||
       !has(SPECS, typ) || !validRef(ref)) return;
-  const status = host.querySelector('[role=status]'), title = host.querySelector('h2'), list = host.querySelector('ul');
+  const status = host.querySelector('[role=status]'), title = host.querySelector('h2');
+  const netz = document.getElementById('ngoFokusNetz'), list = netz.querySelector('[data-netz-knoten]');
+  document.getElementById('ngoFokusStart').hidden = true;
   function element(tag, value) { const el = document.createElement(tag); if (value) el.textContent = value; return el; }
   host.hidden = false;
   status.textContent = 'Die begrenzte Einzelansicht wird geladen …';
@@ -108,7 +110,10 @@
       const data = normalisiere(body, typ, ref), fragment = document.createDocumentFragment();
       for (const item of data.nodes) {
         const row = element('li'), roles = element('ul');
-        row.append(element('strong', item.name));
+        row.className = 'ngo-netz-knoten';
+        const link = element('a', item.name);
+        link.href = './?ref=' + encodeURIComponent(item.ref) + '&typ=' + (typ === 'organisation' ? 'person' : 'organisation');
+        row.append(link);
         for (const role of item.roles) roles.append(element('li', role));
         row.append(roles);
         fragment.append(row);
@@ -117,14 +122,16 @@
       title.textContent = data.name;
       title.hidden = false;
       list.replaceChildren(fragment);
-      list.hidden = !data.nodes.length;
+      netz.querySelector('[data-netz-name]').textContent = data.name;
+      netz.hidden = !data.nodes.length;
       const kurz = typ === 'organisation' ? 'Jede Person erscheint einmal.' : 'Jede Organisation erscheint einmal.';
       status.textContent = (data.abgeschnitten ? 'Begrenzter Ausschnitt aus höchstens ' + data.limit + ' Beziehungen. ' : '') +
         (data.nodes.length ? 'Direkt erfasste Beziehungen. ' + kurz : 'Keine passenden Gegenstellen in dieser Ansicht.') +
         (data.ohneGegenstelle ? ' Verbindungen ohne zugeordnete Person werden hier nicht gezeigt.' : '');
     }).catch(error => {
       if (error.status === 401) {
-        status.textContent = 'Für diese Detailansicht brauchst du eine persönliche Einladung. Öffne den Link aus deiner E-Mail.';
+        status.textContent = 'Du bist in diesem Browser nicht für die Detailansicht angemeldet.';
+        document.getElementById('ngoFokusAnmeldung').hidden = false;
       } else if (error.status === 429) {
         status.textContent = 'Ein Abruflimit wurde erreicht. Bereits heute betrachtete Details zählen nicht erneut zum Tageslimit.';
       } else {

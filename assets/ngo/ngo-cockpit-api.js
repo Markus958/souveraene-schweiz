@@ -182,13 +182,13 @@
     if (!echte.length) { id('c2ClusterFuss').textContent = 'Unter diesem Filter bleibt kein Cluster übrig.'; return; }
     var gezeigt = echte.slice(0, 12), kacheln = treemap(gezeigt, 640, 330), groesster = gezeigt[0].wert || 1;
     kacheln.forEach(function (k) {
-      var a = document.createElementNS(NS, 'a');
-      a.setAttribute('href', './?fokus=' + encodeURIComponent(k.daten.cluster)); a.setAttribute('class', 'c2-tm-feld');
+      var a = document.createElementNS(NS, 'g');
+      a.setAttribute('class', 'c2-tm-feld');
       var rect = document.createElementNS(NS, 'rect');
       rect.setAttribute('x', k.x.toFixed(1)); rect.setAttribute('y', k.y.toFixed(1));
       rect.setAttribute('width', Math.max(0, k.breite).toFixed(1)); rect.setAttribute('height', Math.max(0, k.hoehe).toFixed(1));
       rect.setAttribute('fill', BLAU[Math.min(4, Math.round(4 * k.daten.wert / groesster))]); a.appendChild(rect);
-      var title = document.createElementNS(NS, 'title'); title.textContent = k.daten.name + ': ' + k.daten.wert + ' Organisationen. Anklicken öffnet den Cluster.'; a.appendChild(title);
+      var title = document.createElementNS(NS, 'title'); title.textContent = k.daten.name + ': ' + k.daten.wert + ' Organisationen.'; a.appendChild(title);
       if (k.breite > 62 && k.hoehe > 26) {
         var zeichen = Math.max(3, Math.floor((k.breite - 12) / 5.6));
         var name = k.daten.name.length > zeichen ? k.daten.name.slice(0, zeichen - 1).replace(/[\s,;/–-]+$/, '') + '…' : k.daten.name;
@@ -202,7 +202,7 @@
     if (isolate) teile.push(zahl(isolate) + ' Organisationen haben keine belegte Projektion und gehören keinem Cluster an — eine Abdeckungslücke der Erhebung, kein Nachweis fehlender Vernetzung.');
     teile.push('Cluster sind rechnerische Gruppen, keine Akteure; die Bezeichnungen sind deskriptive Kurzlabels nach den enthaltenen Organisationen, keine Bewertung.');
     id('c2ClusterFuss').textContent = teile.join(' ');
-    balkenListe(id('c2ClusterListe'), alle.map(function (e) { return { name: e.name, wert: e.wert, cluster: e.cluster, titel: e.name + ' im Netzwerk öffnen' }; }), '', function (e) { window.location.href = './?fokus=' + encodeURIComponent(e.cluster); });
+    balkenListe(id('c2ClusterListe'), alle.map(function (e) { return { name: e.name, wert: e.wert }; }), '');
   }
 
   function referenzLink(ref, typ) { return './?ref=' + encodeURIComponent(ref) + '&typ=' + typ; }
@@ -258,23 +258,68 @@
     id('c2Kanton').options[0].textContent = 'alle — Sitz bei ' + zahl(z.sitz_erfasst || 0) + ' von ' + zahl(z.organisationen || 0) + ' erfasst';
   }
 
+  // Belegtes Kürzel: HEKS-Statuten, Art. 1 (heks.ch).
+  function suchOrganisation(q) {
+    return q.normalize('NFKC').toUpperCase() === 'HEKS' ? 'Hilfswerk der Evangelisch-reformierten Kirche Schweiz' : q;
+  }
   function suche() {
-    var q = id('c2Suche').value.trim(), ziel = id('c2Treffer'); clearTimeout(suchTimer); if (suchLaufend) suchLaufend.abort();
-    if (q.length < 3) { ziel.hidden = true; return; }
-    suchTimer = setTimeout(function () { suchLaufend = new AbortController(); Promise.all([api.suchen('organisation', q, {}, suchLaufend.signal), api.suchen('person', q, {}, suchLaufend.signal)]).then(function (antworten) {
-      ziel.textContent = ''; var liste = [];
-      var gesehen = {};
-      antworten.forEach(function (a, i) { (a.treffer || []).forEach(function (t) {
-        var typ = i ? 'person' : 'organisation';
-        var schluessel = typ + ':' + t.ref;
-        if (!t.ref || gesehen[schluessel]) return;
-        gesehen[schluessel] = true;
-        liste.push({ typ: typ, name: t.name, ref: t.ref });
-      }); });
-      if (!liste.length) ziel.appendChild(knoten('p', 'c2-treffer-leer', 'Kein Treffer.'));
-      liste.slice(0, 12).forEach(function (t) { var b = knoten('button', null, t.name); b.type = 'button'; b.appendChild(knoten('span', 'c2-treffer-art', t.typ === 'person' ? 'Person' : 'Organisation')); b.onclick = function () { window.location.href = referenzLink(t.ref, t.typ); }; ziel.appendChild(b); });
-      ziel.hidden = false;
-    }).catch(function (e) { if (e.name !== 'AbortError') fehler('Die Suche konnte nicht geladen werden (' + e.message + ').'); }); }, 260);
+    var q = id('c2Suche').value.trim(), ziel = id('c2Treffer');
+    clearTimeout(suchTimer);
+    if (suchLaufend) suchLaufend.abort();
+    ziel.textContent = '';
+    if (q.length < 3 || q.length > 60) { ziel.hidden = true; return; }
+    ziel.hidden = false;
+    ziel.appendChild(knoten('p', 'c2-treffer-leer', 'Suche läuft …'));
+    suchTimer = setTimeout(function () {
+      var controller = new AbortController();
+      suchLaufend = controller;
+      var timeout = setTimeout(function () { controller.abort(); }, 8500);
+      Promise.allSettled([
+        api.suchen('organisation', suchOrganisation(q), {}, controller.signal),
+        api.suchen('person', q, {}, controller.signal)
+      ]).then(function (antworten) {
+        if (suchLaufend !== controller || id('c2Suche').value.trim() !== q || ziel.hidden) return;
+        ziel.textContent = '';
+        var liste = [], gesehen = new Set();
+        antworten.forEach(function (a, i) {
+          if (a.status !== 'fulfilled') return;
+          (a.value.treffer || []).forEach(function (t) {
+            var typ = i ? 'person' : 'organisation', schluessel = typ + ':' + t.ref;
+            if (!/^r1_[a-f0-9]{64}$/.test(t.ref) || typeof t.name !== 'string' || gesehen.has(schluessel)) return;
+            gesehen.add(schluessel);
+            liste.push({typ:typ, name:t.name, ref:t.ref});
+          });
+        });
+        var fehlend = antworten.filter(function (a) { return a.status !== 'fulfilled'; }).length;
+        if (!liste.length) ziel.appendChild(knoten('p', 'c2-treffer-leer', fehlend ?
+          'Die Suche konnte nicht vollständig geladen werden. Bitte versuche es nochmals.' : 'Kein Treffer. Versuche es mit dem ausgeschriebenen Namen.'));
+        liste.slice(0, 12).forEach(function (t) {
+          var b = knoten('button', null, t.name); b.type = 'button';
+          b.appendChild(knoten('span', 'c2-treffer-art', t.typ === 'person' ? 'Person' : 'Organisation'));
+          b.onclick = function () { window.location.href = referenzLink(t.ref, t.typ); }; ziel.appendChild(b);
+        });
+        if (fehlend && liste.length) ziel.appendChild(knoten('p', 'c2-treffer-leer', 'Ein Teil der Suche ist vorübergehend nicht verfügbar.'));
+      }).finally(function () { clearTimeout(timeout); });
+    }, 220);
+  }
+
+  function verdrahteSuche() {
+    var field = id('c2Suche'), ziel = id('c2Treffer');
+    field.oninput = suche;
+    field.onfocus = function () { if (ziel.hidden) suche(); };
+    field.onkeydown = function (event) {
+      if (event.key === 'Escape') { clearTimeout(suchTimer); if (suchLaufend) suchLaufend.abort(); ziel.hidden = true; }
+      if (event.key === 'ArrowDown' || event.key === 'Enter') {
+        var buttons = ziel.querySelectorAll('button');
+        if (ziel.hidden || !buttons.length) return;
+        event.preventDefault();
+        if (event.key === 'Enter' && buttons.length === 1) buttons[0].click(); else buttons[0].focus();
+      }
+    };
+    var query = new URLSearchParams(window.location.search).get('suche');
+    if (query && query.trim().length >= 3 && query.trim().length <= 60) {
+      field.value = query.trim(); suche();
+    }
   }
 
   function verdrahte() {
@@ -284,7 +329,6 @@
     Array.from(document.querySelectorAll('#c2Klassen button')).forEach(function (b) { b.onclick = function () { var k = b.getAttribute('data-klasse'); zustand.klassen[k] = !zustand.klassen[k]; if (!KLASSEN.some(function (x) { return zustand.klassen[x]; })) zustand.klassen[k] = true; laden(); }; });
     id('c2FilterKnopf').onclick = function () { var offen = id('c2Filter').hidden; id('c2Filter').hidden = !offen; this.setAttribute('aria-expanded', String(offen)); };
     id('c2AlleCluster').onclick = function () { var offen = id('c2ClusterListe').hidden; id('c2ClusterListe').hidden = !offen; this.setAttribute('aria-expanded', String(offen)); this.textContent = offen ? 'Clusterliste ausblenden' : 'Alle Cluster anzeigen'; };
-    id('c2Suche').oninput = suche; id('c2Suche').onfocus = suche; id('c2Suche').onblur = function () { setTimeout(function () { id('c2Treffer').hidden = true; }, 160); };
   }
 
   var HINWEISE = { kategorie: 'Die Kategorie ordnet eine Organisation fachlich nach Sachgebiet ein. Datenbestand und ist keine Bewertung.', cluster: 'Ein Cluster ist eine Gruppe von Organisationen, die im Netz besonders dicht untereinander verbunden sind. Cluster sind rechnerische Gruppen, keine Akteure; die Bezeichnungen sind deskriptive Kurzlabels.', partei: 'Parteiangaben gehören zu einzelnen Personen. Aus ihnen lässt sich keine Parteizugehörigkeit der Organisation ableiten.' };
@@ -292,6 +336,7 @@
 
   try { api = window.NgoApi({ basis: haupt.getAttribute('data-api-basis') }); }
   catch (e) { fehler('Die Daten konnten nicht geladen werden (' + e.message + ').'); return; }
+  verdrahteSuche();
   Promise.all([api.optionen(), api.cockpit({})]).then(function (werte) {
     optionen = werte[0].optionen; basisDaten = werte[1];
     var stand = String(werte[0].datenstand || '').replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3.$2.$1');
