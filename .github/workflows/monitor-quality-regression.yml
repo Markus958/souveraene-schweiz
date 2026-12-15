@@ -1,0 +1,17 @@
+name: Monitor quality regression (offline)
+on:
+  push:
+    branches:
+      - update/newsmonitor-quality-2026-12-15
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Offline December replay
+        run: python3 -m unittest discover -s .github/scripts/monitor/tests -p test_quality_replay.py -v
+      - name: Syntax check
+        run: python3 -m compileall -q .github/scripts/monitor
