@@ -17,5 +17,9 @@ jobs:
         run: find .github/scripts/monitor -type f \( -name "test_*.py" -o -name "*.test.js" -o -name "test_*.js" \) -print | sort
       - name: Full offline monitor suite
         run: python3 -m unittest discover -s .github/scripts/monitor/tests -v
+      - name: Current-news frontend regression
+        if: always()
+        run: node monitor/test-current-news-visibility.js
       - name: Syntax check
+        if: always()
         run: python3 -m compileall -q .github/scripts/monitor
