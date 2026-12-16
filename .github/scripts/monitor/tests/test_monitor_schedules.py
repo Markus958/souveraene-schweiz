@@ -43,29 +43,38 @@ class MonitorScheduleTests(unittest.TestCase):
         self.assertIn("Preserve validated e-paper for targeted retries", workflow)
         self.assertIn("Falsches Ausgabedatum", workflow)
 
-    def test_full_run_dates_from_original_github_timestamp_and_always_does_daily(self):
+    def test_full_run_dispatches_daily_once_without_github_epaper(self):
         workflow = (ROOT / ".github/workflows/monitor-full-run.yml").read_text(encoding="utf-8")
-        self.assertIn("actions/runs/${GITHUB_RUN_ID}", workflow)
-        self.assertIn("full_run_target(created_at)", workflow)
-        self.assertIn("target_date: ${{ needs.resolve-issue.outputs.target_date }}", workflow)
-        self.assertIn("edition: ${{ needs.resolve-issue.outputs.edition }}", workflow)
-        self.assertIn("trigger_mode: full_run", workflow)
-        self.assertIn("needs: [resolve-issue, epaper]", workflow)
-        self.assertIn("if: ${{ always() }}", workflow)
-        self.assertIn("uses: ./.github/workflows/monitor-news.yml", workflow)
+        # Codex now supplies NZZ reports independently; the GitHub Full Run
+        # must always call the Daily Run directly, with no E-Paper dependency.
+        self.assertIn("  workflow_dispatch:", workflow)
+        self.assertNotIn("  schedule:", workflow)
+        self.assertNotIn("  push:", workflow)
+        jobs = workflow.split("\njobs:\n", 1)[1]
+        self.assertEqual(["daily:"], [
+            line.strip() for line in jobs.splitlines()
+            if line.startswith("  ") and not line.startswith("    ") and line.strip()
+        ])
+        self.assertEqual(1, jobs.count("uses: ./.github/workflows/monitor-news.yml"))
+        self.assertIn("secrets: inherit", jobs)
+        self.assertNotIn("if:", jobs)
+        self.assertNotIn("needs:", jobs)
+        self.assertNotIn("monitor-epaper-evening.yml", workflow)
 
-    def test_full_run_accepts_legacy_edition_without_changing_automatic_target(self):
+    def test_full_run_accepts_legacy_edition_without_using_it(self):
         workflow = (ROOT / ".github/workflows/monitor-full-run.yml").read_text(encoding="utf-8")
         dispatch = workflow.split("  workflow_dispatch:\n", 1)[1].split("\npermissions:", 1)[0]
         self.assertIn("    inputs:\n      edition:", dispatch)
         self.assertIn("        required: false", dispatch)
         self.assertIn("        default: 'auto'", dispatch)
         self.assertIn("        type: string", dispatch)
-        # The Raspberry's legacy field is accepted, but never overrides the
-        # issue date and edition derived from the GitHub run timestamp.
-        self.assertNotIn("inputs.edition", workflow)
-        self.assertIn("full_run_target(created_at)", workflow)
-        self.assertIn("edition: ${{ needs.resolve-issue.outputs.edition }}", workflow)
+        # The Raspberry's compatibility field is still accepted but must not
+        # affect the Daily Run or the separately generated Codex issue.
+        jobs = workflow.split("\njobs:\n", 1)[1]
+        self.assertNotIn("inputs", jobs)
+        self.assertNotIn("edition:", jobs)
+        self.assertNotIn("target_date:", jobs)
+        self.assertNotIn("with:", jobs)
 
     def test_ci_runs_complete_monitor_suite(self):
         workflow = (ROOT / ".github/workflows/test-gmail-newsletter.yml").read_text(encoding="utf-8")

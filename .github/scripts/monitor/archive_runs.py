@@ -163,6 +163,65 @@ def _latest_complete_baseline(current: dict[str, Any]) -> dict[str, Any] | None:
     return candidates[0][1]
 
 
+def _latest_comparison_baseline(current: dict[str, Any]) -> dict[str, Any] | None:
+    """Use the latest verified observation for each item, not a frozen global run.
+
+    A failed source cannot supply a comparison. Previously published news is
+    retained to avoid redisplaying it just because another source was down.
+    The global last complete run remains separately recorded.
+    """
+    current_time = _generated_at(current)
+    paths = list(RUNS_DIR.glob("*/*.json")) if RUNS_DIR.is_dir() else []
+    paths.extend(REPORT_DIR.glob("????-??-??.json"))
+    reports = []
+    for path in paths:
+        report = _load_json(path)
+        if report and report.get("status") != "failed" and _generated_at(report) < current_time:
+            reports.append(report)
+    reports.sort(key=_generated_at, reverse=True)
+    news, procedures, risks = [], {}, {}
+    known_ids = set()
+    latest = None
+    for report in reports:
+        statuses = (report.get("quality") or {}).get("source_statuses") or []
+        healthy = {str(row.get("id")) for row in statuses if row.get("ok") is True}
+        legacy_complete = not statuses and report.get("run_reliability") == "complete"
+        published_ids = set().union(*(_news_ids(i) for i in (report.get("news") or []) if isinstance(i, dict)))
+        contributed = bool(healthy or legacy_complete)
+        for item in [*_news_pool(report), *(report.get("news") or [])]:
+            if not isinstance(item, dict):
+                continue
+            ids = _news_ids(item)
+            source = item.get("source") or {}
+            if not (legacy_complete or str(source.get("id") or source.get("source_id")) in healthy
+                    or ids & published_ids):
+                continue
+            if ids - known_ids:
+                news.append(item)
+                known_ids.update(ids)
+                contributed = True
+        for item in _procedure_pool(report):
+            key = _procedure_key(item)
+            if key and item.get("status") in {"baseline", "changed", "unchanged"}:
+                procedures.setdefault(key, item)
+                contributed = True
+        for item in _risk_pool(report):
+            key = _risk_key(item)
+            if key and item.get("source_check_complete", legacy_complete) is True:
+                risks.setdefault(key, item)
+                contributed = True
+        if contributed and latest is None:
+            latest = report
+    if latest is None:
+        return None
+    return {
+        "generated_at": _generated_at(latest).isoformat(),
+        "news_candidate_pool": news,
+        "procedure_snapshot": list(procedures.values()),
+        "risk_snapshot": list(risks.values()),
+    }
+
+
 def _news_signature(item: dict[str, Any]) -> dict[str, Any]:
     try:
         potential = int(item.get("post_potential") or 0)
@@ -302,7 +361,9 @@ def _annotate_first_qualification(current: dict[str, Any], baseline: dict[str, A
 
 
 def _procedure_key(item: dict[str, Any]) -> str:
-    return str(item.get("watch_id") or item.get("page") or item.get("url") or "")
+    watch = str(item.get("watch_id") or "")
+    page = str(item.get("page") or item.get("url") or "")
+    return f"{watch}:{page}" if watch and page else watch or page
 
 
 def _procedure_signature(item: dict[str, Any]) -> str:
@@ -500,8 +561,11 @@ def main() -> int:
         print(f"No current report for {report_date}; run archive unchanged.")
         return 0
 
-    baseline = _latest_complete_baseline(current)
+    complete = _latest_complete_baseline(current)
+    baseline = _latest_comparison_baseline(current)
     current = _apply_delta(current, baseline)
+    current["delta"]["mode"] = "new_or_materially_changed_since_last_valid_observation"
+    current["delta"]["last_complete_baseline_generated_at"] = _generated_at(complete).isoformat() if complete else None
     public_report = {key: value for key, value in current.items() if key != "news_candidate_pool"}
     write_json(current_path, public_report)
     _snapshot(current)

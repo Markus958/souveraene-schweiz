@@ -113,7 +113,7 @@ def check_procedure_watches(watches: list[dict[str, Any]], persist: bool = False
         for key, url in dict(watch.get("urls", {})).items():
             state_key = f"{watch_id}:{key}"
             previous = pages.get(state_key, {}) if isinstance(pages.get(state_key, {}), dict) else {}
-            baseline_fp = previous.get("baseline_fingerprint") or previous.get("fingerprint")
+            baseline_fp = previous.get("baseline_fingerprint")
             page_type = str(page_types.get(key, "generic"))
             item = {"state_key": state_key,"watch_id": watch_id,"page": key,"page_type": page_type,"url": url,"priority": watch.get("priority", "P1"),"checked_at": checked_at,"status": "unreachable","http_status": None,"final_url": None,"fingerprint": None,"previous_fingerprint": baseline_fp,"signal": None,"error": None}
             try:
@@ -158,7 +158,7 @@ def persist_procedure_results(results: list[dict[str, Any]], advance_baseline: b
             "last_checked": item.get("checked_at") or checked_at,
             "last_status": item.get("status"),
         })
-        if item.get("fingerprint"):
+        if item.get("fingerprint") and item.get("status") in {"baseline", "unchanged", "changed"}:
             current["fingerprint"] = item.get("fingerprint")
             current["signal"] = item.get("signal")
 

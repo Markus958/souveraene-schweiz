@@ -35,6 +35,13 @@ def _upsert(items: dict[str, Any], reminder_id: str, payload: dict[str, Any], no
     previous_status = previous.get("status")
     current = dict(previous)
     current.update(payload)
+    if payload.get("type") == "website-review":
+        merged = {}
+        for source in (previous.get("sources", []) if previous_status == "open" else []) + payload.get("sources", []):
+            key = source.get("dedup_key") or source.get("fingerprint") or source.get("url")
+            if key:
+                merged[key] = source
+        current["sources"] = list(merged.values())
     current["reminder_id"] = reminder_id
     current.setdefault("created_at", now)
     current["updated_at"] = now
