@@ -2,6 +2,34 @@
   "schema_version": 3,
   "reports": [
     {
+      "date": "2026-12-16",
+      "path": "2026-12-16.json",
+      "status": "success_with_warnings",
+      "run_reliability": "incomplete",
+      "news_count": 0,
+      "news_candidates_count": 0,
+      "risk_changes": 2,
+      "risk_incomplete": 0,
+      "procedure_changes": 2,
+      "generated_at": "2026-12-16T03:44:45.318475+01:00",
+      "procedure_count": 2,
+      "risk_count": 2,
+      "hit_count": 4,
+      "runs": [
+        {
+          "generated_at": "2026-12-16T03:44:45.318475+01:00",
+          "path": "runs/2026-12-16/2026-12-16T034445318475.json",
+          "status": "success_with_warnings",
+          "run_reliability": "incomplete",
+          "news_count": 0,
+          "procedure_count": 2,
+          "risk_count": 2,
+          "hit_count": 4,
+          "news_candidates_count": 0
+        }
+      ]
+    },
+    {
       "date": "2026-12-15",
       "path": "2026-12-15.json",
       "status": "success_with_warnings",
@@ -902,31 +930,7 @@
       "generated_at": "2026-11-15T22:30:35.503004+01:00",
       "procedure_count": 2,
       "risk_count": 0,
-      "hit_count": 4,
-      "runs": [
-        {
-          "generated_at": "2026-11-15T22:30:35.503004+01:00",
-          "path": "runs/2026-11-15/2026-11-15T223035503004.json",
-          "status": "success_with_warnings",
-          "run_reliability": "incomplete",
-          "news_count": 2,
-          "procedure_count": 2,
-          "risk_count": 0,
-          "hit_count": 4,
-          "news_candidates_count": 2
-        },
-        {
-          "generated_at": "2026-11-15T09:06:01.469667+01:00",
-          "path": "runs/2026-11-15/2026-11-15T090601469667.json",
-          "status": "success_with_warnings",
-          "run_reliability": "incomplete",
-          "news_count": 3,
-          "procedure_count": 2,
-          "risk_count": 0,
-          "hit_count": 5,
-          "news_candidates_count": 3
-        }
-      ]
+      "hit_count": 4
     },
     {
       "date": "2026-11-14",
@@ -1425,5 +1429,5 @@
       "procedure_changes": 0
     }
   ],
-  "updated_at": "2026-12-15T03:42:41.765282+01:00"
+  "updated_at": "2026-12-16T03:47:31.142857+01:00"
 }

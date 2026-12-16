@@ -566,6 +566,27 @@
       "reason": "Neue bestätigte Primärquelleninformation im Risikodossier.",
       "sources": [
         {
+          "source_id": "ch-bund-news",
+          "source_name": "Bundesrat / News Service Bund",
+          "title": "F-35A-Beschaffung: Offset-Projekte stärken sicherheitsrelevante Technologien in der Schweiz",
+          "url": "https://www.admin.ch/de/newnsb/TpNoKrEl6xvR",
+          "fingerprint": "5bcb69e372a93e358138a7f76472a06ba44a0e79ff2845c38c83dd5d9ee82f8f"
+        },
+        {
+          "source_id": "ch-vbs",
+          "source_name": "VBS",
+          "title": "Mehr über «F-35A-Beschaffung: Offset-Projekte stärken sicherheitsrelevante Technologien in der Schweiz»",
+          "url": "https://www.vbs.admin.ch/de/newnsb/TpNoKrEl6xvR",
+          "fingerprint": "37b69ba2996175c57306fc5e2483bfd7ff2452ea5505d00c992f9fa46eac6ee0"
+        },
+        {
+          "source_id": "ch-armasuisse",
+          "source_name": "armasuisse",
+          "title": "Mehr über «F-35A-Beschaffung: Offset-Projekte stärken sicherheitsrelevante Technologien in der Schweiz»",
+          "url": "https://www.ar.admin.ch/de/newnsb/TpNoKrEl6xvR",
+          "fingerprint": "0fdb041c196d1c47e388632d60fada472222a1bdc0735f36018bca60d139ee9d"
+        },
+        {
           "source_id": "ch-armasuisse",
           "source_name": "armasuisse",
           "title": "Mehr über «Air2030: Modernisierung der vier Radarstandorte abgeschlossen»",
@@ -576,7 +597,7 @@
       "auto_resolve": false,
       "reminder_id": "risk:f35:website-review",
       "created_at": "2026-10-23T08:11:52.570330+00:00",
-      "updated_at": "2026-12-15T02:42:31.187559+00:00",
+      "updated_at": "2026-12-16T02:44:45.313994+00:00",
       "status": "open",
       "history": [
         {
@@ -1140,7 +1161,7 @@
       "auto_resolve": false,
       "reminder_id": "procedure:eu-ch-package-2025-0162r-nle:oeil_interim:review",
       "created_at": "2026-10-27T20:45:56.056821+00:00",
-      "updated_at": "2026-12-15T02:42:31.187559+00:00",
+      "updated_at": "2026-12-16T02:44:45.313994+00:00",
       "status": "open",
       "history": [
         {
@@ -1266,7 +1287,7 @@
       "auto_resolve": false,
       "reminder_id": "risk:patriot:website-review",
       "created_at": "2026-10-29T00:26:54.954314+00:00",
-      "updated_at": "2026-12-15T02:42:31.187559+00:00",
+      "updated_at": "2026-12-16T02:44:45.313994+00:00",
       "status": "open",
       "history": [
         {
@@ -2054,7 +2075,7 @@
       "auto_resolve": false,
       "reminder_id": "procedure:eu-ch-package-2025-0162r-nle:oeil_consent:review",
       "created_at": "2026-11-11T08:18:33.037472+00:00",
-      "updated_at": "2026-12-15T02:42:31.187559+00:00",
+      "updated_at": "2026-12-16T02:44:45.313994+00:00",
       "status": "open",
       "history": [
         {
@@ -3322,8 +3343,29 @@
           "action": "opened"
         }
       ]
+    },
+    "event:EV-1002CE806F00-S2E9B7234:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-1002CE806F00-S2E9B7234",
+      "title": "F-35-Deal mit der Türkei – «Trump hat sich nun mehr oder weniger öffentlich festgelegt",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "f35"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-1002CE806F00-S2E9B7234:primary-source",
+      "created_at": "2026-12-16T02:44:45.313994+00:00",
+      "updated_at": "2026-12-16T02:44:45.313994+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-16T02:44:45.313994+00:00",
+          "action": "opened"
+        }
+      ]
     }
   },
-  "open_count": 55,
-  "updated_at": "2026-12-15T02:42:31.187559+00:00"
+  "open_count": 56,
+  "updated_at": "2026-12-16T02:44:45.313994+00:00"
 }
