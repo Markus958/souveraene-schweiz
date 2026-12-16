@@ -9,6 +9,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 from gmail_trace import finalise_gmail_trace
+from filter_report_freshness import swiss_eu_treaty_context
 from url_identity import article_identity, is_nzz_epaper_source
 from selection_trace import finalise_selection_trace
 
@@ -122,7 +123,7 @@ def _apply(item: dict) -> dict:
         relevance = min(relevance, 5)
         reasons.append("guard:srg-wahlbarometer-not-service-public")
 
-    strategic = any(term in text for term in STRATEGIC_SWISS_TOPICS)
+    strategic = any(term in text for term in STRATEGIC_SWISS_TOPICS) or swiss_eu_treaty_context(item)
     direct_democracy = any(term in text for term in DIRECT_DEMOCRACY_TERMS)
 
     # Sports bids can pick up generic Swiss political/financial score labels.
