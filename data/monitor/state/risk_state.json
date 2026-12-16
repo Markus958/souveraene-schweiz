@@ -1,19 +1,19 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "last_run": {
-    "checked_at": "2026-12-16T02:44:44.907763+00:00",
-    "risk_count": 4,
-    "baseline_advanced": false
+    "checked_at": "2026-12-16T08:27:44.591439+00:00",
+    "risk_count": 5,
+    "baseline_advanced": true
   },
   "last_complete_run": {
-    "checked_at": "2026-11-10T08:14:30.235805+00:00"
+    "checked_at": "2026-12-16T08:27:44.591439+00:00"
   },
   "risks": {
     "ubs": {
       "risk_id": "ubs",
       "title": "UBS",
       "baseline_created_at": "2026-10-12T10:08:15.315960+00:00",
-      "last_checked": "2026-12-16T02:44:44.907763+00:00",
+      "last_checked": "2026-12-16T08:27:44.591439+00:00",
       "last_changed": "2026-11-04T13:34:32.003565+00:00",
       "baseline_seen_fingerprints": [
         "6c6561417e3018a1c0e1b3cf8113dfff220c54a6b732263d6c15f19981b2858e",
@@ -21,6 +21,7 @@
         "a3234c32170bf6cf1b377a723552d8f80453fc64657baf6224067cdadca38ae5",
         "c8c95b8a163381c273dfadcf8d6d6d90911bdba3d60855235bca0a8ea283b021"
       ],
+      "baseline_seen_keys": [],
       "observed_fingerprints": [
         "0949f583287a19f47501bdf5c1dca4834a1b8d403ad2ba33edc6b6e96befffa2",
         "10a70aff7937563e731e89400e1849704ac0dd45a0c42653c4aab1473315e72b",
@@ -2002,6 +2003,16 @@
           "failed_p1_sources": [],
           "missing_p1_sources": [],
           "baseline_advanced": false
+        },
+        {
+          "checked_at": "2026-12-16T08:27:44.591439+00:00",
+          "status": "unchanged",
+          "new_items": 0,
+          "sources": [],
+          "source_check_complete": true,
+          "failed_p1_sources": [],
+          "missing_p1_sources": [],
+          "baseline_advanced": true
         }
       ]
     },
@@ -2009,15 +2020,23 @@
       "risk_id": "f35",
       "title": "F-35 / Air2030",
       "baseline_created_at": "2026-10-12T10:08:15.315960+00:00",
-      "last_checked": "2026-12-16T02:44:44.907763+00:00",
-      "last_changed": "2026-10-23T08:11:52.249726+00:00",
+      "last_checked": "2026-12-16T08:27:44.591439+00:00",
+      "last_changed": "2026-12-16T08:27:44.591439+00:00",
       "baseline_seen_fingerprints": [
         "096605c8bb8a55cc6f61f42171cb68bb3ad02685f43049b0157ddb919db63718",
+        "0fdb041c196d1c47e388632d60fada472222a1bdc0735f36018bca60d139ee9d",
         "24c912f7a773d2a6accd8c98054f00a4ef8588171a4019bda4e9dc0c927e77e0",
+        "37b69ba2996175c57306fc5e2483bfd7ff2452ea5505d00c992f9fa46eac6ee0",
+        "5bcb69e372a93e358138a7f76472a06ba44a0e79ff2845c38c83dd5d9ee82f8f",
         "c1d8debca02fb412c7b5ade31998ad4e8b4e707fe8750c37c0636aa3cb14d3b1",
         "d59311ae6315cfa179531e3dbe3db73e07ddc4dc28641914ff09146886940ba9",
         "e89ed12b7cf6e1d1c12ab0715fd5167e52d62cf8f00a122eefd39a842b70e13e",
         "f28798e98edc6c08b32e4696cb7c7a917bed7430562f0bc5fd49ed596bf6f031"
+      ],
+      "baseline_seen_keys": [
+        "official-title:666fb19537ecf773fba6ea8d88e0bb24e546125f0a588e3fbb98d391f744220d",
+        "official-title:7514a909bb6f68146c11e9842d216e5d705e62b54648c320e2f8414033cd44e2",
+        "official-title:eb0723296af30c46be4058f5169350c594c68a230bfd35097a48cd0facb2f0c8"
       ],
       "observed_fingerprints": [
         "096605c8bb8a55cc6f61f42171cb68bb3ad02685f43049b0157ddb919db63718",
@@ -3835,6 +3854,25 @@
           "failed_p1_sources": [],
           "missing_p1_sources": [],
           "baseline_advanced": false
+        },
+        {
+          "checked_at": "2026-12-16T08:27:44.591439+00:00",
+          "status": "changed",
+          "new_items": 1,
+          "sources": [
+            {
+              "source_id": "ch-bund-news",
+              "source_name": "Bundesrat / News Service Bund",
+              "title": "F-35A-Beschaffung: Offset-Projekte stärken sicherheitsrelevante Technologien in der Schweiz",
+              "url": "https://www.admin.ch/de/newnsb/TpNoKrEl6xvR",
+              "fingerprint": "5bcb69e372a93e358138a7f76472a06ba44a0e79ff2845c38c83dd5d9ee82f8f",
+              "dedup_key": "official-title:7514a909bb6f68146c11e9842d216e5d705e62b54648c320e2f8414033cd44e2"
+            }
+          ],
+          "source_check_complete": true,
+          "failed_p1_sources": [],
+          "missing_p1_sources": [],
+          "baseline_advanced": true
         }
       ]
     },
@@ -3842,8 +3880,8 @@
       "risk_id": "patriot",
       "title": "Patriot / Bodluv GR",
       "baseline_created_at": "2026-10-12T10:08:15.315960+00:00",
-      "last_checked": "2026-12-16T02:44:44.907763+00:00",
-      "last_changed": "2026-10-30T16:51:15.200002+00:00",
+      "last_checked": "2026-12-16T08:27:44.591439+00:00",
+      "last_changed": "2026-12-16T08:27:44.591439+00:00",
       "baseline_seen_fingerprints": [
         "0f0fa932c586a0ab20b70225551aa4451b7a4189645a2e0f0c1c40c0472181be",
         "2bfd92f89f2bbc10493e51c18617fe03539f394f9c7de2ef1d392cb58119c28e",
@@ -3852,8 +3890,15 @@
         "8ed18cc19b44b962cb2975126f5565b0789ae7e46d3c3e5652bcc39ce28e7ec9",
         "c5f05af2735fc09530fb134d330ec7307801bc195c58f8137b86c021a83cb2da",
         "c751c1c4c101c334666f6c09da5ab9a33fd1a027e0b305e1393e94c0eac02cd9",
+        "d725b2117cce931166ccadfda5f6ae9892514777e53cfc4564820aee7bc69527",
         "db142cd2d82c621697f9009ffad6b83cbb83bcb616af9df958df7159a2d035a2",
         "f60a95aeb37992dc00cd16ee46e48f8ff36b41064eb04b910d1bfe80f77d4dce"
+      ],
+      "baseline_seen_keys": [
+        "official-title:158255911d4ba4e5b4e71ec9f6b799684c27828b10b8821b26f5633313fa90cc",
+        "official-title:1b056de3c4b82d18cb9d2d9589d3bf55f714de1686d75905664d2c47a2e845ec",
+        "official-title:9394477a40fbb0357133cf008842e29acea5005dfa42aacd68c131a2c69c6b85",
+        "official-title:cba602aa4f0d938e96823695445675c776963ec6fd778cb308512bbb7438b265"
       ],
       "observed_fingerprints": [
         "0f0fa932c586a0ab20b70225551aa4451b7a4189645a2e0f0c1c40c0472181be",
@@ -5734,6 +5779,25 @@
           "failed_p1_sources": [],
           "missing_p1_sources": [],
           "baseline_advanced": false
+        },
+        {
+          "checked_at": "2026-12-16T08:27:44.591439+00:00",
+          "status": "changed",
+          "new_items": 1,
+          "sources": [
+            {
+              "source_id": "ch-armasuisse",
+              "source_name": "armasuisse",
+              "title": "Mehr über «Zusätzliche Feuereinheiten für Luftverteidigung mittlerer Reichweite über die European Sky Shield Initiative»",
+              "url": "https://www.ar.admin.ch/de/newnsb/pBuBazkiCIcN",
+              "fingerprint": "d725b2117cce931166ccadfda5f6ae9892514777e53cfc4564820aee7bc69527",
+              "dedup_key": "official-title:9394477a40fbb0357133cf008842e29acea5005dfa42aacd68c131a2c69c6b85"
+            }
+          ],
+          "source_check_complete": true,
+          "failed_p1_sources": [],
+          "missing_p1_sources": [],
+          "baseline_advanced": true
         }
       ]
     },
@@ -5741,7 +5805,7 @@
       "risk_id": "ahv13",
       "title": "13. AHV-Rente",
       "baseline_created_at": "2026-10-12T10:08:15.315960+00:00",
-      "last_checked": "2026-12-16T02:44:44.907763+00:00",
+      "last_checked": "2026-12-16T08:27:44.591439+00:00",
       "last_changed": "2026-11-03T22:04:00.514297+00:00",
       "baseline_seen_fingerprints": [
         "07dfdefa38e1cd9d7ae4fc4a13d4627fa0804c5803b49d3b651b396108f4a9c5",
@@ -5750,6 +5814,7 @@
         "95664b831397ae389ec5e1f6061986e13af9f0def8995f379c39acb7d529b993",
         "e3fd525b21e5594422939f5d73bf16a10ca02be8be5b0d584f48db496171be35"
       ],
+      "baseline_seen_keys": [],
       "observed_fingerprints": [
         "07dfdefa38e1cd9d7ae4fc4a13d4627fa0804c5803b49d3b651b396108f4a9c5",
         "2a7f398644ee0d6110cd057b185ff0f58a685c00533a05368d45050d29cdd665",
@@ -7598,6 +7663,57 @@
           "failed_p1_sources": [],
           "missing_p1_sources": [],
           "baseline_advanced": false
+        },
+        {
+          "checked_at": "2026-12-16T08:27:44.591439+00:00",
+          "status": "unchanged",
+          "new_items": 0,
+          "sources": [],
+          "source_check_complete": true,
+          "failed_p1_sources": [],
+          "missing_p1_sources": [],
+          "baseline_advanced": true
+        }
+      ]
+    },
+    "pfz": {
+      "risk_id": "pfz",
+      "title": "Schweiz–EU / Personenfreizügigkeit",
+      "baseline_created_at": "2026-12-16T08:27:44.591439+00:00",
+      "last_checked": "2026-12-16T08:27:44.591439+00:00",
+      "last_changed": "2026-12-16T08:27:44.591439+00:00",
+      "baseline_seen_fingerprints": [
+        "5caaac97eeecd2385fe8b5c26064506f0fcb06fc4abe274666d8a49f86b5029a"
+      ],
+      "baseline_seen_keys": [
+        "sda:2c725cc891124714f849f068e664463c8488af0b1d99485dc0a054c42d1f3599"
+      ],
+      "observed_fingerprints": [
+        "5caaac97eeecd2385fe8b5c26064506f0fcb06fc4abe274666d8a49f86b5029a"
+      ],
+      "seen_fingerprints": [
+        "5caaac97eeecd2385fe8b5c26064506f0fcb06fc4abe274666d8a49f86b5029a"
+      ],
+      "source_check_complete": true,
+      "history": [
+        {
+          "checked_at": "2026-12-16T08:27:44.591439+00:00",
+          "status": "changed",
+          "new_items": 1,
+          "sources": [
+            {
+              "source_id": "ch-parlament",
+              "source_name": "Schweizer Parlament",
+              "title": "SDA-MELDUNG Nationalrat korrigiert bei Personenverkehr den Kurs des Ständerates",
+              "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261215022250585194158159026_bsd005.aspx",
+              "fingerprint": "5caaac97eeecd2385fe8b5c26064506f0fcb06fc4abe274666d8a49f86b5029a",
+              "dedup_key": "sda:2c725cc891124714f849f068e664463c8488af0b1d99485dc0a054c42d1f3599"
+            }
+          ],
+          "source_check_complete": true,
+          "failed_p1_sources": [],
+          "missing_p1_sources": [],
+          "baseline_advanced": true
         }
       ]
     }

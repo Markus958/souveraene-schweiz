@@ -592,12 +592,20 @@
           "title": "Mehr über «Air2030: Modernisierung der vier Radarstandorte abgeschlossen»",
           "url": "https://www.ar.admin.ch/de/newnsb/c8bUArmgMgSA",
           "fingerprint": "b043abea60860744878aaac1f157c6e29be55e5db9c513d94289e107de611238"
+        },
+        {
+          "source_id": "ch-bund-news",
+          "source_name": "Bundesrat / News Service Bund",
+          "title": "F-35A-Beschaffung: Offset-Projekte stärken sicherheitsrelevante Technologien in der Schweiz",
+          "url": "https://www.admin.ch/de/newnsb/TpNoKrEl6xvR",
+          "fingerprint": "5bcb69e372a93e358138a7f76472a06ba44a0e79ff2845c38c83dd5d9ee82f8f",
+          "dedup_key": "official-title:7514a909bb6f68146c11e9842d216e5d705e62b54648c320e2f8414033cd44e2"
         }
       ],
       "auto_resolve": false,
       "reminder_id": "risk:f35:website-review",
       "created_at": "2026-10-23T08:11:52.570330+00:00",
-      "updated_at": "2026-12-16T02:44:45.313994+00:00",
+      "updated_at": "2026-12-16T08:27:45.021631+00:00",
       "status": "open",
       "history": [
         {
@@ -1161,7 +1169,7 @@
       "auto_resolve": false,
       "reminder_id": "procedure:eu-ch-package-2025-0162r-nle:oeil_interim:review",
       "created_at": "2026-10-27T20:45:56.056821+00:00",
-      "updated_at": "2026-12-16T02:44:45.313994+00:00",
+      "updated_at": "2026-12-16T08:27:45.021631+00:00",
       "status": "open",
       "history": [
         {
@@ -1282,12 +1290,20 @@
           "title": "Mehr über «Zusätzliche Feuereinheiten für Luftverteidigung mittlerer Reichweite über die European Sky Shield Initiative»",
           "url": "https://www.ar.admin.ch/de/newnsb/pBuBazkiCIcN",
           "fingerprint": "d725b2117cce931166ccadfda5f6ae9892514777e53cfc4564820aee7bc69527"
+        },
+        {
+          "source_id": "ch-armasuisse",
+          "source_name": "armasuisse",
+          "title": "Mehr über «Zusätzliche Feuereinheiten für Luftverteidigung mittlerer Reichweite über die European Sky Shield Initiative»",
+          "url": "https://www.ar.admin.ch/de/newnsb/pBuBazkiCIcN",
+          "fingerprint": "d725b2117cce931166ccadfda5f6ae9892514777e53cfc4564820aee7bc69527",
+          "dedup_key": "official-title:9394477a40fbb0357133cf008842e29acea5005dfa42aacd68c131a2c69c6b85"
         }
       ],
       "auto_resolve": false,
       "reminder_id": "risk:patriot:website-review",
       "created_at": "2026-10-29T00:26:54.954314+00:00",
-      "updated_at": "2026-12-16T02:44:45.313994+00:00",
+      "updated_at": "2026-12-16T08:27:45.021631+00:00",
       "status": "open",
       "history": [
         {
@@ -2075,7 +2091,7 @@
       "auto_resolve": false,
       "reminder_id": "procedure:eu-ch-package-2025-0162r-nle:oeil_consent:review",
       "created_at": "2026-11-11T08:18:33.037472+00:00",
-      "updated_at": "2026-12-16T02:44:45.313994+00:00",
+      "updated_at": "2026-12-16T08:27:45.021631+00:00",
       "status": "open",
       "history": [
         {
@@ -3364,8 +3380,204 @@
           "action": "opened"
         }
       ]
+    },
+    "risk:pfz:website-review": {
+      "type": "website-review",
+      "scope": "risk",
+      "risk_id": "pfz",
+      "title": "Website-Änderung prüfen: Schweiz–EU / Personenfreizügigkeit",
+      "reason": "Neue bestätigte Primärquelleninformation im Risikodossier.",
+      "sources": [
+        {
+          "source_id": "ch-parlament",
+          "source_name": "Schweizer Parlament",
+          "title": "SDA-MELDUNG Nationalrat korrigiert bei Personenverkehr den Kurs des Ständerates",
+          "url": "https://www.parlament.ch/de/services/news/Seiten/2026/20261215022250585194158159026_bsd005.aspx",
+          "fingerprint": "5caaac97eeecd2385fe8b5c26064506f0fcb06fc4abe274666d8a49f86b5029a",
+          "dedup_key": "sda:2c725cc891124714f849f068e664463c8488af0b1d99485dc0a054c42d1f3599"
+        }
+      ],
+      "auto_resolve": false,
+      "reminder_id": "risk:pfz:website-review",
+      "created_at": "2026-12-16T08:27:45.021631+00:00",
+      "updated_at": "2026-12-16T08:27:45.021631+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-16T08:27:45.021631+00:00",
+          "action": "opened"
+        }
+      ]
+    },
+    "event:EV-CE8226872E96:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-CE8226872E96",
+      "title": "DIE NEUESTEN ENTWICKLUNGEN - Der Nationalrat entschärft in der Mammutdebatte über die EU-Verträge Begrenzungen der Personenfreizügigkeit",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "pfz"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-CE8226872E96:primary-source",
+      "created_at": "2026-12-16T08:27:45.021631+00:00",
+      "updated_at": "2026-12-16T08:27:45.021631+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-16T08:27:45.021631+00:00",
+          "action": "opened"
+        }
+      ]
+    },
+    "event:EV-E2A26D2F168B:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-E2A26D2F168B",
+      "title": "Debatte zur «Lex UBS» verschoben: Der Nationalrat plant um und fokussiert sich bis Ende Session auf die EU-Verträge, das Budget und die Armee",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "ubs"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-E2A26D2F168B:primary-source",
+      "created_at": "2026-12-16T08:27:45.021631+00:00",
+      "updated_at": "2026-12-16T08:27:45.021631+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-16T08:27:45.021631+00:00",
+          "action": "opened"
+        }
+      ]
+    },
+    "event:EV-2DAF68780F9E:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-2DAF68780F9E",
+      "title": "Mehrheit steht klar hinter strengerer UBS-Regulierung – eine Partei kann sich profilieren",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "ubs"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-2DAF68780F9E:primary-source",
+      "created_at": "2026-12-16T08:27:45.021631+00:00",
+      "updated_at": "2026-12-16T08:27:45.021631+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-16T08:27:45.021631+00:00",
+          "action": "opened"
+        }
+      ]
+    },
+    "event:EV-528635FDD213:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-528635FDD213",
+      "title": "Den Pensionskassen geht es blendend: Der Spitzenreiter verzinst das Kapital dieses Jahr sogar mit 17 Prozent Während der AHV Milliarden fehlen, profitiert die zweite Säule vom Boom an der Börse. Doch die Differenz zwischen Gewinnern und Verlierern ist riesig.",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "ahv13"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-528635FDD213:primary-source",
+      "created_at": "2026-12-16T08:27:45.021631+00:00",
+      "updated_at": "2026-12-16T08:27:45.021631+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-16T08:27:45.021631+00:00",
+          "action": "opened"
+        }
+      ]
+    },
+    "event:EV-AD4C757A1AD9:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-AD4C757A1AD9",
+      "title": "Debatte bis tief in die Nacht – Personenfreizügigkeit: Nationalrat korrigiert Kurs des Ständerats",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "pfz"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-AD4C757A1AD9:primary-source",
+      "created_at": "2026-12-16T08:27:45.021631+00:00",
+      "updated_at": "2026-12-16T08:27:45.021631+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-16T08:27:45.021631+00:00",
+          "action": "opened"
+        }
+      ]
+    },
+    "event:EV-A558453557B7:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-A558453557B7",
+      "title": "F-35-Deal mit der Türkei – «Trump hat sich nun mehr oder weniger öffentlich festgelegt",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "f35"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-A558453557B7:primary-source",
+      "created_at": "2026-12-16T08:27:45.021631+00:00",
+      "updated_at": "2026-12-16T08:27:45.021631+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-16T08:27:45.021631+00:00",
+          "action": "opened"
+        }
+      ]
+    },
+    "event:EV-A783F449B5A3-S3CB89612:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-A783F449B5A3-S3CB89612",
+      "title": "Weitere Kompensationsgeschäfte mit F-35-Lieferant vereinbart",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "f35"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-A783F449B5A3-S3CB89612:primary-source",
+      "created_at": "2026-12-16T08:27:45.021631+00:00",
+      "updated_at": "2026-12-16T08:27:45.021631+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-16T08:27:45.021631+00:00",
+          "action": "opened"
+        }
+      ]
+    },
+    "event:EV-B9905E49D18E:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-B9905E49D18E",
+      "title": "US-Finanzfirma denkt laut Medien über Joint Ventures mit UBS nach",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "ubs"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-B9905E49D18E:primary-source",
+      "created_at": "2026-12-16T08:27:45.021631+00:00",
+      "updated_at": "2026-12-16T08:27:45.021631+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-16T08:27:45.021631+00:00",
+          "action": "opened"
+        }
+      ]
     }
   },
-  "open_count": 56,
-  "updated_at": "2026-12-16T02:44:45.313994+00:00"
+  "open_count": 65,
+  "updated_at": "2026-12-16T08:27:45.021631+00:00"
 }
