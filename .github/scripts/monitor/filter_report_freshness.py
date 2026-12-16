@@ -193,6 +193,46 @@ def _text(item: dict[str, Any]) -> str:
     return " ".join(str(v or "") for v in parts).casefold()
 
 
+def _source_text(item: dict[str, Any]) -> str:
+    """Use original headline and source metadata, not generated relevance labels."""
+    sources = [src for src in [item.get("source"), *(item.get("sources") or [])] if isinstance(src, dict)]
+    return " ".join(
+        [str(item.get("headline") or "")]
+        + [str(src.get(field) or "") for src in sources for field in ("title", "subtitle")]
+        + ([str(item.get("summary") or "")] if not sources else [])
+    ).casefold()
+
+
+def swiss_eu_treaty_context(item: dict[str, Any]) -> bool:
+    """Explicit Swiss-EU treaty coverage, including ordinary EU-Verträge wording."""
+    text = _source_text(item)
+    treaty = re.search(r"\beu[-– ](?:vertr(?:ag|äg|aeg)\w*|abkommen\w*)\b", text)
+    swiss_anchor = re.search(r"\bschweiz\w*\b", text)
+    source = item.get("source") or {}
+    domestic_parliament = source.get("id") in {
+        "ch-parlament", "ch-bund-news", "nzz-schweiz", "srf-schweiz", "watson-schweiz",
+    } and re.search(r"\b(?:nationalrat|ständerat|staenderat)\b", text)
+    return bool(treaty and (swiss_anchor or domestic_parliament))
+
+
+def _parliamentary_treaty_outcome(item: dict[str, Any]) -> bool:
+    """Recognise reported parliamentary outcomes rather than mere debate previews."""
+    if not swiss_eu_treaty_context(item):
+        return False
+    if item.get("status") not in {"Neu", "Update", "Korrektur"}:
+        return False
+    if item.get("freshness_basis") not in {"published_today", "material_update_today", "epaper_today"}:
+        return False
+    text = _source_text(item)
+    if not re.search(r"\b(?:nationalrat|ständerat|staenderat|parlament)\b", text):
+        return False
+    return bool(re.search(
+        r"\b(?:setzt sich[^.!?]{0,100}\bdurch|unterliegt (?:bei|in) (?:den|der) abstimmungen?"
+        r"|(?:antrag|vorlage|abkommen|vertrag)\w*[^.!?]{0,70}\b(?:angenommen|abgelehnt|verworfen))\b",
+        text,
+    ))
+
+
 def _relevance_score(item: dict[str, Any]) -> tuple[int, list[str]]:
     text = _text(item)
     core_hits = sorted(term for term in CORE_RELEVANCE_TERMS if term in text)
@@ -203,12 +243,9 @@ def _relevance_score(item: dict[str, Any]) -> tuple[int, list[str]]:
     # Require a source-backed Swiss anchor. Generated context strings such as
     # "Schweiz-Relevanz" and generic post suggestions are not evidence that an
     # otherwise foreign EWR article actually concerns Switzerland.
-    sources = [src for src in [item.get("source"), *(item.get("sources") or [])] if isinstance(src, dict)]
-    source_text = " ".join(
-        [str(item.get("headline") or "")]
-        + [str(src.get(field) or "") for src in sources for field in ("title", "subtitle")]
-        + ([str(item.get("summary") or "")] if not sources else [])
-    ).casefold()
+    source_text = _source_text(item)
+    if swiss_eu_treaty_context(item):
+        core_hits.append("eu-vertraege-schweiz")
     if ("rechtsübernahme" in source_text or "rechtsuebernahme" in source_text) and any(
         marker in source_text for marker in ("schweiz", "schweizer", "bilateral")
     ):
@@ -264,9 +301,13 @@ def _novelty_score(item: dict[str, Any]) -> tuple[int, list[str]]:
     reasons: list[str] = []
 
     action_hits = [term for term in NOVELTY_ACTION_TERMS if term in text]
-    if action_hits:
+    parliamentary_outcome = _parliamentary_treaty_outcome(item)
+    if action_hits or parliamentary_outcome:
         score += 3
-        reasons.append("new-action:" + ",".join(action_hits[:2]))
+        if action_hits:
+            reasons.append("new-action:" + ",".join(action_hits[:2]))
+        if parliamentary_outcome:
+            reasons.append("new-action:swiss-eu-parliamentary-outcome")
 
     # A quantified legal claim (e.g. 800 EU laws per year) is a concrete
     # source fact, not an unspecific EU mention. Baseline identity and date
@@ -290,7 +331,7 @@ def _novelty_score(item: dict[str, Any]) -> tuple[int, list[str]]:
         score += 1
         reasons.append("correction")
 
-    if any(marker in text for marker in LOW_NOVELTY_MARKERS) and not action_hits and not figures:
+    if any(marker in text for marker in LOW_NOVELTY_MARKERS) and not action_hits and not parliamentary_outcome and not figures:
         score -= 2
         reasons.append("analysis-without-new-fact")
 
