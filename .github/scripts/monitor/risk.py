@@ -76,6 +76,14 @@ def _dedup_key(finding: dict[str, Any]) -> str:
     if finding.get("source_id") == "ch-parlament" and title.startswith("sda-meldung"):
         day = str(finding.get("published_at") or finding.get("publication_date") or "")[:10]
         return "sda:" + hashlib.sha256((day + "|" + title).encode()).hexdigest()
+    # The same official release is often syndicated on the News Service Bund
+    # and department websites. Strip the navigation wrapper, but never fuzzy-
+    # match distinct announcements or merge independent media reporting.
+    if finding.get("source_id") in {"ch-bund-news", "ch-vbs", "ch-armasuisse", "ch-efd",
+                                   "ch-finma", "ch-snb", "ch-efk", "ch-bsv", "ch-bk"}:
+        title = re.sub(r"^mehr über\s+[«“\"]?", "", title).strip("«»“”\" ")
+        if title:
+            return "official-title:" + hashlib.sha256(title.encode()).hexdigest()
     return str(finding.get("fingerprint") or "")
 
 

@@ -21,6 +21,7 @@ def _empty_state() -> dict[str, Any]:
         "schema_version": SCHEMA_VERSION,
         "last_run": None,
         "last_complete_run": None,
+        "source_baseline_at": {},
         "seen_fingerprints": [],
         "baseline_seen_fingerprints": [],
         "events": {},
@@ -197,13 +198,16 @@ def seen_fingerprints(state: dict[str, Any], baseline: bool = False) -> set[str]
     return {str(value) for value in state.get(key, [])}
 
 
-def seen_canonical_urls(state: dict[str, Any]) -> set[str]:
+def seen_canonical_urls(state: dict[str, Any], baseline: bool = False) -> set[str]:
     values: set[str] = set()
+    confirmed = seen_fingerprints(state, baseline=True) if baseline else None
     for event in (state.get("events") or {}).values():
         if not isinstance(event, dict):
             continue
         for source in event.get("sources") or []:
             if isinstance(source, dict):
+                if confirmed is not None and str(source.get("fingerprint") or "") not in confirmed:
+                    continue
                 value = canonical_url(str(source.get("canonical_url") or source.get("url") or ""))
                 if value:
                     values.add(value)
@@ -351,18 +355,28 @@ def update_news_state(
     run_started_at: str,
     run_finished_at: str,
     run_reliability: str,
+    confirmed_source_ids: set[str] | None = None,
 ) -> dict[str, Any]:
     updated = dict(state)
     stored_events: dict[str, Any] = dict(updated.get("events", {}))
 
     observed_fps = seen_fingerprints(updated, baseline=False)
     baseline_fps = seen_fingerprints(updated, baseline=True)
+    # The explicit health set is authoritative even on globally complete runs
+    # (a lower-priority source may still have failed).
+    source_baseline_at = dict(updated.get("source_baseline_at") or {})
+    for sid in confirmed_source_ids or set():
+        source_baseline_at[sid] = run_finished_at
+    confirmed_this_run = set()
     for finding in normalized_findings:
         fp = str(finding.get("fingerprint", ""))
         if fp:
             observed_fps.add(fp)
-            if run_reliability == "complete":
+            if (confirmed_source_ids is None and run_reliability == "complete") or (
+                confirmed_source_ids is not None and finding.get("source_id") in confirmed_source_ids
+            ):
                 baseline_fps.add(fp)
+                confirmed_this_run.add(fp)
 
     for event in classified_events:
         status = str(event.get("status", "Neu"))
@@ -397,10 +411,6 @@ def update_news_state(
         existing["current_score"] = event.get("score")
         existing["current_status"] = status
         existing["current_reasons"] = event.get("reasons", [])
-        if run_reliability == "complete":
-            existing["baseline_confirmed"] = True
-            existing["baseline_confirmed_at"] = run_finished_at
-
         source_map = {
             str(src.get("fingerprint")): src
             for src in existing.get("sources", [])
@@ -415,6 +425,12 @@ def update_news_state(
             else:
                 source_map[fp] = _source_snapshot(source, run_finished_at)
         existing["sources"] = list(source_map.values())
+        if any(str(src.get("fingerprint") or "") in baseline_fps for src in existing["sources"]):
+            existing["baseline_confirmed"] = True
+        event_advanced = any(str(src.get("fingerprint") or "") in confirmed_this_run
+                             for src in event.get("sources", []))
+        if event_advanced:
+            existing["baseline_confirmed_at"] = run_finished_at
         existing["current_source_stage"] = _event_source_stage(existing["sources"])
 
         history = list(existing.get("history", []))
@@ -427,7 +443,7 @@ def update_news_state(
             "source_count": event.get("source_count"),
             "source_stage": existing["current_source_stage"],
             "run_reliability": run_reliability,
-            "baseline_advanced": run_reliability == "complete",
+            "baseline_advanced": event_advanced,
             "match_similarity": event.get("match_similarity"),
             "matched_event_id": matched_id if similarity >= 0.48 else None,
         })
@@ -438,6 +454,7 @@ def update_news_state(
     updated["seen_fingerprints"] = sorted(observed_fps)
     updated["baseline_seen_fingerprints"] = sorted(baseline_fps)
     updated["events"] = stored_events
+    updated["source_baseline_at"] = source_baseline_at
     updated["last_run"] = {
         "started_at": run_started_at,
         "finished_at": run_finished_at,

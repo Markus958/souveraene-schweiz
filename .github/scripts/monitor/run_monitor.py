@@ -36,7 +36,7 @@ def main() -> int:
     state = load_news_state()
     baseline_seen = seen_fingerprints(state, baseline=True)
     observed_seen = seen_fingerprints(state, baseline=False)
-    canonical_seen = seen_canonical_urls(state)
+    canonical_seen = seen_canonical_urls(state, baseline=True)
 
     source_errors = validate_sources(sources)
     risk_errors, risk_page_checks = validate_risks(risks, REPO_ROOT)
@@ -205,6 +205,10 @@ def main() -> int:
         },
     }
 
+    confirmed_source_ids = {
+        str(run["source_id"]) for run in source_runs
+        if run.get("source_id") and run.get("status") in {"new_publication", "checked_no_new"}
+    }
     if persist_state and not errors:
         state = update_news_state(
             state=state,
@@ -213,6 +217,7 @@ def main() -> int:
             run_started_at=started_iso,
             run_finished_at=finished_iso,
             run_reliability=run_reliability,
+            confirmed_source_ids=confirmed_source_ids,
         )
         save_news_state(state)
         persist_procedure_results(procedure_results, advance_baseline=True)  # only valid individual pages advance
@@ -268,6 +273,8 @@ def main() -> int:
             "baseline_seen_fingerprints_after": len(state.get("baseline_seen_fingerprints", [])) if persist_state else len(baseline_seen),
             "stored_events_after": len(state.get("events", {})),
             "last_complete_run": state.get("last_complete_run"),
+            "source_baseline_at": state.get("source_baseline_at", {}),
+            "source_baselines_advanced": len(confirmed_source_ids) if persist_state and not errors else 0,
             "risk_state_last_run": risk_state.get("last_run") if isinstance(risk_state, dict) else None,
             "open_reminders": reminder_state.get("open_count", 0),
             "run_history_entries": len(run_history.get("runs", [])),

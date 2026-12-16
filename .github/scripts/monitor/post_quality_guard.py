@@ -125,6 +125,20 @@ def _apply(item: dict) -> dict:
     strategic = any(term in text for term in STRATEGIC_SWISS_TOPICS)
     direct_democracy = any(term in text for term in DIRECT_DEMOCRACY_TERMS)
 
+    # Sports bids can pick up generic Swiss political/financial score labels.
+    # Only permit an Olympic item when the actual headline or source text
+    # establishes a concrete connection to the monitor's strategic dossiers.
+    source = _source(item)
+    original_text = " ".join(str(v or "") for v in (
+        item.get("headline"), source.get("title"), source.get("subtitle"),
+    )).casefold()
+    headline = str(item.get("headline") or "").casefold()
+    olympic = bool(re.search(r"\bolymp(?:ia|isch|ic)\w*|\bioc\b", headline))
+    direct_core = any(term in original_text for term in STRATEGIC_SWISS_TOPICS)
+    if olympic and not direct_core:
+        relevance = min(relevance, 4)
+        reasons.append("guard:olympics-without-strategic-topic")
+
     if direct_democracy and not strategic:
         relevance = min(relevance, 4)
         reasons.append("guard:direct-democracy-without-strategic-topic")

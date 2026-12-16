@@ -12,6 +12,9 @@ import config
 import risk
 import procedure
 import reminders
+import state
+import archive_runs
+import post_quality_guard
 
 
 class QualityReplay(unittest.TestCase):
@@ -51,6 +54,75 @@ class QualityReplay(unittest.TestCase):
         self.assertEqual(1, first["ubs"]["new_items"])
         for day in ("2026-12-13", "2026-12-15"):
             self.assertEqual(0, self.run_risks(self.findings(day))["ubs"]["new_items"])
+
+    def test_official_f35_release_mirrors_are_one_risk_finding(self):
+        title = "F-35A-Beschaffung: Offset-Projekte stärken sicherheitsrelevante Technologien in der Schweiz"
+        findings = [
+            {"source_id": "ch-bund-news", "title": title, "fingerprint": "bund"},
+            {"source_id": "ch-vbs", "title": f"Mehr über «{title}»", "fingerprint": "vbs"},
+            {"source_id": "ch-armasuisse", "title": f"Mehr über «{title}»", "fingerprint": "armasuisse"},
+        ]
+        first = self.run_risks(findings)
+        self.assertEqual(1, first["f35"]["new_items"])
+        later_mirror = dict(findings[2], fingerprint="new-url")
+        self.assertEqual(0, self.run_risks([later_mirror])["f35"]["new_items"])
+        distinct = dict(findings[0], title="F-35A-Beschaffung: neuer Lieferplan", fingerprint="other")
+        self.assertEqual(1, self.run_risks([distinct])["f35"]["new_items"])
+
+    def test_olympics_not_qualified_by_generic_swiss_labels(self):
+        for title in ("Schweizer Olympiakandidatur geht in den «gezielten Dialog",
+                      "IOC will einen Veranstaltervertrag aushandeln: Olympia heisst die Schweiz willkommen"):
+            item = {"headline": title, "summary": "Schweizer Kandidatur", "why_important": "Bundeshaushalt",
+                    "relevance_score": 8, "novelty_score": 8}
+            self.assertFalse(post_quality_guard._apply(item)["quality_qualified"])
+        relevant = {"headline": "Olympiakandidatur: Auswirkungen auf den Bundeshaushalt",
+                    "relevance_score": 8, "novelty_score": 8}
+        self.assertTrue(post_quality_guard._apply(relevant)["quality_qualified"])
+
+    def test_source_baseline_advances_only_healthy_sources(self):
+        healthy = {"source_id": "good", "fingerprint": "good-fp", "url": "https://example.org/good"}
+        failed = {"source_id": "bad", "fingerprint": "bad-fp", "url": "https://example.org/bad"}
+        event = {"event_id": "E1", "sources": [healthy, failed]}
+        before = state._empty_state()
+        before["last_complete_run"] = {"finished_at": "2026-11-09"}
+        stamp = "2026-12-15T22:00:00+00:00"
+        after = state.update_news_state(before, [healthy, failed], [event], stamp, stamp,
+                                        "incomplete", confirmed_source_ids={"good"})
+        self.assertEqual({"good-fp"}, state.seen_fingerprints(after, baseline=True))
+        self.assertEqual({"https://example.org/good"}, state.seen_canonical_urls(after, baseline=True))
+        self.assertEqual({"good-fp", "bad-fp"}, state.seen_fingerprints(after))
+        self.assertEqual({"good": stamp}, after["source_baseline_at"])
+        self.assertEqual(before["last_complete_run"], after["last_complete_run"])
+        self.assertTrue(after["events"]["E1"]["baseline_confirmed"])
+        recovered = state.update_news_state(after, [failed], [], stamp, stamp, "incomplete",
+                                            confirmed_source_ids={"bad"})
+        self.assertEqual({"good-fp", "bad-fp"}, state.seen_fingerprints(recovered, baseline=True))
+
+    def test_archive_uses_recent_valid_item_baselines_even_on_partial_run(self):
+        root = Path(self.tmp.name)
+        def article(key, source):
+            return {"event_id": key, "headline": key, "source": {"id": source, "url": "https://example.org/" + key},
+                    "quality_qualified": True, "post_potential": 7}
+        good, bad = article("good", "good"), article("bad", "bad")
+        def page(key, status, date):
+            return {"watch_id": "watch", "page": key, "status": status, "dates": [date]}
+        old = {"generated_at": "2026-11-09T12:00:00+01:00", "run_reliability": "complete",
+               "news_candidates": [], "procedures": [page("a", "unchanged", "old-a"), page("b", "unchanged", "old-b")]}
+        partial = {"generated_at": "2026-12-15T12:00:00+01:00", "run_reliability": "incomplete",
+                   "quality": {"source_statuses": [{"id": "good", "ok": True}, {"id": "bad", "ok": False}]},
+                   "news_candidates": [good, bad], "news": [],
+                   "procedures": [page("a", "changed", "new-a"), page("b", "unreachable", "unknown")]}
+        live = {"generated_at": "2026-12-16T12:00:00+01:00", "news_candidates": [good, bad],
+                "procedures": [page("a", "unchanged", "new-a"), page("b", "unchanged", "old-b")]}
+        for name, report in (("2026-11-09.json", old), ("2026-12-15.json", partial)):
+            (root / name).write_text(json.dumps(report))
+        with patch.object(archive_runs, "REPORT_DIR", root), patch.object(archive_runs, "RUNS_DIR", root / "runs"):
+            comparison = archive_runs._latest_comparison_baseline(live)
+            self.assertEqual(partial["generated_at"], comparison["generated_at"])
+            self.assertEqual(old["generated_at"], archive_runs._latest_complete_baseline(live)["generated_at"])
+            result = archive_runs._apply_delta(live, comparison)
+        self.assertEqual(["bad"], [i["event_id"] for i in result["news"]])
+        self.assertEqual([], result["procedures"])
 
     def test_ahv_false_positives_and_true_positive(self):
         for day in ("2026-12-12", "2026-12-15"):

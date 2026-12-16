@@ -27,7 +27,7 @@ jobs:
       - name: Copy current production state and archive (read only)
         uses: actions/checkout@v5
         with:
-          ref: ce47b0baadb5923acd5a89068994f161f7af95df
+          ref: e1690305a3015db5eb3eea0deba0608291a4d991
           path: production-snapshot
           persist-credentials: false
           sparse-checkout: |
@@ -102,6 +102,8 @@ jobs:
               "findings": news["normalized_findings"], "new_findings": news["new_findings"],
               "procedure_status": procedures["status_counts"], "risk_status": risks["status_counts"],
               "open_reminders": reminder["open_count"],
+              "source_baselines_advanced": raw["state"].get("source_baselines_advanced"),
+              "global_last_complete_run": raw["state"].get("last_complete_run"),
               "report_delta": report.get("delta"), "candidate_sources": report.get("candidate_sources"),
               "qualified_count": len(report.get("news_candidates", [])),
               "new_count": len(report.get("news", [])),
