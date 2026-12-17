@@ -29,6 +29,18 @@
     if (!antwort.ok) {
       var fehler = new Error('HTTP ' + antwort.status);
       fehler.status = antwort.status;
+      if (antwort.status === 429) {
+        try {
+          var limit = await antwort.json();
+          if (limit && limit.code === 'pilot_daily_limit') {
+            fehler.abruflimit = 'tageslimit';
+          } else if (limit && limit.error === 'Zu viele oder systematische Anfragen') {
+            fehler.abruflimit = 'kurz';
+          }
+        } catch (_) {
+          // Bei unbekannten oder ungültigen Antworten bleibt nur der HTTP-Status.
+        }
+      }
       throw fehler;
     }
     return antwort.json();
