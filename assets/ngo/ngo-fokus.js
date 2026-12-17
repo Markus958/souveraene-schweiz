@@ -133,7 +133,13 @@
         status.textContent = 'Du bist in diesem Browser nicht für die Detailansicht angemeldet.';
         document.getElementById('ngoFokusAnmeldung').hidden = false;
       } else if (error.status === 429) {
-        status.textContent = 'Ein Abruflimit wurde erreicht. Bereits heute betrachtete Details zählen nicht erneut zum Tageslimit.';
+        if (error.abruflimit === 'tageslimit') {
+          status.textContent = 'Für deinen Zugang sind heute keine neuen Details verfügbar. Bereits heute betrachtete Details zählen nicht erneut zum Tageslimit.';
+        } else if (error.abruflimit === 'kurz') {
+          status.textContent = 'Der Abruf wurde vorübergehend gebremst. Warte kurz und versuche es erneut.';
+        } else {
+          status.textContent = 'Der Abruf wurde begrenzt. Bitte versuche es später erneut.';
+        }
       } else {
         status.textContent = 'Die begrenzte Einzelansicht ist nicht verfügbar. Bitte zurück zum Cockpit.';
       }
