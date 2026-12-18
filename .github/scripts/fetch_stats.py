@@ -15,7 +15,7 @@ if not TOKEN:
     print('FEHLER: GOATCOUNTER_TOKEN ist nicht gesetzt', file=sys.stderr)
     sys.exit(1)
 
-print(f'Token vorhanden: {TOKEN[:6]}…{TOKEN[-4:]}')
+print('GoatCounter-Token vorhanden')
 
 today = datetime.utcnow().date()
 
@@ -53,6 +53,25 @@ def slim(hits):
             entry['unique'] = cu
         result.append(entry)
     return result
+
+def fetch_ngo_pageviews(start, end):
+    path = '/ngo-verzeichnis'
+    params = {'start': start.isoformat(), 'end': end.isoformat(),
+              'path_by_name': 'true', 'include_paths': path, 'limit': 1}
+    try:
+        r = requests.get(f'{BASE}/stats/hits', headers=HDR, params=params, timeout=15)
+        r.raise_for_status()
+        h = r.json().get('hits')
+        if not isinstance(h, list):
+            return None
+        if any(hit.get('path') != path for hit in h):
+            return None
+        if not h:
+            return 0
+        return sum(entry['count'] for entry in slim(h))
+    except (requests.RequestException, ValueError, TypeError, KeyError):
+        print('NGO-Seitenaufrufe voruebergehend nicht verfuegbar', file=sys.stderr)
+        return None
 
 def fetch_total(start, end):
     url = f'{BASE}/stats/total'
@@ -137,6 +156,7 @@ for key, (start, end) in periods.items():
     total = fetch_total(start, end)
     refs  = fetch_refs(start, end)
     stats[key] = categorize(hits, refs)
+    stats[key]['ngo_pageviews'] = fetch_ngo_pageviews(start, end)
     if key == 'last1':
         km_raw_last1 = [h for h in hits if h['path'].startswith('km/gemeinde/')]
     if total:
