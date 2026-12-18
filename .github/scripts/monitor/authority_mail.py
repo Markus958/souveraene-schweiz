@@ -26,13 +26,13 @@ def load_handoff(path=HANDOFF, now=None):
     if payload.get("schema_version") != 1 or not isinstance(payload.get("findings"), list):
         raise ValueError("invalid authority handoff schema")
     checked = _time(payload["checked_at"])
-    last_success = _time(payload["last_successful_check_at"])
-    if checked > now or last_success > checked:
+    last_success = _time(payload["last_successful_check_at"]) if payload.get("last_successful_check_at") else None
+    if checked > now or (last_success and last_success > checked):
         raise ValueError("invalid authority check chronology")
     revision = str(payload.get("revision") or "")
     if not revision or len(revision) > 80:
         raise ValueError("missing authority handoff revision")
-    stale = payload.get("status") != "success" or (now-last_success).total_seconds() > 2*3600
+    stale = payload.get("status") != "success" or last_success is None or (now-last_success).total_seconds() > 2*3600
     records, seen = [], set()
     for row in payload["findings"]:
         if not isinstance(row, dict) or set(row) - {"url", "title", "summary", "published_at", "updated_at", "source_id"}:
@@ -63,8 +63,8 @@ def load_handoff(path=HANDOFF, now=None):
         records.append(row)
     return records, {
         "handoff_revision": revision,
-        "last_successful_gmail_fetch_at": last_success.isoformat(),
-        "feed_age_seconds": int((now-last_success).total_seconds()),
+        "last_successful_gmail_fetch_at": last_success.isoformat() if last_success else None,
+        "feed_age_seconds": int((now-last_success).total_seconds()) if last_success else None,
         "feed_stale": stale,
         "stale_after_seconds": 7200,
     }
