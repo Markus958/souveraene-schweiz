@@ -1,19 +1,19 @@
 {
   "schema_version": 4,
   "last_run": {
-    "checked_at": "2026-12-17T13:45:05.020921+00:00",
+    "checked_at": "2026-12-18T08:42:42.489825+00:00",
     "risk_count": 5,
     "baseline_advanced": true
   },
   "last_complete_run": {
-    "checked_at": "2026-12-17T13:45:05.020921+00:00"
+    "checked_at": "2026-12-18T08:42:42.489825+00:00"
   },
   "risks": {
     "ubs": {
       "risk_id": "ubs",
       "title": "UBS",
       "baseline_created_at": "2026-10-12T10:08:15.315960+00:00",
-      "last_checked": "2026-12-17T13:45:05.020921+00:00",
+      "last_checked": "2026-12-18T08:42:42.489825+00:00",
       "last_changed": "2026-11-04T13:34:32.003565+00:00",
       "baseline_seen_fingerprints": [
         "6c6561417e3018a1c0e1b3cf8113dfff220c54a6b732263d6c15f19981b2858e",
@@ -2063,6 +2063,16 @@
           "failed_p1_sources": [],
           "missing_p1_sources": [],
           "baseline_advanced": true
+        },
+        {
+          "checked_at": "2026-12-18T08:42:42.489825+00:00",
+          "status": "unchanged",
+          "new_items": 0,
+          "sources": [],
+          "source_check_complete": true,
+          "failed_p1_sources": [],
+          "missing_p1_sources": [],
+          "baseline_advanced": true
         }
       ]
     },
@@ -2070,7 +2080,7 @@
       "risk_id": "f35",
       "title": "F-35 / Air2030",
       "baseline_created_at": "2026-10-12T10:08:15.315960+00:00",
-      "last_checked": "2026-12-17T13:45:05.020921+00:00",
+      "last_checked": "2026-12-18T08:42:42.489825+00:00",
       "last_changed": "2026-12-16T08:27:44.591439+00:00",
       "baseline_seen_fingerprints": [
         "096605c8bb8a55cc6f61f42171cb68bb3ad02685f43049b0157ddb919db63718",
@@ -3973,6 +3983,16 @@
           "failed_p1_sources": [],
           "missing_p1_sources": [],
           "baseline_advanced": true
+        },
+        {
+          "checked_at": "2026-12-18T08:42:42.489825+00:00",
+          "status": "unchanged",
+          "new_items": 0,
+          "sources": [],
+          "source_check_complete": true,
+          "failed_p1_sources": [],
+          "missing_p1_sources": [],
+          "baseline_advanced": true
         }
       ]
     },
@@ -3980,13 +4000,16 @@
       "risk_id": "patriot",
       "title": "Patriot / Bodluv GR",
       "baseline_created_at": "2026-10-12T10:08:15.315960+00:00",
-      "last_checked": "2026-12-17T13:45:05.020921+00:00",
-      "last_changed": "2026-12-16T08:27:44.591439+00:00",
+      "last_checked": "2026-12-18T08:42:42.489825+00:00",
+      "last_changed": "2026-12-18T08:42:42.489825+00:00",
       "baseline_seen_fingerprints": [
         "0f0fa932c586a0ab20b70225551aa4451b7a4189645a2e0f0c1c40c0472181be",
         "2bfd92f89f2bbc10493e51c18617fe03539f394f9c7de2ef1d392cb58119c28e",
+        "3563966af6fd69739c9525a7a22f0c695b7a4b528e4570c153ee3b1c9faf8c72",
         "46e14befabdac1b91ff8bd80614ecdce550f5152203ce4ebd039ef96058333c4",
+        "517d18668d2e88bf35872a530346a9b98b79cb000aad7772d5786edf64c33d3d",
         "5543b053c348df48d86168e39b9238acb72b89e6bcef41b24bbeff1cbbff8457",
+        "86d711f481b6cc1ba4bce08253a381ae425d2800d6be2985da557549248388eb",
         "8ed18cc19b44b962cb2975126f5565b0789ae7e46d3c3e5652bcc39ce28e7ec9",
         "c5f05af2735fc09530fb134d330ec7307801bc195c58f8137b86c021a83cb2da",
         "c751c1c4c101c334666f6c09da5ab9a33fd1a027e0b305e1393e94c0eac02cd9",
@@ -3998,13 +4021,17 @@
         "official-title:158255911d4ba4e5b4e71ec9f6b799684c27828b10b8821b26f5633313fa90cc",
         "official-title:1b056de3c4b82d18cb9d2d9589d3bf55f714de1686d75905664d2c47a2e845ec",
         "official-title:9394477a40fbb0357133cf008842e29acea5005dfa42aacd68c131a2c69c6b85",
-        "official-title:cba602aa4f0d938e96823695445675c776963ec6fd778cb308512bbb7438b265"
+        "official-title:cba602aa4f0d938e96823695445675c776963ec6fd778cb308512bbb7438b265",
+        "official-title:e9de45bd67210387d3a734ef6b5352726d92ee2d910d6fa86d9dfca7b3399a36"
       ],
       "observed_fingerprints": [
         "0f0fa932c586a0ab20b70225551aa4451b7a4189645a2e0f0c1c40c0472181be",
         "2bfd92f89f2bbc10493e51c18617fe03539f394f9c7de2ef1d392cb58119c28e",
+        "3563966af6fd69739c9525a7a22f0c695b7a4b528e4570c153ee3b1c9faf8c72",
         "46e14befabdac1b91ff8bd80614ecdce550f5152203ce4ebd039ef96058333c4",
+        "517d18668d2e88bf35872a530346a9b98b79cb000aad7772d5786edf64c33d3d",
         "5543b053c348df48d86168e39b9238acb72b89e6bcef41b24bbeff1cbbff8457",
+        "86d711f481b6cc1ba4bce08253a381ae425d2800d6be2985da557549248388eb",
         "8ed18cc19b44b962cb2975126f5565b0789ae7e46d3c3e5652bcc39ce28e7ec9",
         "c5f05af2735fc09530fb134d330ec7307801bc195c58f8137b86c021a83cb2da",
         "c751c1c4c101c334666f6c09da5ab9a33fd1a027e0b305e1393e94c0eac02cd9",
@@ -4015,8 +4042,11 @@
       "seen_fingerprints": [
         "0f0fa932c586a0ab20b70225551aa4451b7a4189645a2e0f0c1c40c0472181be",
         "2bfd92f89f2bbc10493e51c18617fe03539f394f9c7de2ef1d392cb58119c28e",
+        "3563966af6fd69739c9525a7a22f0c695b7a4b528e4570c153ee3b1c9faf8c72",
         "46e14befabdac1b91ff8bd80614ecdce550f5152203ce4ebd039ef96058333c4",
+        "517d18668d2e88bf35872a530346a9b98b79cb000aad7772d5786edf64c33d3d",
         "5543b053c348df48d86168e39b9238acb72b89e6bcef41b24bbeff1cbbff8457",
+        "86d711f481b6cc1ba4bce08253a381ae425d2800d6be2985da557549248388eb",
         "8ed18cc19b44b962cb2975126f5565b0789ae7e46d3c3e5652bcc39ce28e7ec9",
         "c5f05af2735fc09530fb134d330ec7307801bc195c58f8137b86c021a83cb2da",
         "c751c1c4c101c334666f6c09da5ab9a33fd1a027e0b305e1393e94c0eac02cd9",
@@ -5948,6 +5978,25 @@
           "failed_p1_sources": [],
           "missing_p1_sources": [],
           "baseline_advanced": true
+        },
+        {
+          "checked_at": "2026-12-18T08:42:42.489825+00:00",
+          "status": "changed",
+          "new_items": 1,
+          "sources": [
+            {
+              "source_id": "ch-bund-news",
+              "source_name": "Bundesrat / News Service Bund",
+              "title": "Bodengestützte Luftverteidigung mittlerer Reichweite: Verträge für zusätzliche Feuereinheiten unterzeichnet",
+              "url": "https://www.admin.ch/de/newnsb/1CnKTpY2K4Eh",
+              "fingerprint": "86d711f481b6cc1ba4bce08253a381ae425d2800d6be2985da557549248388eb",
+              "dedup_key": "official-title:e9de45bd67210387d3a734ef6b5352726d92ee2d910d6fa86d9dfca7b3399a36"
+            }
+          ],
+          "source_check_complete": true,
+          "failed_p1_sources": [],
+          "missing_p1_sources": [],
+          "baseline_advanced": true
         }
       ]
     },
@@ -5955,7 +6004,7 @@
       "risk_id": "ahv13",
       "title": "13. AHV-Rente",
       "baseline_created_at": "2026-10-12T10:08:15.315960+00:00",
-      "last_checked": "2026-12-17T13:45:05.020921+00:00",
+      "last_checked": "2026-12-18T08:42:42.489825+00:00",
       "last_changed": "2026-11-03T22:04:00.514297+00:00",
       "baseline_seen_fingerprints": [
         "07dfdefa38e1cd9d7ae4fc4a13d4627fa0804c5803b49d3b651b396108f4a9c5",
@@ -7873,6 +7922,16 @@
           "failed_p1_sources": [],
           "missing_p1_sources": [],
           "baseline_advanced": true
+        },
+        {
+          "checked_at": "2026-12-18T08:42:42.489825+00:00",
+          "status": "unchanged",
+          "new_items": 0,
+          "sources": [],
+          "source_check_complete": true,
+          "failed_p1_sources": [],
+          "missing_p1_sources": [],
+          "baseline_advanced": true
         }
       ]
     },
@@ -7880,7 +7939,7 @@
       "risk_id": "pfz",
       "title": "Schweiz–EU / Personenfreizügigkeit",
       "baseline_created_at": "2026-12-16T08:27:44.591439+00:00",
-      "last_checked": "2026-12-17T13:45:05.020921+00:00",
+      "last_checked": "2026-12-18T08:42:42.489825+00:00",
       "last_changed": "2026-12-16T14:52:39.933541+00:00",
       "baseline_seen_fingerprints": [
         "5caaac97eeecd2385fe8b5c26064506f0fcb06fc4abe274666d8a49f86b5029a",
@@ -7970,6 +8029,16 @@
         },
         {
           "checked_at": "2026-12-17T13:45:05.020921+00:00",
+          "status": "unchanged",
+          "new_items": 0,
+          "sources": [],
+          "source_check_complete": true,
+          "failed_p1_sources": [],
+          "missing_p1_sources": [],
+          "baseline_advanced": true
+        },
+        {
+          "checked_at": "2026-12-18T08:42:42.489825+00:00",
           "status": "unchanged",
           "new_items": 0,
           "sources": [],

@@ -1305,12 +1305,20 @@
           "url": "https://www.ar.admin.ch/de/newnsb/pBuBazkiCIcN",
           "fingerprint": "d725b2117cce931166ccadfda5f6ae9892514777e53cfc4564820aee7bc69527",
           "dedup_key": "official-title:9394477a40fbb0357133cf008842e29acea5005dfa42aacd68c131a2c69c6b85"
+        },
+        {
+          "source_id": "ch-bund-news",
+          "source_name": "Bundesrat / News Service Bund",
+          "title": "Bodengestützte Luftverteidigung mittlerer Reichweite: Verträge für zusätzliche Feuereinheiten unterzeichnet",
+          "url": "https://www.admin.ch/de/newnsb/1CnKTpY2K4Eh",
+          "fingerprint": "86d711f481b6cc1ba4bce08253a381ae425d2800d6be2985da557549248388eb",
+          "dedup_key": "official-title:e9de45bd67210387d3a734ef6b5352726d92ee2d910d6fa86d9dfca7b3399a36"
         }
       ],
       "auto_resolve": false,
       "reminder_id": "risk:patriot:website-review",
       "created_at": "2026-10-29T00:26:54.954314+00:00",
-      "updated_at": "2026-12-16T08:27:45.021631+00:00",
+      "updated_at": "2026-12-18T08:42:43.166701+00:00",
       "status": "open",
       "history": [
         {
@@ -1923,7 +1931,7 @@
       "type": "primary-source",
       "scope": "event",
       "event_id": "EV-66B0DAE2C710-SC25D5C0A",
-      "title": "UBS warnt vor Cyberangriffen",
+      "title": "UBS und EU-Banken geraten wegen Regulierung noch weiter ins Hintertreffen",
       "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
       "risk_ids": [
         "ubs"
@@ -1931,8 +1939,8 @@
       "auto_resolve": true,
       "reminder_id": "event:EV-66B0DAE2C710-SC25D5C0A:primary-source",
       "created_at": "2026-11-08T08:57:55.972663+00:00",
-      "updated_at": "2026-11-08T09:51:47.301565+00:00",
-      "status": "resolved",
+      "updated_at": "2026-12-18T08:42:43.166701+00:00",
+      "status": "open",
       "history": [
         {
           "at": "2026-11-08T08:57:55.972663+00:00",
@@ -1942,10 +1950,12 @@
           "at": "2026-11-08T09:51:47.301565+00:00",
           "action": "resolved",
           "reason": "Ereignis im aktuellen vollständigen Lauf nicht mehr aktiv"
+        },
+        {
+          "at": "2026-12-18T08:42:43.166701+00:00",
+          "action": "reopened"
         }
-      ],
-      "resolved_at": "2026-11-08T09:51:47.301565+00:00",
-      "resolution": "Ereignis im aktuellen vollständigen Lauf nicht mehr aktiv"
+      ]
     },
     "event:EV-B69FFEB31987-S12EE8740:primary-source": {
       "type": "primary-source",
@@ -3992,6 +4002,6 @@
       "resolution": "Ereignis im aktuellen vollständigen Lauf nicht mehr aktiv"
     }
   },
-  "open_count": 7,
-  "updated_at": "2026-12-17T13:45:05.455219+00:00"
+  "open_count": 8,
+  "updated_at": "2026-12-18T08:42:43.166701+00:00"
 }
