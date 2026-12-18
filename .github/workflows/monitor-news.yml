@@ -3,6 +3,10 @@ name: Monitor - Daily Run
 on:
   workflow_dispatch:
   workflow_call:
+  push:
+    branches: [main]
+    paths:
+      - 'data/monitor/state/authority_mail.json'
   schedule:
     - cron: '30 7 * * *'
       timezone: 'Europe/Zurich'
@@ -82,6 +86,21 @@ jobs:
           already_ran_today = False
           existing_generated_at = ''
           run_kind = 'manual' if should_run else 'unknown'
+
+          if event_name == 'push':
+              run_kind = 'authority-mail'
+              handoff = json.loads(Path('data/monitor/state/authority_mail.json').read_text(encoding='utf-8'))
+              report_path = Path('data/monitor/reports') / f'{now.date().isoformat()}.json'
+              previous_revision = ''
+              if report_path.exists():
+                  try:
+                      previous = json.loads(report_path.read_text(encoding='utf-8'))
+                      previous_revision = previous.get('quality', {}).get('gmail_diagnostics', {}).get('handoff_revision', '')
+                  except Exception:
+                      pass
+              # A heartbeat alone must not re-fetch all monitor sources.
+              # Failed publication retries on the next hourly heartbeat.
+              should_run = bool(handoff.get('findings')) and handoff.get('revision') != previous_revision
 
           if event_name == 'schedule':
               if schedule in morning_schedules:
