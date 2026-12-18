@@ -404,6 +404,8 @@
     const hasUnique  = allItems.some(i => i.unique != null);
     const legend     = hasUnique ? '<span class="s-card-legend">Views | Unique</span>' : '';
     const totalViews = d.total ? d.total.views : pageviews;
+    const ngoPageviews = Number.isSafeInteger(d.ngo_pageviews) && d.ngo_pageviews >= 0
+      ? new Intl.NumberFormat('de-CH').format(d.ngo_pageviews) : 'Noch nicht verfügbar';
     const eventsPart = events > 0
       ? ` &nbsp;·&nbsp; ${events} Interaktionen &nbsp;·&nbsp; ${totalViews} gesamt`
       : '';
@@ -412,6 +414,11 @@
        <a href="https://souveraene-schweiz.goatcounter.com" target="_blank" rel="noopener">GoatCounter →</a>`;
     document.getElementById('s-content').innerHTML = `
       <div class="s-grid">
+        <div class="s-card">
+          <div class="s-card-title">NGO-Verzeichnis</div>
+          <p><strong>${ngoPageviews}</strong> erfasste Seitenaufrufe im gewählten Zeitraum.</p>
+          <p class="s-empty">Aufrufe, keine eindeutigen Personen. Suchbegriffe und Profilkennungen werden nicht an GoatCounter übermittelt.</p>
+        </div>
         <div class="s-card s-card--pages">
           <div class="s-card-title">Meistbesuchte Seiten ${legend}</div>
           ${renderList(d.pages, item => cleanPath(item.path), '', 'Noch keine Daten', hasUnique)}
