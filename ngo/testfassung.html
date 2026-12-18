@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://raspireto.tail0f8191.ts.net:10000; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>NGO-Verzeichnis · Souveräne Schweiz · Testfassung</title>
+<style>
+:root{font:100%/1.55 system-ui,sans-serif;color:#192532;background:#eff3f6}*{box-sizing:border-box}
+body{margin:0}header{background:#1b2d40;color:white}.shell{max-width:60rem;margin:auto;padding:clamp(1rem,3vw,2rem)}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}.card{min-width:0;background:white;border:1px solid #ced9e2;border-radius:1rem;padding:clamp(1rem,3vw,1.5rem)}
+h1,h2,h3{line-height:1.2;margin:.25rem 0 .7rem}h1{font-size:clamp(1.6rem,5vw,2.65rem)}.label{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700}p{margin:.55rem 0}a{color:#841732;text-underline-offset:.15em;overflow-wrap:anywhere}
+form{display:flex;flex-wrap:wrap;gap:.7rem;align-items:end}label{font-weight:700;display:block}input,select,button{font:inherit;padding:.5rem .7rem;border-radius:.45rem;border:1px solid #8799a7;color:#192532;background:white}
+button{cursor:pointer;font-weight:700;max-width:100%;text-align:left}button[type=submit]{background:#1b2d40;color:white}
+:focus-visible{outline:3px solid #126492;outline-offset:2px}[hidden]{display:none!important}.term{flex:1 1 14rem;min-width:0}.term input{width:100%;min-width:0}.muted{color:#495b6a}.notice{background:#eff3f6;padding:.6rem .75rem;border-radius:.45rem}.results,.edges{list-style:none;padding:0;margin:.6rem 0;display:grid;gap:.45rem}
+.results button{background:#eff3f6;border-color:#ced9e2}.edges{border-left:2px solid #8096a7;margin-left:.7rem;padding-left:1rem}.edges li{position:relative;background:#f5f7fa;border:1px solid #d8e2e9;border-radius:.45rem;padding:.52rem .68rem;overflow-wrap:anywhere}
+.edges li:before{content:'';position:absolute;top:1rem;left:-1.05rem;width:1.05rem;border-top:2px solid #8096a7}
+.edges button{border:0;padding:0;background:none;color:#841732;text-decoration:underline}.tag{font-size:.8rem;font-weight:700;background:#e4edf4;padding:.15rem .4rem;border-radius:.3rem}section+section{margin-top:1.1rem;border-top:1px solid #ced9e2;padding-top:1.1rem}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;border-bottom:1px solid #dbe4ec;padding:.42rem .45rem;vertical-align:top}.n{text-align:right}.tablewrap{overflow:auto}
+@media(max-width:520px){table{font-size:.86rem}td,th{padding:.35rem .23rem}th{overflow-wrap:anywhere}}
+</style></head><body>
+<header><div class="shell"><div class="label">Souveräne Schweiz · Testfassung</div><h1>Wer mit wem? Wer finanziert wen?</h1><p>Organisationen und Personen suchen, belegte direkte Beziehungen und erfasste IWP-Bundeszahlungen ansehen.</p></div></header>
+<main class="shell"><div class="card">
+<form id="suche"><div><label for="art">Suchen nach</label><select id="art"><option value="organisation">Organisation</option><option value="person">Person</option></select></div><div class="term"><label for="term">Name oder Kürzel</label><input id="term" type="search" minlength="3" maxlength="60" required placeholder="z. B. HEKS oder AGILE.CH"></div><button type="submit">Suchen</button></form>
+<p id="status" class="muted" role="status">Mindestens drei Zeichen eingeben.</p><ul id="results" class="results" aria-label="Suchtreffer"></ul>
+</div><article class="card" id="profil" hidden></article>
+<footer class="card"><a href="https://www.souveraene-schweiz.ch/ngo/feedback.html" rel="noreferrer">Fehler oder Korrektur melden</a></footer></main>
+<script>
+(() => {
+'use strict';
+const api='https://raspireto.tail0f8191.ts.net:10000';
+const report='https://www.iwp.swiss/publikationen/iwp-subventionsreport-von-ngos-und-grosskonzernen';
+const $=s=>document.querySelector(s), e=(tag,txt,cl)=>{const x=document.createElement(tag);if(txt!=null)x.textContent=txt;if(cl)x.className=cl;return x};
+const profile=$('#profil'),status=$('#status'),results=$('#results'),validRef=x=>/^r1_[a-f0-9]{64}$/.test(x);
+const link=(url,text)=>{const a=e('a',text);try {const u=new URL(url);if(u.protocol!=='https:' || u.username || u.password)return e('span','Quelle nicht verfügbar');a.href=u.href;a.rel='noreferrer';return a;}catch(_){return e('span','Quelle nicht verfügbar');}};
+let active=null;
+function begin(){if(active)active.abort();active=new AbortController();return active;}
+async function get(path,args,c){
+ const params=new URLSearchParams({...args,vorschau:'1'});
+ const r=await fetch(api+path+'?'+params,{credentials:'include',cache:'no-store',headers:{Accept:'application/json'},signal:c.signal});
+ if(!r.ok){const x=new Error();x.status=r.status;throw x;}return r.json();
+}
+function error(x,c){if(c!==active||x.name==='AbortError')return;status.textContent=x.status===429?'Abruflimit erreicht. Bitte später erneut versuchen.':x.status===404?'Dieses Profil ist nicht mehr verfügbar. Bitte erneut suchen.':'Abfrage nicht verfügbar. Bitte nochmals versuchen.';}
+function row(cells){const r=e('tr');for(const [x,i] of cells.map((x,i)=>[x,i]))r.append(e('td',x,i>=2?'n':null));return r;}
+const amount=s=>/^\d+(\.\d{2})$/.test(String(s))?String(s).replace(/\B(?=(\d{3})+\.)/g,'’'):'Nicht verfügbar';
+function finance(f){
+ const box=e('section');box.append(e('h3','Öffentliche Finanzierung'));
+ box.append(e('p','Gezeigt werden erfasste IWP-Bundeszahlungen 2024 und 2025 an Erstempfänger. Die Übersicht ist nicht vollständig und enthält keine kantonalen oder kommunalen Zahlungen.','notice'));
+ if(!f || !Array.isArray(f.zahlungen))box.append(e('p','Zahlungsdaten derzeit nicht verfügbar.'));
+ else if(!f.zahlungen.length)box.append(e('p','Keine IWP-Zahlung im erfassten Bestand. Das sagt nicht aus, ob die Organisation öffentliche Gelder erhalten hat.'));
+ else{
+  const wrap=e('div',null,'tablewrap'),table=e('table'),thead=e('thead'),hr=e('tr'),body=e('tbody');
+  for(const x of ['Jahr','Zahlstelle','Betrag (CHF)','Positionen']){const th=e('th',x);th.scope='col';hr.append(th);}
+  thead.append(hr);for(const x of f.zahlungen)body.append(row([x.jahr,x.zahlstelle,amount(x.betrag_chf),x.anzahl]));
+  table.append(thead,body);wrap.append(table);box.append(wrap);
+  if(f.abgeschnitten)box.append(e('p','Begrenzte Anzeige der Zahlungsgruppen. Die angezeigten Beträge gehören jeweils zur ganzen Gruppe; eine Gesamtsumme wird hier nicht ausgewiesen.','muted'));
+ }
+ const source=e('p','Quelle: Martin Mosler, Christoph A. Schaltegger und Simon Schmitter (2026), Institut für Schweizer Wirtschaftspolitik (IWP): ','muted');
+ source.append(link(report,'IWP-Subventionsreport: Sonderausgabe zu den Erstempfängern der Bundessubventionen'),document.createTextNode(', IWP Policy Papers Nr. 31, Juni 2026.'));
+ box.append(source,e('p','Die IWP-Erhebungsschwelle von CHF 1 Mio. gilt pro Bundessubventionsposition, nicht pro Einzelzahlung.','muted'));
+ return box;
+}
+function network(d){
+ const box=e('section');box.append(e('h3','Direkte Netzwerkbeziehungen'));
+ const n=d.beziehungen.length;
+ box.append(e('p',n+' von '+d.gesamt_belegt+' direkten Beziehungen mit verlinktem Primärbeleg angezeigt.','notice'));
+ if(!n){box.append(e('p','In dieser Fassung ist keine Beziehung mit einem dafür geeigneten Beleg erfasst. Das heisst nicht, dass keine Verbindungen bestehen.'));return box;}
+ const ul=e('ul',null,'edges');
+ for(const x of d.beziehungen){
+  const li=e('li'),b=e('button',x.name);b.type='button';b.onclick=()=>openProfile(d.typ==='organisation'?'person':'organisation',x.ref,true);
+  li.append(b,e('p',x.rolle||x.amt),e('span',x.kind==='historical'?'Frühere Funktion':'Im Bestand als laufend erfasst','tag'));
+  const dates=[x.von,x.bis].filter(Boolean).join(' bis ');
+  if(dates)li.append(e('p','Zeitraum laut Beleg: '+dates,'muted'));
+  const line=e('p');line.append(link(x.url,'Primärbeleg'),document.createTextNode(x.datum?' · '+x.datum:' · ohne Datumsangabe'));li.append(line);ul.append(li);
+ }
+ box.append(ul);return box;
+}
+async function openProfile(kind,ref,change){
+ if(!validRef(ref)||!['organisation','person'].includes(kind))return;
+ const c=begin();status.textContent='Profil wird geladen …';profile.hidden=true;
+ try {const d=await get('/private/v3/ref/'+ref,{typ:kind,aktion:'detail'},c);if(c!==active)return;
+ const p=d[kind], h=e('h2',p.name);h.tabIndex=-1;
+ profile.replaceChildren(e('div',kind==='organisation'?'Organisation':'Person','label'),h);
+ if(kind==='organisation'){
+  profile.append(e('p',[p.kategorie,p.kanton].filter(Boolean).join(' · '),'muted'),finance(d.finanzierung));
+ }
+ profile.append(network(d));profile.hidden=false;status.textContent='Profil geöffnet.';
+ if(change){history.pushState(null,'','#'+kind+':'+ref);h.focus();}
+ }catch(x){error(x,c);}
+}
+$('#suche').addEventListener('submit',async v=>{
+ v.preventDefault();const q=$('#term').value.trim(),kind=$('#art').value;if(q.length<3||q.length>60){status.textContent='Bitte 3 bis 60 Zeichen eingeben.';return;}
+ const c=begin();profile.hidden=true;results.replaceChildren();status.textContent='Suche läuft …';
+ try{
+  const d=await get(kind==='organisation'?'/private/v2/organisations/search':'/private/v2/people/search',{suche:q},c);if(c!==active)return;
+  status.textContent=d.gesamt?d.treffer.length+' von '+d.gesamt+' Treffern angezeigt.'+(d.gesamt>d.treffer.length?' Suche bei Bedarf eingrenzen.':''):'Keine Treffer. Versuche es mit dem ausgeschriebenen Namen.';
+  for(const hit of d.treffer){const li=e('li'),b=e('button',hit.name);b.type='button';b.onclick=()=>openProfile(kind,hit.ref,true);li.append(b);results.append(li);}
+ }catch(x){error(x,c);}
+});
+function fromHash(){const m=location.hash.match(/^#(organisation|person):(r1_[a-f0-9]{64})$/);if(m)openProfile(m[1],m[2],false);else{if(active)active.abort();profile.hidden=true;}}
+window.addEventListener('popstate',fromHash);fromHash();
+})();
+</script></body></html>
