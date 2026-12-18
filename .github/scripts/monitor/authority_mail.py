@@ -4,10 +4,10 @@ from __future__ import annotations
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlsplit
 
 from config import REPO_ROOT
-from url_identity import canonical_url
+from url_identity import TRACKING_QUERY_KEYS, TRACKING_QUERY_PREFIXES, canonical_url
 
 HANDOFF = REPO_ROOT / "data/monitor/state/authority_mail.json"
 OFFICIAL_DOMAINS = ("admin.ch", "parlament.ch", "finma.ch", "snb.ch", "europa.eu", "efk.admin.ch")
@@ -42,19 +42,22 @@ def load_handoff(path=HANDOFF, now=None):
         host = parsed.hostname or ""
         if parsed.scheme != "https" or parsed.username or parsed.password or parsed.port not in (None, 443) or not any(host == d or host.endswith("." + d) for d in OFFICIAL_DOMAINS):
             raise ValueError("not an official HTTPS source")
-        if canonical_url(url) != url:
-            raise ValueError("noncanonical authority URL")
-        if url in seen:
+        if parsed.fragment or any(k.casefold() in TRACKING_QUERY_KEYS or k.casefold().startswith(TRACKING_QUERY_PREFIXES) for k, _ in parse_qsl(parsed.query)):
+            raise ValueError("tracking or fragment in authority URL")
+        identity = canonical_url(url)
+        if identity in seen:
             raise ValueError("duplicate authority URL")
-        seen.add(url)
+        seen.add(identity)
         for key, limit in (("title", 300), ("summary", 700), ("source_id", 80)):
             if not isinstance(row.get(key), str) or not row[key].strip() or len(row[key]) > limit:
                 raise ValueError("invalid authority handoff " + key)
-        pub = _time(row["published_at"])
+        publication = row["published_at"]
+        pub = _time(publication + "T00:00:00+00:00" if len(publication) == 10 else publication)
         if pub > now:
             raise ValueError("future authority publication date")
         if row.get("updated_at"):
-            upd = _time(row["updated_at"])
+            update = row["updated_at"]
+            upd = _time(update + "T00:00:00+00:00" if len(update) == 10 else update)
             if upd < pub or upd > now:
                 raise ValueError("invalid update timestamp")
         records.append(row)
