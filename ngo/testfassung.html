@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://raspireto.tail0f8191.ts.net:10000; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>NGO-Verzeichnis · Souveräne Schweiz · Testfassung</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://raspireto.tail0f8191.ts.net:10000; img-src https://souveraene-schweiz.goatcounter.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>NGO-Verzeichnis · Souveräne Schweiz</title>
 <style>
 :root{font:100%/1.55 system-ui,sans-serif;color:#192532;background:#eff3f6}*{box-sizing:border-box}
 body{margin:0}header{background:#1b2d40;color:white}.shell{max-width:60rem;margin:auto;padding:clamp(1rem,3vw,2rem)}
@@ -15,7 +15,7 @@ button{cursor:pointer;font-weight:700;max-width:100%;text-align:left}button[type
 .edges button{border:0;padding:0;background:none;color:#841732;text-decoration:underline}.tag{font-size:.8rem;font-weight:700;background:#e4edf4;padding:.15rem .4rem;border-radius:.3rem}section+section{margin-top:1.1rem;border-top:1px solid #ced9e2;padding-top:1.1rem}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;border-bottom:1px solid #dbe4ec;padding:.42rem .45rem;vertical-align:top}.n{text-align:right}.tablewrap{overflow:auto}
 @media(max-width:520px){table{font-size:.86rem}td,th{padding:.35rem .23rem}th{overflow-wrap:anywhere}}
 </style></head><body>
-<header><div class="shell"><div class="label">Souveräne Schweiz · Testfassung</div><h1>Wer mit wem? Wer finanziert wen?</h1><p>Organisationen und Personen suchen, belegte direkte Beziehungen und erfasste IWP-Bundeszahlungen ansehen.</p></div></header>
+<header><div class="shell"><div class="label">Souveräne Schweiz · NGO-Verzeichnis</div><h1>Wer mit wem? Wer finanziert wen?</h1><p>Organisationen und Personen suchen, belegte direkte Beziehungen und erfasste IWP-Bundeszahlungen ansehen.</p></div></header>
 <main class="shell"><div class="card">
 <form id="suche"><div><label for="art">Suchen nach</label><select id="art"><option value="organisation">Organisation</option><option value="person">Person</option></select></div><div class="term"><label for="term">Name oder Kürzel</label><input id="term" type="search" minlength="3" maxlength="60" required placeholder="z. B. HEKS oder AGILE.CH"></div><button type="submit">Suchen</button></form>
 <p id="status" class="muted" role="status">Mindestens drei Zeichen eingeben.</p><ul id="results" class="results" aria-label="Suchtreffer"></ul>
@@ -24,6 +24,7 @@ button{cursor:pointer;font-weight:700;max-width:100%;text-align:left}button[type
 <script>
 (() => {
 'use strict';
+const viewPixel=new Image();viewPixel.referrerPolicy='no-referrer';viewPixel.src='https://souveraene-schweiz.goatcounter.com/count?p=%2Fngo-verzeichnis&t=NGO-Verzeichnis&rnd='+Math.random();
 const api='https://raspireto.tail0f8191.ts.net:10000';
 const report='https://www.iwp.swiss/publikationen/iwp-subventionsreport-von-ngos-und-grosskonzernen';
 const $=s=>document.querySelector(s), e=(tag,txt,cl)=>{const x=document.createElement(tag);if(txt!=null)x.textContent=txt;if(cl)x.className=cl;return x};
