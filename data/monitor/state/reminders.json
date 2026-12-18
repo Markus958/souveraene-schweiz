@@ -1123,12 +1123,20 @@
           "title": "Mehr über «MWST: Publikation der Entwürfe der Praxisfestlegungen der Hauptabteilung MWST»",
           "url": "https://www.efd.admin.ch/de/newnsb/hrCzGsJhDcTg",
           "fingerprint": "773c3407d23dafd61cf478ed29c878e47a5d3c2dfc522f6112b9a6e04636e456"
+        },
+        {
+          "source_id": "ch-bund-news",
+          "source_name": "Bundesrat / News Service Bund",
+          "title": "Die AHV-Leistungen zur Förderung des Verbleibs zu Hause sind ausreichend",
+          "url": "https://www.admin.ch/de/newnsb/-opIXVn0LyxB",
+          "fingerprint": "1d18e902c59203d9990cbef38b4f4dc5306da5e06e37652ff00b2696d438b9a2",
+          "dedup_key": "official-title:18142da93582e3ea9211077247019bcdc3a030bc50cc7c206f76ee9f47c08931"
         }
       ],
       "auto_resolve": false,
       "reminder_id": "risk:ahv13:website-review",
       "created_at": "2026-10-27T20:45:56.056821+00:00",
-      "updated_at": "2026-12-15T02:42:31.187559+00:00",
+      "updated_at": "2026-12-18T13:24:13.672483+00:00",
       "status": "open",
       "history": [
         {
@@ -1939,8 +1947,8 @@
       "auto_resolve": true,
       "reminder_id": "event:EV-66B0DAE2C710-SC25D5C0A:primary-source",
       "created_at": "2026-11-08T08:57:55.972663+00:00",
-      "updated_at": "2026-12-18T08:42:43.166701+00:00",
-      "status": "open",
+      "updated_at": "2026-12-18T13:24:13.672483+00:00",
+      "status": "resolved",
       "history": [
         {
           "at": "2026-11-08T08:57:55.972663+00:00",
@@ -1954,8 +1962,15 @@
         {
           "at": "2026-12-18T08:42:43.166701+00:00",
           "action": "reopened"
+        },
+        {
+          "at": "2026-12-18T13:24:13.672483+00:00",
+          "action": "resolved",
+          "reason": "Ereignis im aktuellen vollständigen Lauf nicht mehr aktiv"
         }
-      ]
+      ],
+      "resolved_at": "2026-12-18T13:24:13.672483+00:00",
+      "resolution": "Ereignis im aktuellen vollständigen Lauf nicht mehr aktiv"
     },
     "event:EV-B69FFEB31987-S12EE8740:primary-source": {
       "type": "primary-source",
@@ -4000,8 +4015,29 @@
       ],
       "resolved_at": "2026-12-16T14:52:40.342855+00:00",
       "resolution": "Ereignis im aktuellen vollständigen Lauf nicht mehr aktiv"
+    },
+    "event:EV-42410A52BA59:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-42410A52BA59",
+      "title": "Trotz Finanzloch: Jetzt erhalten die ersten Pensionierten die 13. AHV-Rente. Was, wenn sie freiwillig darauf verzichten würden?",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "ahv13"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-42410A52BA59:primary-source",
+      "created_at": "2026-12-18T13:24:13.672483+00:00",
+      "updated_at": "2026-12-18T13:24:13.672483+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-18T13:24:13.672483+00:00",
+          "action": "opened"
+        }
+      ]
     }
   },
   "open_count": 8,
-  "updated_at": "2026-12-18T08:42:43.166701+00:00"
+  "updated_at": "2026-12-18T13:24:13.672483+00:00"
 }

@@ -1,19 +1,19 @@
 {
   "schema_version": 4,
   "last_run": {
-    "checked_at": "2026-12-18T08:42:42.489825+00:00",
+    "checked_at": "2026-12-18T13:24:13.149187+00:00",
     "risk_count": 5,
     "baseline_advanced": true
   },
   "last_complete_run": {
-    "checked_at": "2026-12-18T08:42:42.489825+00:00"
+    "checked_at": "2026-12-18T13:24:13.149187+00:00"
   },
   "risks": {
     "ubs": {
       "risk_id": "ubs",
       "title": "UBS",
       "baseline_created_at": "2026-10-12T10:08:15.315960+00:00",
-      "last_checked": "2026-12-18T08:42:42.489825+00:00",
+      "last_checked": "2026-12-18T13:24:13.149187+00:00",
       "last_changed": "2026-11-04T13:34:32.003565+00:00",
       "baseline_seen_fingerprints": [
         "6c6561417e3018a1c0e1b3cf8113dfff220c54a6b732263d6c15f19981b2858e",
@@ -2073,6 +2073,16 @@
           "failed_p1_sources": [],
           "missing_p1_sources": [],
           "baseline_advanced": true
+        },
+        {
+          "checked_at": "2026-12-18T13:24:13.149187+00:00",
+          "status": "unchanged",
+          "new_items": 0,
+          "sources": [],
+          "source_check_complete": true,
+          "failed_p1_sources": [],
+          "missing_p1_sources": [],
+          "baseline_advanced": true
         }
       ]
     },
@@ -2080,7 +2090,7 @@
       "risk_id": "f35",
       "title": "F-35 / Air2030",
       "baseline_created_at": "2026-10-12T10:08:15.315960+00:00",
-      "last_checked": "2026-12-18T08:42:42.489825+00:00",
+      "last_checked": "2026-12-18T13:24:13.149187+00:00",
       "last_changed": "2026-12-16T08:27:44.591439+00:00",
       "baseline_seen_fingerprints": [
         "096605c8bb8a55cc6f61f42171cb68bb3ad02685f43049b0157ddb919db63718",
@@ -3993,6 +4003,16 @@
           "failed_p1_sources": [],
           "missing_p1_sources": [],
           "baseline_advanced": true
+        },
+        {
+          "checked_at": "2026-12-18T13:24:13.149187+00:00",
+          "status": "unchanged",
+          "new_items": 0,
+          "sources": [],
+          "source_check_complete": true,
+          "failed_p1_sources": [],
+          "missing_p1_sources": [],
+          "baseline_advanced": true
         }
       ]
     },
@@ -4000,7 +4020,7 @@
       "risk_id": "patriot",
       "title": "Patriot / Bodluv GR",
       "baseline_created_at": "2026-10-12T10:08:15.315960+00:00",
-      "last_checked": "2026-12-18T08:42:42.489825+00:00",
+      "last_checked": "2026-12-18T13:24:13.149187+00:00",
       "last_changed": "2026-12-18T08:42:42.489825+00:00",
       "baseline_seen_fingerprints": [
         "0f0fa932c586a0ab20b70225551aa4451b7a4189645a2e0f0c1c40c0472181be",
@@ -5997,6 +6017,16 @@
           "failed_p1_sources": [],
           "missing_p1_sources": [],
           "baseline_advanced": true
+        },
+        {
+          "checked_at": "2026-12-18T13:24:13.149187+00:00",
+          "status": "unchanged",
+          "new_items": 0,
+          "sources": [],
+          "source_check_complete": true,
+          "failed_p1_sources": [],
+          "missing_p1_sources": [],
+          "baseline_advanced": true
         }
       ]
     },
@@ -6004,18 +6034,24 @@
       "risk_id": "ahv13",
       "title": "13. AHV-Rente",
       "baseline_created_at": "2026-10-12T10:08:15.315960+00:00",
-      "last_checked": "2026-12-18T08:42:42.489825+00:00",
-      "last_changed": "2026-11-03T22:04:00.514297+00:00",
+      "last_checked": "2026-12-18T13:24:13.149187+00:00",
+      "last_changed": "2026-12-18T13:24:13.149187+00:00",
       "baseline_seen_fingerprints": [
         "07dfdefa38e1cd9d7ae4fc4a13d4627fa0804c5803b49d3b651b396108f4a9c5",
+        "1d18e902c59203d9990cbef38b4f4dc5306da5e06e37652ff00b2696d438b9a2",
         "2a7f398644ee0d6110cd057b185ff0f58a685c00533a05368d45050d29cdd665",
         "7e9f2a700a39ce8a0aa9943ebb1069a85c6e6290bc19fd64ba93437200873c30",
         "95664b831397ae389ec5e1f6061986e13af9f0def8995f379c39acb7d529b993",
+        "ab2ac81f26a450a1ce73578a0398491be4a2bf498a818f9bdcab857474bca11f",
+        "d0ca747a3d838ec1d1129d14babab46d1d405e6e0773e69e76e7f05af60f46ac",
         "e3fd525b21e5594422939f5d73bf16a10ca02be8be5b0d584f48db496171be35"
       ],
-      "baseline_seen_keys": [],
+      "baseline_seen_keys": [
+        "official-title:18142da93582e3ea9211077247019bcdc3a030bc50cc7c206f76ee9f47c08931"
+      ],
       "observed_fingerprints": [
         "07dfdefa38e1cd9d7ae4fc4a13d4627fa0804c5803b49d3b651b396108f4a9c5",
+        "1d18e902c59203d9990cbef38b4f4dc5306da5e06e37652ff00b2696d438b9a2",
         "2a7f398644ee0d6110cd057b185ff0f58a685c00533a05368d45050d29cdd665",
         "42379290c47d979eba06d924e1f84b777b9535987162a69b75b47d5e8f09c274",
         "59a8e5358bf87fca282b9659702ca39083c7b587b2d375945b3ea7ed85bf0af9",
@@ -6026,10 +6062,13 @@
         "82678d7bae336999bf400b5c995dec18f0f1f71b771110d26110fce9b0e63391",
         "95664b831397ae389ec5e1f6061986e13af9f0def8995f379c39acb7d529b993",
         "a45b997a16a6039b320721f2c5453c0466f7f6caf0f92891037e01b9e6cfea80",
+        "ab2ac81f26a450a1ce73578a0398491be4a2bf498a818f9bdcab857474bca11f",
+        "d0ca747a3d838ec1d1129d14babab46d1d405e6e0773e69e76e7f05af60f46ac",
         "e3fd525b21e5594422939f5d73bf16a10ca02be8be5b0d584f48db496171be35"
       ],
       "seen_fingerprints": [
         "07dfdefa38e1cd9d7ae4fc4a13d4627fa0804c5803b49d3b651b396108f4a9c5",
+        "1d18e902c59203d9990cbef38b4f4dc5306da5e06e37652ff00b2696d438b9a2",
         "2a7f398644ee0d6110cd057b185ff0f58a685c00533a05368d45050d29cdd665",
         "42379290c47d979eba06d924e1f84b777b9535987162a69b75b47d5e8f09c274",
         "59a8e5358bf87fca282b9659702ca39083c7b587b2d375945b3ea7ed85bf0af9",
@@ -6040,6 +6079,8 @@
         "82678d7bae336999bf400b5c995dec18f0f1f71b771110d26110fce9b0e63391",
         "95664b831397ae389ec5e1f6061986e13af9f0def8995f379c39acb7d529b993",
         "a45b997a16a6039b320721f2c5453c0466f7f6caf0f92891037e01b9e6cfea80",
+        "ab2ac81f26a450a1ce73578a0398491be4a2bf498a818f9bdcab857474bca11f",
+        "d0ca747a3d838ec1d1129d14babab46d1d405e6e0773e69e76e7f05af60f46ac",
         "e3fd525b21e5594422939f5d73bf16a10ca02be8be5b0d584f48db496171be35"
       ],
       "source_check_complete": true,
@@ -7932,6 +7973,25 @@
           "failed_p1_sources": [],
           "missing_p1_sources": [],
           "baseline_advanced": true
+        },
+        {
+          "checked_at": "2026-12-18T13:24:13.149187+00:00",
+          "status": "changed",
+          "new_items": 1,
+          "sources": [
+            {
+              "source_id": "ch-bund-news",
+              "source_name": "Bundesrat / News Service Bund",
+              "title": "Die AHV-Leistungen zur Förderung des Verbleibs zu Hause sind ausreichend",
+              "url": "https://www.admin.ch/de/newnsb/-opIXVn0LyxB",
+              "fingerprint": "1d18e902c59203d9990cbef38b4f4dc5306da5e06e37652ff00b2696d438b9a2",
+              "dedup_key": "official-title:18142da93582e3ea9211077247019bcdc3a030bc50cc7c206f76ee9f47c08931"
+            }
+          ],
+          "source_check_complete": true,
+          "failed_p1_sources": [],
+          "missing_p1_sources": [],
+          "baseline_advanced": true
         }
       ]
     },
@@ -7939,7 +7999,7 @@
       "risk_id": "pfz",
       "title": "Schweiz–EU / Personenfreizügigkeit",
       "baseline_created_at": "2026-12-16T08:27:44.591439+00:00",
-      "last_checked": "2026-12-18T08:42:42.489825+00:00",
+      "last_checked": "2026-12-18T13:24:13.149187+00:00",
       "last_changed": "2026-12-16T14:52:39.933541+00:00",
       "baseline_seen_fingerprints": [
         "5caaac97eeecd2385fe8b5c26064506f0fcb06fc4abe274666d8a49f86b5029a",
@@ -8039,6 +8099,16 @@
         },
         {
           "checked_at": "2026-12-18T08:42:42.489825+00:00",
+          "status": "unchanged",
+          "new_items": 0,
+          "sources": [],
+          "source_check_complete": true,
+          "failed_p1_sources": [],
+          "missing_p1_sources": [],
+          "baseline_advanced": true
+        },
+        {
+          "checked_at": "2026-12-18T13:24:13.149187+00:00",
           "status": "unchanged",
           "new_items": 0,
           "sources": [],
