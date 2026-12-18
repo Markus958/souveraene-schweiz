@@ -15,6 +15,7 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from typing import Any, Callable
 
+from authority_mail import HANDOFF, load_handoff
 from source_identity import apply_source_model, load_source_registry, resolve_original_source
 from url_identity import canonical_url, merge_discovery_channels
 
@@ -356,9 +357,39 @@ def _parse_feed_time(value: Any) -> datetime | None:
         return None
 
 
+def _fetch_authority_handoff(source, max_findings):
+    records, diagnostics = load_handoff(HANDOFF)
+    registry = {item["id"]: item for item in SOURCE_REGISTRY if item.get("class") == "A"}
+    findings = []
+    fetched_at = datetime.now(timezone.utc).isoformat()
+    for row in records[:max_findings]:
+        configured = registry.get(row["source_id"])
+        if configured is None:
+            raise ValueError("unknown authority source ID")
+        host = urllib.parse.urlsplit(row["url"]).hostname or ""
+        registered = urllib.parse.urlsplit(configured["url"]).hostname or ""
+        # Shared federal publication service legitimately hosts department notices.
+        shared_bund = host in {"admin.ch", "www.admin.ch", "newsd.admin.ch", "www.newsd.admin.ch"}
+        federal = registered.endswith(".admin.ch") or registered == "admin.ch"
+        same_host = host.removeprefix("www.") == registered.removeprefix("www.")
+        eu_parliament = configured["id"] == "eu-parliament" and host.endswith(".europarl.europa.eu")
+        if not (same_host or (shared_bund and federal) or eu_parliament):
+            raise ValueError("authority source ID does not match original domain")
+        item = _finding(configured, row["title"], row["url"], fetched_at,
+                        published_at=row["published_at"], updated_at=row.get("updated_at"),
+                        subtitle=row["summary"], publisher=configured["name"])
+        item["discovery_channel"] = {"id": "gmail-newsletters", "name": "Behördenpostfach"}
+        item["discovery_channels"] = [item["discovery_channel"]]
+        item["original_url"] = row["url"]
+        findings.append(item)
+    return findings, "https://github.com/Markus958/souveraene-schweiz", 200, diagnostics
+
+
 def _fetch_gmail_feed_findings(
     source: dict[str, Any], max_findings: int,
 ) -> tuple[list[dict[str, Any]], str, int, dict[str, Any]]:
+    if HANDOFF.is_file():
+        return _fetch_authority_handoff(source, max_findings)
     url = os.getenv("GMAIL_FEED_URL", "").strip() or str(source.get("url") or "")
     api_key = os.getenv("GMAIL_FEED_API_KEY", "").strip()
     if not api_key:
@@ -492,6 +523,8 @@ def fetch_source(source: dict[str, Any], max_findings: int = 30) -> dict[str, An
 
 
 def source_enabled(source: dict[str, Any]) -> bool:
+    if source.get("method") == "gmail_feed" and HANDOFF.is_file():
+        return True
     enabled = source.get("enabled", True) is not False
     enabled_env = str(source.get("enabled_env") or "").strip()
     if enabled_env:
