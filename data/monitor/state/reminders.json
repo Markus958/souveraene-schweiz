@@ -4028,16 +4028,23 @@
       "auto_resolve": true,
       "reminder_id": "event:EV-42410A52BA59:primary-source",
       "created_at": "2026-12-18T13:24:13.672483+00:00",
-      "updated_at": "2026-12-18T13:24:13.672483+00:00",
-      "status": "open",
+      "updated_at": "2026-12-18T16:57:36.608568+00:00",
+      "status": "resolved",
       "history": [
         {
           "at": "2026-12-18T13:24:13.672483+00:00",
           "action": "opened"
+        },
+        {
+          "at": "2026-12-18T16:57:36.608568+00:00",
+          "action": "resolved",
+          "reason": "Ereignis im aktuellen vollständigen Lauf nicht mehr aktiv"
         }
-      ]
+      ],
+      "resolved_at": "2026-12-18T16:57:36.608568+00:00",
+      "resolution": "Ereignis im aktuellen vollständigen Lauf nicht mehr aktiv"
     }
   },
-  "open_count": 8,
-  "updated_at": "2026-12-18T13:24:13.672483+00:00"
+  "open_count": 7,
+  "updated_at": "2026-12-18T16:57:36.608568+00:00"
 }
