@@ -1,9 +1,12 @@
 from datetime import datetime, timezone
 import json
 import tempfile
+import sys
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import authority_mail
 import fetch
@@ -45,6 +48,14 @@ class AuthorityMailTest(unittest.TestCase):
         rows, diag = self.load()
         self.assertEqual(len(rows), 1)
         self.assertTrue(diag["feed_stale"])
+    def test_initial_failed_check(self):
+        self.payload['status'] = 'failed'
+        self.payload['last_successful_check_at'] = None
+        self.payload['findings'] = []
+        rows, diag = self.load()
+        self.assertFalse(rows)
+        self.assertIsNone(diag['last_successful_gmail_fetch_at'])
+        self.assertTrue(diag['feed_stale'])
     def test_stale(self):
         self.payload["last_successful_check_at"] = "2026-12-18T16:00:00Z"
         self.assertTrue(self.load()[1]["feed_stale"])
