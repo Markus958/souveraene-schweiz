@@ -4,18 +4,29 @@
     {
       "date": "2026-12-19",
       "path": "2026-12-19.json",
-      "status": "success_with_warnings",
+      "status": "success",
       "run_reliability": "complete",
-      "news_count": 0,
-      "news_candidates_count": 1,
+      "news_count": 1,
+      "news_candidates_count": 2,
       "risk_changes": 0,
       "risk_incomplete": 0,
       "procedure_changes": 0,
-      "generated_at": "2026-12-19T18:55:44.525039+01:00",
+      "generated_at": "2026-12-19T23:22:10.808106+01:00",
       "procedure_count": 0,
       "risk_count": 0,
-      "hit_count": 0,
+      "hit_count": 1,
       "runs": [
+        {
+          "generated_at": "2026-12-19T23:22:10.808106+01:00",
+          "path": "runs/2026-12-19/2026-12-19T232210808106.json",
+          "status": "success",
+          "run_reliability": "complete",
+          "news_count": 1,
+          "procedure_count": 0,
+          "risk_count": 0,
+          "hit_count": 1,
+          "news_candidates_count": 2
+        },
         {
           "generated_at": "2026-12-19T18:55:44.525039+01:00",
           "path": "runs/2026-12-19/2026-12-19T185544525039.json",
@@ -1575,5 +1586,5 @@
       "procedure_changes": 0
     }
   ],
-  "updated_at": "2026-12-19T18:55:52.999854+01:00"
+  "updated_at": "2026-12-19T23:22:16.711040+01:00"
 }
