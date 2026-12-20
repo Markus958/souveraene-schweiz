@@ -120,8 +120,8 @@ def _article_id(item: dict[str, Any]) -> str:
 def _content(item: dict[str, Any]) -> str:
     facts = item.get("article_facts") if isinstance(item.get("article_facts"), dict) else {}
     parts = [
-        item.get("subtitle"), item.get("summary"), item.get("description"),
-        item.get("excerpt"), item.get("article_text") if item.get("official_release_verified") else None, facts.get("summary"), facts.get("basis"),
+        str(item.get("parliament_timeline") or ""), item.get("subtitle"), item.get("summary"), item.get("description"),
+        item.get("excerpt"), item.get("article_text") if (item.get("official_release_verified") or item.get("parliament_detail_status") == "verified") else None, facts.get("summary"), facts.get("basis"),
         " ".join(str(v) for v in facts.get("figures", []) or []),
     ]
     return _text(" ".join(str(v or "") for v in parts), 6000)
@@ -651,3 +651,4 @@ def write_shadow_artifact(output_dir: Path, report: dict[str, Any]) -> Path:
     path = output_dir / "editorial-ai-shadow.json"
     write_json(path, report)
     return path
+

@@ -187,9 +187,14 @@ def merge_same_article(existing: dict[str, Any], incoming: dict[str, Any]) -> di
     if incoming.get("official_release_verified") and not merged.get("official_release_verified"):
         merged["official_release_verified"] = True
         merged["article_text"] = incoming.get("article_text", "")
+    if incoming.get("parliament_detail_status") == "verified":
+        for key in ("parliament_detail_status", "parliament_timeline", "article_text", "published_at",
+                    "source_name", "source_class", "source_type", "source_usage", "original_source"):
+            merged[key] = incoming.get(key)
     if not merged.get("published_at") and incoming.get("published_at"):
         merged["published_at"] = incoming["published_at"]
         merged["publication_date_status"] = "known"
     if incoming.get("updated_at") and str(incoming["updated_at"]) > str(merged.get("updated_at") or ""):
         merged["updated_at"] = incoming["updated_at"]
     return merged
+

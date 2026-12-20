@@ -199,6 +199,14 @@ def main() -> int:
         for item in report.get(pool_name) or []:
             if not isinstance(item, dict):
                 continue
+            verified_parliament = [s for s in _item_sources(item) if s.get("parliament_detail_status") == "verified" and s.get("published_at")]
+            if verified_parliament:
+                dates = [_date_only(s["published_at"]) for s in verified_parliament]
+                if any(dates):
+                    item["published_date"] = min(d for d in dates if d)
+                    item["date_source"] = "verified_parliament_article"
+                    enriched += 1
+                    continue
             matches: list[dict[str, str | None]] = []
             for source in _item_sources(item):
                 source_id = str(source.get("id") or "")
@@ -234,3 +242,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

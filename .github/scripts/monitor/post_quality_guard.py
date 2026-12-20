@@ -210,6 +210,8 @@ def _same_story(a: dict, b: dict) -> bool:
 
 
 def _is_primary_source(src: dict) -> bool:
+    if src.get("source_type") == "medienbericht":
+        return False
     return str(src.get("id") or "") in PRIMARY_SOURCE_IDS or str(src.get("class") or "") == "A"
 
 
@@ -233,7 +235,7 @@ def _promote_primary_source(item: dict) -> None:
     item["source_display"] = str(best.get("name") or item.get("source_display") or "")
     if best.get("title"):
         item["headline"] = str(best.get("title"))
-    if best.get("subtitle"):
+    if best.get("subtitle") and not any(src.get("parliament_timeline") for src in sources):
         item["summary"] = str(best.get("subtitle"))
         detail = item.get("article_detail") if isinstance(item.get("article_detail"), dict) else None
         if detail:
@@ -420,3 +422,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

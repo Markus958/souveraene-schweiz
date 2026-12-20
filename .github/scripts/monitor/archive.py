@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from parliament_news import timeline_summary
+
 import json
 import re
 from datetime import datetime
@@ -84,7 +86,9 @@ def _source_view(source: dict[str, Any]) -> dict[str, Any]:
         "class": source.get("source_class"), "role": source.get("source_role"), "stage": source.get("source_stage"),
         "page": source.get("page"), "article_facts": source.get("article_facts") or {},
         "official_release_verified": bool(source.get("official_release_verified")),
-        "official_context": str(source.get("article_text") or "")[:1800],
+        "official_context": str(source.get("article_text") or "")[:1800] if source.get("official_release_verified") else "",
+        "parliament_timeline": source.get("parliament_timeline") or [],
+        "parliament_detail_status": source.get("parliament_detail_status"),
         "original_source": source.get("original_source"),
         "original_url": source.get("original_url") or source.get("canonical_url") or source.get("url"),
         "discovery_channels": source.get("discovery_channels") or [],
@@ -146,7 +150,10 @@ def _summary(event: dict[str, Any]) -> str:
     subtitle = str((best or {}).get("subtitle") or "").strip()
     reasons = {str(value).split(":", 1)[-1] for value in event.get("reasons", [])}
     parts: list[str] = []
-    if subtitle:
+    timing = timeline_summary([signal for src in sources for signal in src.get("parliament_timeline", [])])
+    if timing:
+        parts.append(timing)
+    elif subtitle:
         parts.append(subtitle.rstrip(".?!") + ".")
     if reasons & {"bundesratsnachfolge", "bundesratskandidatur", "kandidatur", "kandidieren", "nachfolge"}:
         parts.append("Im Zentrum steht die Nachfolge im Bundesrat.")
@@ -616,3 +623,4 @@ def write_public_archive(report: dict[str, Any]) -> tuple[Path, Path]:
     index["reports"] = entries
     write_json(INDEX_PATH, index)
     return report_path, INDEX_PATH
+

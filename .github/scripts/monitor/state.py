@@ -301,6 +301,13 @@ def classify_events(events: list[dict[str, Any]], state: dict[str, Any]) -> list
             item["status"] = "Duplikat"
         else:
             item["status"] = "Update"
+        # Same headline can carry a materially changed referendum year.
+        def years(sources):
+            return {s.get("year") for src in sources for s in src.get("parliament_timeline", [])
+                    if s.get("kind") == "referendum_timing"}
+        incoming_years = years(item.get("sources", []))
+        if item["status"] == "Duplikat" and incoming_years and incoming_years - years(stored_events.get(match_id, {}).get("sources", [])):
+            item["status"] = "Update"
         classified.append(item)
 
     return classified
@@ -308,6 +315,7 @@ def classify_events(events: list[dict[str, Any]], state: dict[str, Any]) -> list
 
 def _source_snapshot(source: dict[str, Any], observed_at: str) -> dict[str, Any]:
     return {
+        "parliament_timeline": source.get("parliament_timeline") or [],
         "source_id": source.get("source_id"),
         "source_name": source.get("source_name"),
         "source_class": source.get("source_class"),
@@ -470,3 +478,4 @@ def update_news_state(
 
 def save_news_state(state: dict[str, Any]) -> None:
     write_json(STATE_PATH, state)
+
