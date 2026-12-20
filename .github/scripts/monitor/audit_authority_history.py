@@ -65,7 +65,7 @@ def inspect_run(raw, delivered, excluded):
             if not url or url in delivered:
                 continue
             trace = traces.get(url, {})
-            row = excluded.setdefault(url, {"url": url, "title": f.get("title"), 
+            row = excluded.setdefault(url, {"url": url, "title": f.get("title"),
                 "published_at": f.get("published_at"), "first_seen": f.get("fetched_at"),
                 "last_seen": f.get("fetched_at"), "sources": [], "outcomes": [],
                 "max_relevance": 0, "finding": f})
