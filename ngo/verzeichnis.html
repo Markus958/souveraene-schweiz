@@ -56,6 +56,8 @@
 #profil .edges h4{font-weight:700;margin:.2rem 0 .4rem}
 #profil .relationship-role{padding:.2rem 0 .1rem}
 #profil .relationship-role+.relationship-role{border-top:1px solid var(--linie)}
+#c2.person-focus #c2Kpi,#c2.person-focus #c2Filter,#c2.person-focus #c2FilterKnopf,#c2.person-focus .c2-raster,#c2.person-focus .ck-einstiege,#c2.person-focus .c2-transparenz,#c2.person-focus #c2Lage{display:none!important}
+#profil .network-expand{margin:.5rem 0 .9rem}
 #profil .graph-stage{position:relative;text-align:center}#profil .graph-stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#profil .graph-stage line{stroke:#8096a7;stroke-width:1.4}#profil .graph-stage .relationship-root{position:relative}#profil .graph-nodes{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.65rem;border:0 !important;padding:0 !important;margin:1.5rem 0 .55rem !important}
 #profil .graph-nodes li{margin:0;text-align:left;border:1px solid #8096a7;}
 #profil .graph-nodes li:before{display:none}
@@ -512,10 +514,10 @@ function groupRelationships(rows){
  return groups;
 }
 function diagram(d,name,groups){
- const picked=groups.filter(x=>x.ref).slice(0,12);
- if(!picked.length)return null;
+ const linkable=groups.filter(x=>x.ref);
+ if(!linkable.length)return null;
  const figure=e('figure',null,'relationship-diagram');
- figure.append(e('figcaption','Netzwerkgrafik: '+picked.length+' Gegenüber im Ausschnitt. Rollen und Belege stehen darunter.'));
+ const caption=e('figcaption');figure.append(caption);
  const root=e('strong',name,'relationship-root'),nodes=e('ul',null,'graph-nodes');
  const stage=e('div',null,'graph-stage'), svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
  svg.setAttribute('aria-hidden','true');stage.append(svg,root,nodes);figure.append(stage);
@@ -525,6 +527,7 @@ function diagram(d,name,groups){
   svg.setAttribute('viewBox','0 0 '+rect.width+' '+rect.height);
   svg.replaceChildren();
   for(const node of nodes.children){
+   if(node.hidden)continue;
    const q=node.getBoundingClientRect(), line=document.createElementNS(svg.namespaceURI,'line');
    line.setAttribute('x1',p.left+p.width/2-rect.left);line.setAttribute('y1',p.bottom-rect.top);
    line.setAttribute('x2',q.left+q.width/2-rect.left);line.setAttribute('y2',q.top-rect.top);
@@ -533,9 +536,28 @@ function diagram(d,name,groups){
  }
  const observer=typeof ResizeObserver==='function'?new ResizeObserver(draw):null;
  requestAnimationFrame(()=>{if(stage.isConnected){observer?.observe(stage);draw();}});
- for(const x of picked){const li=e('li'),b=e('button',x.name);b.type='button';
+ const controls=linkable.length>12?e('button','Weitere Verbindungen einblenden','c2-knopf network-expand'):null;
+ const label=d.typ==='person'?'Organisationen':'Personen';
+ function fill(expanded){
+  [...nodes.children].forEach((node,i)=>{node.hidden=!expanded&&i>=12;});
+  const shown=expanded?linkable.length:Math.min(12,linkable.length);
+  caption.textContent='Netzwerkgrafik: '+shown+' von '+linkable.length+' '+label+' aus der folgenden Liste.';
+  if(controls){
+   controls.textContent=expanded?'Weniger Verbindungen anzeigen':'Weitere Verbindungen einblenden';
+   controls.setAttribute('aria-expanded',String(expanded));
+  }
+  requestAnimationFrame(draw);
+ }
+ for(const x of linkable){const li=e('li'),b=e('button',x.name);b.type='button';
   b.onclick=()=>openProfile(d.typ==='organisation'?'person':'organisation',x.ref,true);
   li.append(b);nodes.append(li);}
+ if(controls){
+  controls.type='button';nodes.id='profil-netz-knoten';
+  controls.setAttribute('aria-controls',nodes.id);
+  controls.onclick=()=>fill(controls.getAttribute('aria-expanded')!=='true');
+  figure.append(controls);
+ }
+ fill(false);
  return figure;
 }
 function viaPerson(x,orgRef,holder){
@@ -557,9 +579,9 @@ function viaPerson(x,orgRef,holder){
 }
 
 function network(d,name,rootRef){
- const box=e('section');box.append(e('h3','Direkte Netzwerkbeziehungen'));
+ const box=e('section');box.append(e('h3',d.typ==='person'?'Organisationen dieser Person':'Direkte Netzwerkbeziehungen'));
  const n=d.beziehungen.length;
- if(!n){box.append(e('p',n+' von '+d.gesamt_belegt+' direkten Beziehungen mit verlinktem Primärbeleg angezeigt.','notice'));box.append(e('p','In dieser Fassung ist keine Beziehung mit einem dafür geeigneten Beleg erfasst. Das heisst nicht, dass keine Verbindungen bestehen.'));return box;}
+ if(!n){box.append(e('p','Für dieses Profil ist derzeit keine Beziehung mit zugelassenem Primärbeleg in der öffentlichen Detailansicht verfügbar.','notice'));return box;}
  const groups=groupRelationships(d.beziehungen);
  const noun=d.typ==='person'?(groups.length===1?'Organisation':'Organisationen'):(groups.length===1?'Person':'Personen');
  box.append(e('p',groups.length+' '+noun+' in dieser Ansicht · '+n+' von '+d.gesamt_belegt+' belegten Funktionen angezeigt.','notice'));
@@ -583,11 +605,12 @@ function network(d,name,rootRef){
   if(d.typ==='organisation'&&group.ref){const via=e('div',null,'via-orgs');viaPerson(group,rootRef,via);li.append(via);}
   ul.append(li);
  }
- box.append(ul);return box;
+ box.append(e('h4',d.typ==='person'?'Rollen nach Organisation':'Rollen nach Person'),ul);return box;
 }
 async function openProfile(kind,ref,change){
  if(!validRef(ref)||!['organisation','person'].includes(kind))return;
  if(change&&!profile.contains(document.activeElement))opener=document.activeElement;
+ $('#c2').classList.remove('person-focus');
  const c=begin();status.textContent='Profil wird geladen …';profile.hidden=true;status.hidden=false;
  try {const d=await get('/private/v3/ref/'+ref,{typ:kind,aktion:'detail'},c);if(c!==active)return;
  const p=d[kind], h=e('h2',p.name);h.tabIndex=-1;
@@ -604,6 +627,7 @@ async function openProfile(kind,ref,change){
    klimaPanel.hidden=false; profile.append(klimaPanel);
   }
  }
+ $('#c2').classList.toggle('person-focus',kind==='person');
  profile.hidden=false;status.textContent='Profil geöffnet.';
  if(change)history.pushState(null,'','#'+kind+':'+ref); h.focus({preventScroll:true});profile.scrollIntoView({block:'start'});
  }catch(x){error(x,c);}
@@ -624,6 +648,7 @@ const cl=$('#c2ClusterOeffnen');
 cl.addEventListener('click',ev=>{ev.preventDefault(); const list=$('#c2ClusterListe');if(list.hidden)$('#c2AlleCluster').click();list.focus();list.scrollIntoView({block:'nearest'});});
 const profileHash=/^#(organisation|person):(r1_[a-f0-9]{64})$/;
 function closeProfile(restoreFocus){
+ $('#c2').classList.remove('person-focus');
  if(active){active.abort();active=null;}
  if(profile.contains(klimaPanel)){klimaPanel.hidden=true;klimaPanel.open=false;document.body.append(klimaPanel);}
  profile.replaceChildren();profile.hidden=true;status.hidden=true;status.textContent='';
