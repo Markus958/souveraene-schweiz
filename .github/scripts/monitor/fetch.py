@@ -17,6 +17,7 @@ from html.parser import HTMLParser
 from typing import Any, Callable
 
 from authority_mail import HANDOFF, load_handoff
+from parliament_news import fetch_parliament_news, enrich_parliament_finding, is_parliament_news
 from federal_notice import fetch_federal_notice, is_federal_notice
 from source_identity import apply_source_model, load_source_registry, resolve_original_source, verified_federal_portal_identity
 from url_identity import canonical_url, merge_discovery_channels
@@ -542,6 +543,18 @@ def fetch_source(source: dict[str, Any], max_findings: int = 30) -> dict[str, An
         else:
             findings, final_url, status = _fetch_html_findings(source, max_findings)
 
+        if source.get("id") == "ch-parlament" and status == 200:
+            articles = [f for f in findings if is_parliament_news(f.get("url"))]
+            with ThreadPoolExecutor(max_workers=8) as executor:
+                details = executor.map(lambda f: fetch_parliament_news(f["url"], _request), articles)
+                for finding, detail in zip(articles, details):
+                    enrich_parliament_finding(finding, detail)
+            result["diagnostics"] = {
+                "feed_count": len(findings), "requested_limit": max_findings,
+                "detail_verified": sum(f.get("parliament_detail_status") == "verified" for f in articles),
+                "detail_unavailable": [f["url"] for f in articles if f.get("parliament_detail_status") != "verified"],
+                "oldest_published_at": min((f["published_at"] for f in findings if f.get("published_at")), default=None),
+            }
         result["http_status"] = status
         result["final_url"] = final_url
         result["findings"] = findings
@@ -637,3 +650,4 @@ def retry_failed_priority_sources(
         }
         combined.append(final)
     return combined
+

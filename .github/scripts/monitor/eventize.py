@@ -468,6 +468,10 @@ def score_finding(finding: dict[str, Any], procedure_watches: list[dict[str, Any
         score = max(score, 16)
         reasons.append("profile:verified-swiss-eu-market-access")
 
+    if finding.get("parliament_timeline"):
+        score = max(score, 18)
+        reasons.append("profile:swiss-eu-parliamentary-timeline")
+
     if semantic_hits == 0:
         return 0, ["filtered:no_relevance_signal"]
 
@@ -542,3 +546,4 @@ def build_events(findings: list[dict[str, Any]], procedure_watches: list[dict[st
 def select_top_events(events: list[dict[str, Any]], limit: int = 10, hard_max: int = 10) -> list[dict[str, Any]]:
     strong = [e for e in events if e["score"] >= 8 and e.get("status") in {"Neu", "Update", "Korrektur", "Unklar"}]
     return strong[:hard_max]
+

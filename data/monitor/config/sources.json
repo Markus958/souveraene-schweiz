@@ -26,11 +26,11 @@
     "class": "A",
     "priority": "P1",
     "topics": ["schweizer-politik", "schweiz-eu", "migration", "energie"],
-    "url": "https://www.parlament.ch/_layouts/15/itsystems.Pd.Internet/syndication/searchresultsfeed.aspx?lang=de&type=news&format=rss&rowlimit=20",
+    "url": "https://www.parlament.ch/_layouts/15/itsystems.Pd.Internet/syndication/searchresultsfeed.aspx?lang=de&type=news&format=rss&rowlimit=200",
     "method": "rss",
-    "max_findings": 50,
+    "max_findings": 200,
     "enabled": true,
-    "note": "RSS-first für Parlaments-News mit Publikationsdatum."
+    "note": "RSS mit erweitertem Rückblick; SDA- und Parlamentsmeldungen mit Originalseitenprüfung."
   },
   {
     "id": "ch-fedlex",
@@ -340,3 +340,4 @@
     "note": "Opt-in: Raspberry exposes only sanitised article leads. Newsletter content is never a primary source."
   }
 ]
+

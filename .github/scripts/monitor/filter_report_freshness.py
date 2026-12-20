@@ -317,6 +317,10 @@ def _novelty_score(item: dict[str, Any]) -> tuple[int, list[str]]:
 
     action_hits = [term for term in NOVELTY_ACTION_TERMS if term in text]
     parliamentary_outcome = _parliamentary_treaty_outcome(item)
+    timeline = any(src.get("parliament_detail_status") == "verified" and src.get("parliament_timeline")
+                   for src in [item.get("source"), *(item.get("sources") or [])] if isinstance(src, dict))
+    if timeline and status in {"Neu", "Update", "Korrektur"}:
+        action_hits.append("swiss-eu-parliamentary-timeline")
     source_text = _source_text(item)
     if (re.search(r"\bschweiz\w*\b", source_text) and re.search(r"\beu\b", source_text)
         and re.search(r"\b(?:mra|marktzugang|eu-markt|konformitätsbewertung\w*)\b", source_text)
@@ -544,3 +548,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
