@@ -48,6 +48,20 @@
   .divider{ margin:.2rem auto .8rem; }
   #profil{scroll-margin-top:4.5rem;margin:.65rem 0 1rem;padding:1rem;border:1px solid var(--linie);border-radius:8px;overflow-wrap:anywhere}#profil h2,#profil h3{margin:.45rem 0;color:var(--dunkel);font-family:'Playfair Display',serif;font-weight:700}#profil p{margin:.45rem 0}#profil a{color:var(--blau);text-decoration:underline}#profil button{cursor:pointer;color:var(--blau);text-decoration:underline;text-align:left}#profil .label,#profil .tag{font-size:.82em;font-weight:700}#profil .notice{padding:.55rem .7rem;background:#eef4fa;border-radius:6px}#profil .muted{font-size:.9em;color:var(--mittel)}#profil .tablewrap{overflow:auto}#profil table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}#profil th,#profil td{padding:.3rem .4rem;border-bottom:1px solid var(--linie);vertical-align:top;text-align:left}#profil .n{text-align:right}#profil .edges,#profil .relationship-diagram ul{border-left:2px solid #8096a7;margin:.5rem 0 .55rem .55rem;padding:.2rem 0 .2rem 1rem}#profil .edges li,#profil .relationship-diagram li{position:relative;padding:.3rem .45rem;margin:.35rem 0;background:#f5f7fa;border-radius:6px}#profil .edges li:before,#profil .relationship-diagram li:before{content:'';position:absolute;top:.85rem;left:-1.08rem;width:1.08rem;border-top:2px solid #8096a7}#profil .relationship-root{display:inline-block;padding:.25rem .5rem;background:#1a3f6e;border-radius:4px;color:white}#profil .relationship-diagram figcaption{font-size:.9em;margin:.45rem 0}#status{margin:.5rem 0;color:var(--mittel)}@media(max-width:520px){#profil th,#profil td{font-size:.88em;padding:.3rem .2rem}}
   </style>
+<style>
+#c2Klassen{position:relative}
+#c2Klassen .c2-klassen-tipp{display:none;position:absolute;top:100%;left:0;z-index:5;max-width:16rem;background:#173d5a;color:#fff;padding:.35rem .55rem;border-radius:.35rem;white-space:normal}
+#c2Klassen button:hover+.c2-klassen-tipp,#c2Klassen button:focus+.c2-klassen-tipp{display:block}
+#profil .relationship-diagram{margin:.9rem 0}
+#profil .graph-stage{position:relative;text-align:center}#profil .graph-stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#profil .graph-stage line{stroke:#8096a7;stroke-width:1.4}#profil .graph-stage .relationship-root{position:relative}#profil .graph-nodes{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.65rem;border:0 !important;padding:0 !important;margin:1.5rem 0 .55rem !important}
+#profil .graph-nodes li{margin:0;text-align:left;border:1px solid #8096a7;}
+#profil .graph-nodes li:before{display:none}
+#profil .via-orgs{margin:.4rem 0 .15rem;color:var(--mittel)}
+#profil .via-orgs ul{padding-left:1rem}
+#profil .via-orgs li::before{display:none}
+#c2Laden{margin:.75rem 0;padding:.45rem .75rem;background:#eef4fa;border-radius:.35rem}
+#c2 [hidden],#klima-allianz[hidden]{display:none!important}
+</style>
 </head>
 <body>
 
@@ -129,6 +143,7 @@
 
 
 
+    <p id="c2Laden" class="c2-kopf-meta" role="status">Daten werden geladen</p>
     <div id="c2Fehler" role="status" hidden></div>
 
 
@@ -245,10 +260,10 @@
 
         <section class="c2-karte">
           <div class="c2-karte-kopf">
-            <h2>Personen mit den meisten Organisationen</h2>
+            <h2 id="c2PersonenTitel">Personen mit den meisten Organisationen</h2>
             <span class="c2-karte-zahl" id="c2PersonenZahl"></span>
           </div>
-          <ol class="c2-rang" id="c2Personen"></ol>
+          <ol class="c2-rang" id="c2Personen"></ol><p class="c2-fuss" id="c2PersonenHinweis" hidden></p>
           <div class="c2-knopfzeile">
             <a class="c2-knopf" id="c2PersonenLink"
                href="#c2Suche">Person suchen</a>
@@ -269,7 +284,7 @@
 
     </div>
 
-    <p class="ck-einstiege"><a href="#c2Suche">Organisation oder Person suchen</a>. Öffne einen Treffer für Finanzierungen und direkte Beziehungen. Das Gesamtnetz ist hier nicht verfügbar.</p>
+    <p class="ck-einstiege"><a href="#c2Suche">Organisation oder Person suchen</a>. Öffne einen Treffer für seine Netzwerkgrafik und die belegten Beziehungen.</p>
 
     <p><a href="./feedback.html">Fehler oder Korrektur melden</a></p>
     <details class="c2-transparenz">
@@ -292,7 +307,7 @@
   </main>
 
   <!-- Klima-Allianz: begrenzte Live-Abfragen, kein Datenexport -->
-  <details class="klima-allianz-panel" id="klima-allianz">
+  <details class="klima-allianz-panel" id="klima-allianz" hidden>
     <summary>Klima-Allianz Schweiz: Verbindungen und Quellenlistungen</summary>
     <div class="klima-allianz-body">
       <p id="klima-stand" role="status">Die Zahlen werden aus der Datenbank geladen, sobald du diese Ansicht öffnest.</p>
@@ -382,7 +397,7 @@
       }
       panel.addEventListener('toggle', loadSummary);
       retry.addEventListener('click', loadSummary);
-      if (location.hash === '#klima-allianz') { panel.open = true; loadSummary(); }
+
       form.addEventListener('submit', async event => {
         event.preventDefault();
         const term = field.value.normalize('NFC').trim();
@@ -446,6 +461,7 @@ const report='https://www.iwp.swiss/publikationen/iwp-subventionsreport-von-ngos
 const $=s=>document.querySelector(s), e=(tag,txt,cl)=>{const x=document.createElement(tag);if(txt!=null)x.textContent=txt;if(cl)x.className=cl;return x};
 const profile=$('#profil'),status=$('#status'),validRef=x=>/^r1_[a-f0-9]{64}$/.test(x);
 const link=(url,text)=>{const a=e('a',text);try {const u=new URL(url);if(u.protocol!=='https:' || u.username || u.password)return e('span','Quelle nicht verfügbar');a.href=u.href;a.rel='noreferrer';return a;}catch(_){return e('span','Quelle nicht verfügbar');}};
+const klimaPanel=$('#klima-allianz');
 let active=null;
 function begin(){if(active)active.abort();active=new AbortController();return active;}
 async function get(path,args,c){
@@ -474,19 +490,60 @@ function finance(f){
  box.append(e('p','Die IWP-Erhebungsschwelle von CHF 1 Mio. gilt pro Bundessubventionsposition, nicht pro Einzelzahlung.','muted'));
  return box;
 }
+function paymentToggle(f){
+ if(!Array.isArray(f?.zahlungen)||!f.zahlungen.length)return null;
+ const box=e('section'), label=e('label'), check=e('input');
+ check.type='checkbox'; const panel=finance(f); panel.hidden=true;
+ label.append(check,document.createTextNode(' Geldflüsse anzeigen'));
+ check.addEventListener('change',()=>{panel.hidden=!check.checked;});
+ box.append(label,panel); return box;
+}
 function diagram(d,name){
- const picked=d.beziehungen.filter((x,i,a)=>validRef(x.ref)&&a.findIndex(y=>y.ref===x.ref)===i).slice(0,10);
+ const picked=[...new Map(d.beziehungen.filter(x=>validRef(x.ref)).map(x=>[x.ref,x])).values()].slice(0,12);
  if(!picked.length)return null;
  const figure=e('figure',null,'relationship-diagram');
- figure.append(e('figcaption','Netzwerkgrafik: '+picked.length+' Gegenüber im Ausschnitt. Rollen und Primärbelege stehen in der Liste darunter.'));
- const root=e('strong',name,'relationship-root'),nodes=e('ul');
- figure.append(root,nodes);
+ figure.append(e('figcaption','Netzwerkgrafik: '+picked.length+' Gegenüber im Ausschnitt. Rollen und Belege stehen darunter.'));
+ const root=e('strong',name,'relationship-root'),nodes=e('ul',null,'graph-nodes');
+ const stage=e('div',null,'graph-stage'), svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('aria-hidden','true');stage.append(svg,root,nodes);figure.append(stage);
+ function draw(){
+  if(!stage.isConnected){observer?.disconnect();return;}
+  const rect=stage.getBoundingClientRect(), p=root.getBoundingClientRect();
+  svg.setAttribute('viewBox','0 0 '+rect.width+' '+rect.height);
+  svg.replaceChildren();
+  for(const node of nodes.children){
+   const q=node.getBoundingClientRect(), line=document.createElementNS(svg.namespaceURI,'line');
+   line.setAttribute('x1',p.left+p.width/2-rect.left);line.setAttribute('y1',p.bottom-rect.top);
+   line.setAttribute('x2',q.left+q.width/2-rect.left);line.setAttribute('y2',q.top-rect.top);
+   svg.append(line);
+  }
+ }
+ const observer=typeof ResizeObserver==='function'?new ResizeObserver(draw):null;
+ requestAnimationFrame(()=>{if(stage.isConnected){observer?.observe(stage);draw();}});
  for(const x of picked){const li=e('li'),b=e('button',x.name);b.type='button';
- b.onclick=()=>openProfile(d.typ==='organisation'?'person':'organisation',x.ref,true);
- li.append(b);nodes.append(li);}
+  b.onclick=()=>openProfile(d.typ==='organisation'?'person':'organisation',x.ref,true);
+  li.append(b);nodes.append(li);}
  return figure;
 }
-function network(d,name){
+function viaPerson(x,orgRef,holder){
+ const ctrl=new AbortController(), button=e('button','Weitere Organisationen über '+x.name), status=e('p');
+ button.type='button'; holder.append(button,status);
+ button.onclick=async()=>{
+  button.disabled=true;status.textContent='Verbindungen werden geladen …';
+  try{
+   const d=await get('/private/v3/ref/'+x.ref,{typ:'person',aktion:'detail'},ctrl);
+   const entries=[...new Map(d.beziehungen.filter(y=>validRef(y.ref)&&y.ref!==orgRef).map(y=>[y.ref,y])).values()];
+   status.textContent=entries.length?'Indirekter Pfad über '+x.name+':':'In diesem belegten Ausschnitt keine weitere Organisation.';
+   if(!entries.length)return;
+   const list=e('ul');
+   for(const y of entries){const b=e('button',y.name), row=e('li');b.type='button';b.onclick=()=>openProfile('organisation',y.ref,true);
+    row.append(b,document.createTextNode(' · '),link(y.url,'Beleg'));list.append(row);}
+   holder.append(list);
+  }catch(error){status.textContent=error.status===429?'Abruflimit erreicht. Bitte später erneut versuchen.':'Verbindungen nicht verfügbar.';button.disabled=false;}
+ };
+}
+
+function network(d,name,rootRef){
  const box=e('section');box.append(e('h3','Direkte Netzwerkbeziehungen'));
  const n=d.beziehungen.length;
  box.append(e('p',n+' von '+d.gesamt_belegt+' direkten Beziehungen mit verlinktem Primärbeleg angezeigt.','notice'));
@@ -498,7 +555,9 @@ function network(d,name){
   li.append(b,e('p',x.rolle||x.amt),e('span',x.kind==='historical'?'Frühere Funktion':'Im Bestand als laufend erfasst','tag'));
   const dates=[x.von,x.bis].filter(Boolean).join(' bis ');
   if(dates)li.append(e('p','Zeitraum laut Beleg: '+dates,'muted'));
-  const line=e('p');line.append(link(x.url,'Primärbeleg'),document.createTextNode(x.datum?' · '+x.datum:' · ohne Datumsangabe'));li.append(line);ul.append(li);
+  const line=e('p');line.append(link(x.url,'Primärbeleg'),document.createTextNode(x.datum?' · '+x.datum:' · ohne Datumsangabe'));li.append(line);
+  if(d.typ==='organisation'&&validRef(x.ref)){const via=e('div',null,'via-orgs');viaPerson(x,rootRef,via);li.append(via);}
+  ul.append(li);
  }
  box.append(ul);return box;
 }
@@ -508,10 +567,17 @@ async function openProfile(kind,ref,change){
  try {const d=await get('/private/v3/ref/'+ref,{typ:kind,aktion:'detail'},c);if(c!==active)return;
  const p=d[kind], h=e('h2',p.name);h.tabIndex=-1;
  profile.replaceChildren(e('div',kind==='organisation'?'Organisation':'Person','label'),h);
+  if(kind==='organisation'){
+   profile.append(e('p',[p.kategorie,p.kanton].filter(Boolean).join(' · '),'muted'));
+  }
+ profile.append(network(d,p.name,ref));
  if(kind==='organisation'){
-  profile.append(e('p',[p.kategorie,p.kanton].filter(Boolean).join(' · '),'muted'),finance(d.finanzierung));
+  const pay=paymentToggle(d.finanzierung); if(pay)profile.append(pay);
+  if(/^Klima[- ]Allianz Schweiz$/i.test(p.name.trim())&&klimaPanel){
+   klimaPanel.hidden=false; profile.append(klimaPanel);
+  }
  }
- profile.append(network(d,p.name));profile.hidden=false;status.textContent='Profil geöffnet.';
+ profile.hidden=false;status.textContent='Profil geöffnet.';
  if(change)history.pushState(null,'','#'+kind+':'+ref); h.focus({preventScroll:true});profile.scrollIntoView({block:'start'});
  }catch(x){error(x,c);}
 }
@@ -542,6 +608,7 @@ window.addEventListener('popstate',fromHash);fromHash();
   var aktuell;
   var laufend;
   var seriennummer = 0;
+  var zuPersonen = false;
   var filterTimer;
   var suchTimer;
   var suchLaufend;
@@ -667,7 +734,7 @@ window.addEventListener('popstate',fromHash);fromHash();
     var parteien = d.verteilungen.parteien.slice(0, 8).map(function (e) { return { name: e.name, wert: e.personen }; });
     id('c2ParteiZahl').textContent = zahl(d.kennzahlen.personen_mit_partei) + ' von ' + zahl(d.kennzahlen.personen) + ' mit Angabe';
     balkenListe(id('c2ParteiBalken'), parteien, zustand.partei, function (e) {
-      zustand.partei = zustand.partei === e.name ? '' : e.name; laden();
+      zustand.partei = e.name; zuPersonen=true; laden();
     });
   }
 
@@ -742,7 +809,11 @@ window.addEventListener('popstate',fromHash);fromHash();
   function referenzLink(ref, typ) { return /^r1_[a-f0-9]{64}$/.test(ref) ? '#' + typ + ':' + ref : '#c2Suche'; }
   function zeichneRanglisten(d) {
     var p = id('c2Personen'); p.textContent = '';
-    id('c2PersonenZahl').textContent = zahl(d.kennzahlen.brueckenpersonen) + ' bei mehreren';
+    id('c2PersonenTitel').textContent = zustand.partei ? 'Erfasste Personen: ' + zustand.partei : 'Personen mit den meisten Organisationen';
+    id('c2PersonenZahl').textContent = zustand.partei ? zahl(d.kennzahlen.personen_mit_partei) + ' mit Angabe' : zahl(d.kennzahlen.brueckenpersonen) + ' bei mehreren';
+    var info=id('c2PersonenHinweis');
+    info.hidden=!zustand.partei || !d.abgeschnitten || !d.abgeschnitten.personen_rangliste;
+    info.textContent=info.hidden?'':d.ranglisten.personen.length+' von '+zahl(d.kennzahlen.personen_mit_partei)+' Personen angezeigt. Der Ausschnitt ist nach Zahl erfasster Organisationen sortiert.';
     if (!d.ranglisten.personen.length) p.appendChild(knoten('li', 'c2-leer', 'Keine Personen unter diesem Filter.'));
     d.ranglisten.personen.forEach(function (e) { var li = document.createElement('li'), a = knoten('a', null, e.name); a.href = referenzLink(e.ref, 'person'); li.appendChild(a); if (e.partei) a.appendChild(knoten('span', 'c2-rang-zusatz', e.partei)); li.appendChild(knoten('span', 'c2-wert', e.organisationen)); p.appendChild(li); });
     var o = id('c2Organisationen'); o.textContent = '';
@@ -777,17 +848,31 @@ window.addEventListener('popstate',fromHash);fromHash();
     id('c2Lage').textContent = filterAktiv() ? 'Gefilterter Ausschnitt: ' + zahl(k.organisationen) + ' von ' + zahl(b.organisationen) + ' Organisationen, ' + zahl(k.beziehungen) + ' von ' + zahl(b.beziehungen) + ' Beziehungen.' : 'Ganzer Bestand. Kennzahl oder Balken anklicken filtert die Seite.';
   }
   function laden() {
-    clearTimeout(filterTimer); filterTimer = setTimeout(function () {
-      if (laufend) laufend.abort(); laufend = new AbortController(); var nr = ++seriennummer;
-      api.cockpit(apiFilter(), laufend.signal).then(function (d) { if (nr === seriennummer) { id('c2Fehler').hidden=true; zeichnen(d); } }).catch(function (e) { if (e.name !== 'AbortError') fehler(e.status===429?'Abruflimit erreicht. Bitte später erneut versuchen.':'Die Cockpit-Daten sind gerade nicht verfügbar.'); });
+    clearTimeout(filterTimer); if(laufend)laufend.abort(); var nr=++seriennummer;
+    filterTimer = setTimeout(function () {
+      laufend = new AbortController();
+      api.cockpit(apiFilter(), laufend.signal).then(function (d) { if (nr === seriennummer) { id('c2Fehler').hidden=true; zeichnen(d);
+        if (zuPersonen) { zuPersonen=false; var titel=id('c2PersonenTitel'); titel.tabIndex=-1; titel.focus({preventScroll:true}); titel.scrollIntoView({block:'nearest'}); }
+      } }).catch(function (e) { if (nr === seriennummer && e.name !== 'AbortError') fehler(e.status===429?'Abruflimit erreicht. Bitte später erneut versuchen.':'Die Cockpit-Daten sind gerade nicht verfügbar.'); });
     }, 180);
   }
-  function zuruecksetzen() { zustand = { kategorie: '', partei: '', kanton: '', clusterMin: 0, klassen: { N1: true, N2: true, N3: true, N4: true }, kernnetz: false, bruecken: false, mitPersonen: false }; laden(); }
+  function zuruecksetzen() { zustand = { kategorie: '', partei: '', kanton: '', clusterMin: 0, klassen: { N1: true, N2: true, N3: true, N4: true }, kernnetz: false, bruecken: false, mitPersonen: false }; zuPersonen=false; synchronisieren(); laden(); }
 
   function fuelleAuswahl() {
     var z = optionen.zaehler || {};
     (z.kategorie || []).forEach(function (e) { var o = document.createElement('option'); o.value = e.wert; o.textContent = e.label + ' (' + e.anzahl + ')'; id('c2Kategorie').appendChild(o); });
-    (z.partei || []).sort(function (a, b) { return b.anzahl - a.anzahl; }).forEach(function (e) { var o = document.createElement('option'); o.value = e.wert; o.textContent = e.wert; id('c2Partei').appendChild(o); });
+    var national=/^(?:BDP|CVP|Die Mitte|EDU|EVP|FDP(?:[. ]Die Liberalen)?|GLP|Grüne(?: Schweiz)?|SP(?:\/PS)?|SVP|PdA|Piratenpartei)$/i;
+    var kantonal=/^(?:ALG(?: Kanton Zug)?|Grüne Kanton Zürich|Indipendente|LDP|Lega|MCG)$/i;
+    var gruppen=[['Nationale Parteien',[]],['Kantonale Parteien und Listen',[]],['Weitere und historische Angaben',[]]];
+    (z.partei||[]).forEach(function(x){gruppen[national.test(x.wert)?0:kantonal.test(x.wert)?1:2][1].push(x);});
+    gruppen.forEach(function(g){
+      if(!g[1].length)return;
+      var group=document.createElement('optgroup'); group.label=g[0];
+      g[1].sort(function(a,b){return a.wert.localeCompare(b.wert,'de-CH');}).forEach(function(x){
+        var o=document.createElement('option'); o.value=x.wert; o.textContent=x.wert; group.appendChild(o);
+      });
+      id('c2Partei').appendChild(group);
+    });
     (z.kanton || []).sort(function (a, b) { return b.anzahl - a.anzahl; }).forEach(function (e) { var o = document.createElement('option'); o.value = e.wert; o.textContent = e.wert + ' (' + e.anzahl + ')'; id('c2Kanton').appendChild(o); });
     id('c2Kanton').options[0].textContent = 'alle — Sitz bei ' + zahl(z.sitz_erfasst || 0) + ' von ' + zahl(z.organisationen || 0) + ' erfasst';
   }
@@ -861,10 +946,23 @@ window.addEventListener('popstate',fromHash);fromHash();
   }
 
   function verdrahte() {
-    [['c2Kategorie', 'kategorie'], ['c2Partei', 'partei'], ['c2Kanton', 'kanton']].forEach(function (x) { id(x[0]).onchange = function () { zustand[x[1]] = this.value; laden(); }; });
+    [['c2Kategorie', 'kategorie'], ['c2Partei', 'partei'], ['c2Kanton', 'kanton']].forEach(function (x) { id(x[0]).onchange = function () { zustand[x[1]] = this.value; if(x[1]==='partei')zuPersonen=!!this.value; laden(); }; });
     id('c2ClusterMin').onchange = function () { zustand.clusterMin = parseInt(this.value, 10) || 0; laden(); };
     id('c2Kernnetz').onchange = function () { zustand.kernnetz = this.checked; laden(); }; id('c2Bruecken').onchange = function () { zustand.bruecken = this.checked; laden(); };
-    Array.from(document.querySelectorAll('#c2Klassen button')).forEach(function (b) { b.onclick = function () { var k = b.getAttribute('data-klasse'); zustand.klassen[k] = !zustand.klassen[k]; if (!KLASSEN.some(function (x) { return zustand.klassen[x]; })) zustand.klassen[k] = true; laden(); }; });
+    Array.from(document.querySelectorAll('#c2Klassen button')).forEach(function (b) {
+      var k=b.getAttribute('data-klasse'), hint=knoten('span','c2-klassen-tipp',KLASSENTEXT[k]); hint.id='c2Tipp'+k; hint.setAttribute('role','tooltip');
+      b.setAttribute('aria-describedby',hint.id);b.after(hint);
+      b.onclick=function () {
+        var aktiv=aktiveKlassen();
+        if(aktiv.length===KLASSEN.length){
+          KLASSEN.forEach(function(x){zustand.klassen[x]=x===k;});
+        }else{
+          zustand.klassen[k]=!zustand.klassen[k];
+          if(!aktiveKlassen().length) KLASSEN.forEach(function(x){zustand.klassen[x]=true;});
+        }
+        synchronisieren(); laden();
+      };
+    });
     id('c2FilterKnopf').onclick = function () { var offen = id('c2Filter').hidden; id('c2Filter').hidden = !offen; this.setAttribute('aria-expanded', String(offen)); };
     id('c2AlleCluster').onclick = function () { var offen = id('c2ClusterListe').hidden; id('c2ClusterListe').hidden = !offen; this.setAttribute('aria-expanded', String(offen)); this.textContent = offen ? 'Clusterliste ausblenden' : 'Clusterliste anzeigen'; };
   }
@@ -873,14 +971,14 @@ window.addEventListener('popstate',fromHash);fromHash();
   function hinweise() { Array.from(document.querySelectorAll('[data-c2-hinweis]')).forEach(function (b) { b.onclick = function () { var karte = b.closest('.c2-karte'), alt = karte.querySelector('.ck-hinweis'); if (alt) alt.remove(); else b.closest('.c2-karte-kopf').insertAdjacentElement('afterend', knoten('p', 'ck-hinweis', HINWEISE[b.getAttribute('data-c2-hinweis')])); }; }); }
 
   try { api = Object.assign({},window.NgoApi({ basis: haupt.getAttribute('data-api-basis') }),{suchen:window.NgoSearchPublic}); }
-  catch (e) { fehler('Die Daten konnten nicht geladen werden (' + e.message + ').'); return; }
+  catch (e) { id('c2Laden').hidden=true; fehler('Die Daten konnten nicht geladen werden (' + e.message + ').'); return; }
   verdrahteSuche();
   Promise.all([api.optionen(), api.cockpit({})]).then(function (werte) {
     optionen = werte[0].optionen; basisDaten = werte[1];
     var stand = String(werte[0].datenstand || '').replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3.$2.$1');
     id('c2Version').textContent = stand ? 'Datenstand ' + stand : '';
-    fuelleAuswahl(); verdrahte(); hinweise(); zeichnen(basisDaten);
-  }).catch(function (e) { fehler('Die Daten konnten nicht geladen werden (' + e.message + ').'); });
+    fuelleAuswahl(); verdrahte(); hinweise(); zeichnen(basisDaten); id('c2Laden').hidden=true;
+  }).catch(function (e) { id('c2Laden').hidden=true; fehler(e.status===429?'Abruflimit erreicht. Bitte später erneut versuchen.':'Die Daten konnten nicht geladen werden. Bitte Seite neu laden.'); });
 })();
 </script>
 
