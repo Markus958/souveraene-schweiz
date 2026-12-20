@@ -53,6 +53,9 @@
 #c2Klassen .c2-klassen-tipp{display:none;position:absolute;top:100%;left:0;z-index:5;max-width:16rem;background:#173d5a;color:#fff;padding:.35rem .55rem;border-radius:.35rem;white-space:normal}
 #c2Klassen button:hover+.c2-klassen-tipp,#c2Klassen button:focus+.c2-klassen-tipp{display:block}
 #profil .relationship-diagram{margin:.9rem 0}
+#profil .edges h4{font-weight:700;margin:.2rem 0 .4rem}
+#profil .relationship-role{padding:.2rem 0 .1rem}
+#profil .relationship-role+.relationship-role{border-top:1px solid var(--linie)}
 #profil .graph-stage{position:relative;text-align:center}#profil .graph-stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#profil .graph-stage line{stroke:#8096a7;stroke-width:1.4}#profil .graph-stage .relationship-root{position:relative}#profil .graph-nodes{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.65rem;border:0 !important;padding:0 !important;margin:1.5rem 0 .55rem !important}
 #profil .graph-nodes li{margin:0;text-align:left;border:1px solid #8096a7;}
 #profil .graph-nodes li:before{display:none}
@@ -494,8 +497,22 @@ function paymentToggle(f){
  check.addEventListener('change',()=>{panel.hidden=!check.checked;});
  box.append(label,panel); return box;
 }
-function diagram(d,name){
- const picked=[...new Map(d.beziehungen.filter(x=>validRef(x.ref)).map(x=>[x.ref,x])).values()].slice(0,12);
+function groupRelationships(rows){
+ const groups=[], byRef=new Map();
+ for(const role of rows){
+  const ref=validRef(role.ref)?role.ref:null;
+  let group=ref?byRef.get(ref):null;
+  if(!group){
+   group={ref,name:role.name,roles:[]};
+   groups.push(group);
+   if(ref)byRef.set(ref,group);
+  }
+  group.roles.push(role);
+ }
+ return groups;
+}
+function diagram(d,name,groups){
+ const picked=groups.filter(x=>x.ref).slice(0,12);
  if(!picked.length)return null;
  const figure=e('figure',null,'relationship-diagram');
  figure.append(e('figcaption','Netzwerkgrafik: '+picked.length+' Gegenüber im Ausschnitt. Rollen und Belege stehen darunter.'));
@@ -542,17 +559,28 @@ function viaPerson(x,orgRef,holder){
 function network(d,name,rootRef){
  const box=e('section');box.append(e('h3','Direkte Netzwerkbeziehungen'));
  const n=d.beziehungen.length;
- box.append(e('p',n+' von '+d.gesamt_belegt+' direkten Beziehungen mit verlinktem Primärbeleg angezeigt.','notice'));
- if(!n){box.append(e('p','In dieser Fassung ist keine Beziehung mit einem dafür geeigneten Beleg erfasst. Das heisst nicht, dass keine Verbindungen bestehen.'));return box;}
- const view=diagram(d,name); if(view)box.append(view);
+ if(!n){box.append(e('p',n+' von '+d.gesamt_belegt+' direkten Beziehungen mit verlinktem Primärbeleg angezeigt.','notice'));box.append(e('p','In dieser Fassung ist keine Beziehung mit einem dafür geeigneten Beleg erfasst. Das heisst nicht, dass keine Verbindungen bestehen.'));return box;}
+ const groups=groupRelationships(d.beziehungen);
+ const noun=d.typ==='person'?(groups.length===1?'Organisation':'Organisationen'):(groups.length===1?'Person':'Personen');
+ box.append(e('p',groups.length+' '+noun+' in dieser Ansicht · '+n+' von '+d.gesamt_belegt+' belegten Funktionen angezeigt.','notice'));
+ const view=diagram(d,name,groups);if(view)box.append(view);
  const ul=e('ul',null,'edges');
- for(const x of d.beziehungen){
-  const li=e('li'),b=e('button',x.name);b.type='button';b.onclick=()=>openProfile(d.typ==='organisation'?'person':'organisation',x.ref,true);
-  li.append(b,e('p',x.rolle||x.amt),e('span',x.kind==='historical'?'Frühere Funktion':'Im Bestand als laufend erfasst','tag'));
-  const dates=[x.von,x.bis].filter(Boolean).join(' bis ');
-  if(dates)li.append(e('p','Zeitraum laut Beleg: '+dates,'muted'));
-  const line=e('p');line.append(link(x.url,'Primärbeleg'),document.createTextNode(x.datum?' · '+x.datum:' · ohne Datumsangabe'));li.append(line);
-  if(d.typ==='organisation'&&validRef(x.ref)){const via=e('div',null,'via-orgs');viaPerson(x,rootRef,via);li.append(via);}
+ for(const group of groups){
+  const li=e('li'), heading=e('h4');
+  if(group.ref){
+   const b=e('button',group.name);b.type='button';b.onclick=()=>openProfile(d.typ==='organisation'?'person':'organisation',group.ref,true);
+   heading.append(b);
+  }else heading.textContent=group.name;
+  li.append(heading);
+  for(const x of group.roles){
+   const role=e('div',null,'relationship-role');
+   role.append(e('p',x.rolle||x.amt||'Funktion nicht angegeben'),e('span',x.kind==='historical'?'Frühere Funktion':'Im Bestand als laufend erfasst','tag'));
+   const dates=[x.von,x.bis].filter(Boolean).join(' bis ');
+   if(dates)role.append(e('p','Zeitraum laut Beleg: '+dates,'muted'));
+   const line=e('p');line.append(link(x.url,'Primärbeleg'),document.createTextNode(x.datum?' · '+x.datum:' · ohne Datumsangabe'));role.append(line);
+   li.append(role);
+  }
+  if(d.typ==='organisation'&&group.ref){const via=e('div',null,'via-orgs');viaPerson(group,rootRef,via);li.append(via);}
   ul.append(li);
  }
  box.append(ul);return box;
