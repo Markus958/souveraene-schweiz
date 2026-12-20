@@ -470,6 +470,11 @@ async function get(path,args,c){
  const r=await fetch(api+path+'?'+params,{credentials:'include',cache:'no-store',headers:{Accept:'application/json'},signal:c.signal});
  if(!r.ok){const x=new Error();x.status=r.status;throw x;}return r.json();
 }
+async function getRelationship(ref,kind,c){
+ const path='/private/v3/ref/'+ref, detail={typ:kind,aktion:'detail'};
+ try{return await get(path,{...detail,netz:'belegt-v1'},c);}
+ catch(err){if(err.status!==400)throw err;return get(path,detail,c);}
+}
 function error(x,c){if(c!==active||x.name==='AbortError')return;status.textContent=x.status===429?'Abruflimit erreicht. Bitte später erneut versuchen.':x.status===404?'Dieses Profil ist nicht mehr verfügbar. Bitte erneut suchen.':'Abfrage nicht verfügbar. Bitte nochmals versuchen.';}
 function row(cells){const r=e('tr');for(const [x,i] of cells.map((x,i)=>[x,i]))r.append(e('td',x,i>=2?'n':null));return r;}
 const amount=s=>/^\d+(\.\d{2})$/.test(String(s))?String(s).replace(/\B(?=(\d{3})+\.)/g,'’'):'Nicht verfügbar';
@@ -560,20 +565,29 @@ function diagram(d,name,groups){
  fill(false);
  return figure;
 }
+function lobbywatchAttribution(){
+ const p=e('p',null,'muted');
+ p.append(document.createTextNode('Quelle für entsprechend markierte Verbindungen: '),
+   link('https://lobbywatch.ch/datenexport/','Lobbywatch Schweiz'),
+   document.createTextNode(' · '),link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0'),
+   document.createTextNode(' · Erfasster Datenstand, von Souveräne Schweiz gruppiert und dargestellt.'));
+ return p;
+}
 function viaPerson(x,orgRef,holder){
  const ctrl=new AbortController(), button=e('button','Weitere Organisationen über '+x.name), status=e('p');
  button.type='button'; holder.append(button,status);
  button.onclick=async()=>{
   button.disabled=true;status.textContent='Verbindungen werden geladen …';
   try{
-   const d=await get('/private/v3/ref/'+x.ref,{typ:'person',aktion:'detail'},ctrl);
+   const d=await getRelationship(x.ref,'person',ctrl);
    const entries=[...new Map(d.beziehungen.filter(y=>validRef(y.ref)&&y.ref!==orgRef).map(y=>[y.ref,y])).values()];
    status.textContent=entries.length?'Indirekter Pfad über '+x.name+':':'In diesem belegten Ausschnitt keine weitere Organisation.';
    if(!entries.length)return;
    const list=e('ul');
    for(const y of entries){const b=e('button',y.name), row=e('li');b.type='button';b.onclick=()=>openProfile('organisation',y.ref,true);
-    row.append(b,document.createTextNode(' · '),link(y.url,'Beleg'));list.append(row);}
+    row.append(b,document.createTextNode(' · '),link(y.url,'Beleg'));if(y.lobbywatch===true)row.append(document.createTextNode(' · Lobbywatch'));list.append(row);}
    holder.append(list);
+   if(d.beziehungen.some(y=>y.ref!==orgRef&&y.lobbywatch===true))holder.append(lobbywatchAttribution());
   }catch(error){status.textContent=error.status===429?'Abruflimit erreicht. Bitte später erneut versuchen.':'Verbindungen nicht verfügbar.';button.disabled=false;}
  };
 }
@@ -581,7 +595,7 @@ function viaPerson(x,orgRef,holder){
 function network(d,name,rootRef){
  const box=e('section');box.append(e('h3',d.typ==='person'?'Organisationen dieser Person':'Direkte Netzwerkbeziehungen'));
  const n=d.beziehungen.length;
- if(!n){box.append(e('p','Für dieses Profil ist derzeit keine Beziehung mit zugelassenem Primärbeleg in der öffentlichen Detailansicht verfügbar.','notice'));return box;}
+ if(!n){box.append(e('p','Für dieses Profil ist derzeit keine freigegebene Beziehung in der öffentlichen Detailansicht verfügbar.','notice'));return box;}
  const groups=groupRelationships(d.beziehungen);
  const noun=d.typ==='person'?(groups.length===1?'Organisation':'Organisationen'):(groups.length===1?'Person':'Personen');
  box.append(e('p',groups.length+' '+noun+' in dieser Ansicht · '+n+' von '+d.gesamt_belegt+' belegten Funktionen angezeigt.','notice'));
@@ -599,20 +613,24 @@ function network(d,name,rootRef){
    role.append(e('p',x.rolle||x.amt||'Funktion nicht angegeben'),e('span',x.kind==='historical'?'Frühere Funktion':'Im Bestand als laufend erfasst','tag'));
    const dates=[x.von,x.bis].filter(Boolean).join(' bis ');
    if(dates)role.append(e('p','Zeitraum laut Beleg: '+dates,'muted'));
-   const line=e('p');line.append(link(x.url,'Primärbeleg'),document.createTextNode(x.datum?' · '+x.datum:' · ohne Datumsangabe'));role.append(line);
+   const line=e('p');line.append(link(x.url,'Beleg'),document.createTextNode(x.datum?' · '+x.datum:' · ohne Datumsangabe'));
+   if(x.lobbywatch===true)line.append(document.createTextNode(' · Lobbywatch'));
+   role.append(line);
    li.append(role);
   }
   if(d.typ==='organisation'&&group.ref){const via=e('div',null,'via-orgs');viaPerson(group,rootRef,via);li.append(via);}
   ul.append(li);
  }
- box.append(e('h4',d.typ==='person'?'Rollen nach Organisation':'Rollen nach Person'),ul);return box;
+ box.append(e('h4',d.typ==='person'?'Rollen nach Organisation':'Rollen nach Person'));
+ if(d.beziehungen.some(x=>x.lobbywatch===true))box.append(lobbywatchAttribution());
+ box.append(ul);return box;
 }
 async function openProfile(kind,ref,change){
  if(!validRef(ref)||!['organisation','person'].includes(kind))return;
  if(change&&!profile.contains(document.activeElement))opener=document.activeElement;
  $('#c2').classList.remove('person-focus');
  const c=begin();status.textContent='Profil wird geladen …';profile.hidden=true;status.hidden=false;
- try {const d=await get('/private/v3/ref/'+ref,{typ:kind,aktion:'detail'},c);if(c!==active)return;
+ try {const d=await getRelationship(ref,kind,c);if(c!==active)return;
  const p=d[kind], h=e('h2',p.name);h.tabIndex=-1;
  const back=e('button','Zurück zur Übersicht','c2-knopf');
  back.type='button';back.addEventListener('click',()=>closeProfile(true));
