@@ -776,7 +776,7 @@ window.addEventListener('popstate',fromHash);fromHash();
 
   function zeichneTreemap(d) {
     var svg = id('c2Treemap'), NS = 'http://www.w3.org/2000/svg'; svg.textContent = '';
-    var alle = d.cluster.map(function (c) { return { cluster: c.id, name: c.label, wert: c.groesse_gefiltert }; });
+    var alle = d.cluster.map(function (c) { return { cluster: c.id, name: Number(c.id) === 0 ? 'Ohne Cluster' : 'Cluster ' + c.id, wert: c.groesse_gefiltert }; });
     var isolate = alle.filter(function (e) { return Number(e.cluster) === 0; }).reduce(function (n, e) { return n + e.wert; }, 0);
     var echte = alle.filter(function (e) { return Number(e.cluster) !== 0; });
     id('c2ClusterZahl').textContent = echte.length + (d.abgeschnitten && d.abgeschnitten.cluster ? ' Cluster im Auszug' : ' Cluster vertreten'); id('c2ClusterListe').replaceChildren();
@@ -801,7 +801,7 @@ window.addEventListener('popstate',fromHash);fromHash();
     var uebrig = echte.slice(12).reduce(function (n, e) { return n + e.wert; }, 0), teile = ['Die Fläche zeigt die Zahl der Organisationen.'];
     if (uebrig) teile.push('Nicht abgebildet: ' + zahl(uebrig) + ' Organisationen in ' + echte.slice(12).length + ' weiteren Clustern.');
     if (isolate) teile.push(zahl(isolate) + ' Organisationen haben keine belegte Projektion und gehören keinem Cluster an — eine Abdeckungslücke der Erhebung, kein Nachweis fehlender Vernetzung.');
-    teile.push('Cluster sind rechnerische Gruppen, keine Akteure; die Bezeichnungen sind deskriptive Kurzlabels nach den enthaltenen Organisationen, keine Bewertung.');
+    teile.push('Cluster sind rechnerische Gruppen, keine Akteure; die Nummern sind Kennzeichnungen, keine Bewertung.');
     id('c2ClusterFuss').textContent = teile.join(' ');
     balkenListe(id('c2ClusterListe'), alle.map(function (e) { return { name: e.name, wert: e.wert }; }), '');
   }
@@ -967,7 +967,7 @@ window.addEventListener('popstate',fromHash);fromHash();
     id('c2AlleCluster').onclick = function () { var offen = id('c2ClusterListe').hidden; id('c2ClusterListe').hidden = !offen; this.setAttribute('aria-expanded', String(offen)); this.textContent = offen ? 'Clusterliste ausblenden' : 'Clusterliste anzeigen'; };
   }
 
-  var HINWEISE = { kategorie: 'Die Kategorie ordnet eine Organisation fachlich nach Sachgebiet ein. Datenbestand und ist keine Bewertung.', cluster: 'Ein Cluster ist eine Gruppe von Organisationen, die im Netz besonders dicht untereinander verbunden sind. Cluster sind rechnerische Gruppen, keine Akteure; die Bezeichnungen sind deskriptive Kurzlabels.', partei: 'Parteiangaben gehören zu einzelnen Personen. Aus ihnen lässt sich keine Parteizugehörigkeit der Organisation ableiten.' };
+  var HINWEISE = { kategorie: 'Die Kategorie ordnet eine Organisation fachlich nach Sachgebiet ein. Datenbestand und ist keine Bewertung.', cluster: 'Ein Cluster ist eine Gruppe von Organisationen, die im Netz besonders dicht untereinander verbunden sind. Cluster sind rechnerische Gruppen, keine Akteure; die Nummern sind Kennzeichnungen, keine Bewertung.', partei: 'Parteiangaben gehören zu einzelnen Personen. Aus ihnen lässt sich keine Parteizugehörigkeit der Organisation ableiten.' };
   function hinweise() { Array.from(document.querySelectorAll('[data-c2-hinweis]')).forEach(function (b) { b.onclick = function () { var karte = b.closest('.c2-karte'), alt = karte.querySelector('.ck-hinweis'); if (alt) alt.remove(); else b.closest('.c2-karte-kopf').insertAdjacentElement('afterend', knoten('p', 'ck-hinweis', HINWEISE[b.getAttribute('data-c2-hinweis')])); }; }); }
 
   try { api = Object.assign({},window.NgoApi({ basis: haupt.getAttribute('data-api-basis') }),{suchen:window.NgoSearchPublic}); }
