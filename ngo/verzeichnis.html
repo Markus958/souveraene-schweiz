@@ -819,10 +819,10 @@ fromHash();
       if (!nur) zustand.kernnetz = false; laden();
     });
 
-    var parteien = d.verteilungen.parteien.slice(0, 8).map(function (e) { return { name: e.name, wert: e.personen }; });
+    var parteien = d.verteilungen.parteien.slice(0, 8).map(function (e) { return { name: e.label||e.name, wert: e.personen, parteiWert:e.name }; });
     id('c2ParteiZahl').textContent = zahl(d.kennzahlen.personen_mit_partei) + ' von ' + zahl(d.kennzahlen.personen) + ' mit Angabe';
-    balkenListe(id('c2ParteiBalken'), parteien, zustand.partei, function (e) {
-      zustand.partei = e.name; zuPersonen=true; laden();
+    balkenListe(id('c2ParteiBalken'), parteien, parteien.find(function(e){return e.parteiWert===zustand.partei;})?.name, function (e) {
+      zustand.partei = e.parteiWert; zuPersonen=true; laden();
     });
   }
 
@@ -903,15 +903,16 @@ fromHash();
   }
 
   function referenzLink(ref, typ) { return /^r1_[a-f0-9]{64}$/.test(ref) ? '#' + typ + ':' + ref : '#c2Suche'; }
+  function parteiLabel(wert) { return Array.from(id('c2Partei').options).find(function(o){return o.value===wert;})?.textContent || wert; }
   function zeichneRanglisten(d) {
     var p = id('c2Personen'); p.textContent = '';
-    id('c2PersonenTitel').textContent = zustand.partei ? 'Erfasste Personen: ' + zustand.partei : 'Personen mit den meisten Organisationen';
+    id('c2PersonenTitel').textContent = zustand.partei ? 'Erfasste Personen: ' + parteiLabel(zustand.partei) : 'Personen mit den meisten Organisationen';
     id('c2PersonenZahl').textContent = zustand.partei ? zahl(d.kennzahlen.personen_mit_partei) + ' mit Angabe' : zahl(d.kennzahlen.brueckenpersonen) + ' bei mehreren';
     var info=id('c2PersonenHinweis');
     info.hidden=!zustand.partei || !d.abgeschnitten || !d.abgeschnitten.personen_rangliste;
     info.textContent=info.hidden?'':d.ranglisten.personen.length+' von '+zahl(d.kennzahlen.personen_mit_partei)+' Personen angezeigt. Der Ausschnitt ist nach Zahl erfasster Organisationen sortiert.';
     if (!d.ranglisten.personen.length) p.appendChild(knoten('li', 'c2-leer', 'Keine Personen unter diesem Filter.'));
-    d.ranglisten.personen.forEach(function (e) { var li = document.createElement('li'), a = knoten('a', null, e.name); a.href = referenzLink(e.ref, 'person'); li.appendChild(a); if (e.partei) a.appendChild(knoten('span', 'c2-rang-zusatz', e.partei)); li.appendChild(knoten('span', 'c2-wert', e.organisationen)); p.appendChild(li); });
+    d.ranglisten.personen.forEach(function (e) { var li = document.createElement('li'), a = knoten('a', null, e.name); a.href = referenzLink(e.ref, 'person'); li.appendChild(a); if (e.partei) a.appendChild(knoten('span', 'c2-rang-zusatz', zustand.partei ? parteiLabel(e.partei) : e.partei)); li.appendChild(knoten('span', 'c2-wert', e.organisationen)); p.appendChild(li); });
     var o = id('c2Organisationen'); o.textContent = '';
     id('c2OrgZahl').textContent = zahl(d.kennzahlen.organisationen - d.kennzahlen.abdeckungsluecken) + ' mit Personen';
     if (!d.ranglisten.organisationen.length) o.appendChild(knoten('li', 'c2-leer', 'Keine Organisationen unter diesem Filter.'));
@@ -921,7 +922,7 @@ fromHash();
   function zeichneChips() {
     var ziel = id('c2Chips'), chips = []; ziel.textContent = '';
     if (zustand.kategorie) chips.push(['Kategorie', kategorieLabel(zustand.kategorie), function () { zustand.kategorie = ''; }]);
-    if (zustand.partei) chips.push(['Partei', zustand.partei, function () { zustand.partei = ''; }]);
+    if (zustand.partei) chips.push(['Partei', parteiLabel(zustand.partei), function () { zustand.partei = ''; }]);
     if (zustand.kanton) chips.push(['Sitz', zustand.kanton, function () { zustand.kanton = ''; }]);
     if (zustand.clusterMin) chips.push(['Clustergrösse', 'ab ' + zustand.clusterMin, function () { zustand.clusterMin = 0; }]);
     if (zustand.kernnetz) chips.push(['Ansicht', 'nur Kernnetz', function () { zustand.kernnetz = false; }]);
@@ -963,8 +964,10 @@ fromHash();
     var ausdruecklich=/^(?:ALG Kanton Zug|Grüne Kanton Zürich)$/i;
     var gruppen=[['Nationale Parteien',[]],['Kantonale Parteien und Listen',[]],['Historische Namen und Bezeichnungen',[]],['Weitere Angaben',[]]];
     (z.partei||[]).forEach(function(x){
-      var wert=String(x.wert), label=kantonsLabel.get(wert.trim().toLowerCase())||wert;
-      var g=historisch.test(wert)?2:national.test(wert)?0:label!==wert||ausdruecklich.test(wert)?1:3;
+      var wert=String(x.wert), label=x.label||kantonsLabel.get(wert.trim().toLowerCase())||wert;
+      var metaGruppe={national:0,kantonal:1,historisch:2,weitere:3};
+      var fallback=historisch.test(wert)?2:national.test(wert)?0:label!==wert||ausdruecklich.test(wert)?1:3;
+      var g=metaGruppe[x.gruppe] ?? fallback;
       gruppen[g][1].push({wert:wert,label:label});
     });
     gruppen.forEach(function(g){
@@ -983,12 +986,13 @@ fromHash();
   function suchOrganisation(q) {
     return q.normalize('NFKC').toUpperCase() === 'HEKS' ? 'Hilfswerk der Evangelisch-reformierten Kirche Schweiz' : q;
   }
+  function sucheErlaubt(q) { return q.length <= 60 && (q.length >= 3 || /^(?:SP|PS)$/i.test(q.normalize('NFKC'))); }
   function suche() {
     var q = id('c2Suche').value.trim(), ziel = id('c2Treffer');
     clearTimeout(suchTimer);
     if (suchLaufend) suchLaufend.abort();
     ziel.textContent = '';
-    if (q.length < 3 || q.length > 60) { ziel.hidden = true; return; }
+    if (!sucheErlaubt(q)) { ziel.hidden = true; return; }
     ziel.hidden = false;
     ziel.appendChild(knoten('p', 'c2-treffer-leer', 'Suche läuft …'));
     suchTimer = setTimeout(function () {
@@ -997,7 +1001,7 @@ fromHash();
       var timeout = setTimeout(function () { controller.abort(); }, 8500);
       Promise.allSettled([
         api.suchen('organisation', suchOrganisation(q), {}, controller.signal),
-        api.suchen('person', q, {}, controller.signal)
+        q.length >= 3 ? api.suchen('person', q, {}, controller.signal) : Promise.resolve({treffer:[],gesamt:0})
       ]).then(function (antworten) {
         if (suchLaufend !== controller || id('c2Suche').value.trim() !== q || ziel.hidden) return;
         ziel.textContent = '';
@@ -1042,7 +1046,7 @@ fromHash();
       }
     };
     var query = new URLSearchParams(window.location.search).get('suche');
-    if (query && query.trim().length >= 3 && query.trim().length <= 60) {
+    if (query && sucheErlaubt(query.trim())) {
       field.value = query.trim(); suche();
     }
   }
