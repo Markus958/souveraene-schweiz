@@ -290,17 +290,13 @@
     <details class="c2-transparenz">
       <summary>Was diese Seite zeigt und was nicht</summary>
       <div class="nv-methodik">
-        Alle Zahlen sind Auszählungen des erfassten Datenbestands. Sie sagen, was recherchiert und
-        belegt ist — nicht, wie einflussreich, wichtig oder gut vernetzt eine Organisation oder
-        Person ist. Ein hoher Wert kann auch bedeuten, dass hier besonders gründlich erfasst wurde.
+        Die Zahlen beziehen sich auf die erfassten Organisationen, Personen und Beziehungen.
         Parteiangaben gehören zu einzelnen Personen; aus ihnen lässt sich keine Parteizugehörigkeit
         einer Organisation ableiten. Organisationen ohne erfasste Beziehung sind eine
         Abdeckungslücke der Erhebung und kein Nachweis fehlender Vernetzung. Cluster sind
         rechnerische Gruppen, keine Akteure.
-        Die Kategorie ordnet eine Organisation fachlich nach Sachgebiet ein und ist die
-        verbindliche Gruppierung dieser Seiten; sie stammt aus der Datenlieferung und ist keine
-        Bewertung. Der Cluster ist davon unabhängig und sagt allein, mit wem eine Organisation
-        im erfassten Netz eng verbunden ist.
+        Die Kategorie fasst Organisationen nach Sachgebiet zusammen. Cluster gruppieren
+        Organisationen anhand der erfassten Beziehungen.
       </div>
     </details>
 
@@ -462,7 +458,7 @@ const $=s=>document.querySelector(s), e=(tag,txt,cl)=>{const x=document.createEl
 const profile=$('#profil'),status=$('#status'),validRef=x=>/^r1_[a-f0-9]{64}$/.test(x);
 const link=(url,text)=>{const a=e('a',text);try {const u=new URL(url);if(u.protocol!=='https:' || u.username || u.password)return e('span','Quelle nicht verfügbar');a.href=u.href;a.rel='noreferrer';return a;}catch(_){return e('span','Quelle nicht verfügbar');}};
 const klimaPanel=$('#klima-allianz');
-let active=null;
+let active=null, opener=null;
 function begin(){if(active)active.abort();active=new AbortController();return active;}
 async function get(path,args,c){
  const params=new URLSearchParams({...args,vorschau:'1'});
@@ -563,10 +559,13 @@ function network(d,name,rootRef){
 }
 async function openProfile(kind,ref,change){
  if(!validRef(ref)||!['organisation','person'].includes(kind))return;
+ if(change&&!profile.contains(document.activeElement))opener=document.activeElement;
  const c=begin();status.textContent='Profil wird geladen …';profile.hidden=true;status.hidden=false;
  try {const d=await get('/private/v3/ref/'+ref,{typ:kind,aktion:'detail'},c);if(c!==active)return;
  const p=d[kind], h=e('h2',p.name);h.tabIndex=-1;
- profile.replaceChildren(e('div',kind==='organisation'?'Organisation':'Person','label'),h);
+ const back=e('button','Zurück zur Übersicht','c2-knopf');
+ back.type='button';back.addEventListener('click',()=>closeProfile(true));
+ profile.replaceChildren(back,e('div',kind==='organisation'?'Organisation':'Person','label'),h);
   if(kind==='organisation'){
    profile.append(e('p',[p.kategorie,p.kanton].filter(Boolean).join(' · '),'muted'));
   }
@@ -595,8 +594,26 @@ $('#c2').addEventListener('click',ev=>{
 });
 const cl=$('#c2ClusterOeffnen');
 cl.addEventListener('click',ev=>{ev.preventDefault(); const list=$('#c2ClusterListe');if(list.hidden)$('#c2AlleCluster').click();list.focus();list.scrollIntoView({block:'nearest'});});
-function fromHash(){const m=location.hash.match(/^#(organisation|person):(r1_[a-f0-9]{64})$/);if(m)openProfile(m[1],m[2],false);else{if(active)active.abort();profile.hidden=true;status.hidden=true;}}
-window.addEventListener('popstate',fromHash);fromHash();
+const profileHash=/^#(organisation|person):(r1_[a-f0-9]{64})$/;
+function closeProfile(restoreFocus){
+ if(active){active.abort();active=null;}
+ if(profile.contains(klimaPanel)){klimaPanel.hidden=true;klimaPanel.open=false;document.body.append(klimaPanel);}
+ profile.replaceChildren();profile.hidden=true;status.hidden=true;status.textContent='';
+ if(restoreFocus){
+  if(profileHash.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search);
+  const target=opener?.isConnected && opener.getClientRects().length ? opener : $('#c2Suche');
+  target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});opener=null;
+ }
+}
+function fromHash(){
+ const m=location.hash.match(profileHash);
+ if(m)openProfile(m[1],m[2],false);else closeProfile(false);
+}
+window.addEventListener('popstate',fromHash);
+if(profileHash.test(location.hash) && performance.getEntriesByType('navigation')[0]?.type==='reload'){
+ history.replaceState(history.state,'',location.pathname+location.search);
+}
+fromHash();
 })();</script>
   <script>/* NGO-Cockpit: gleiche Oberfläche, serverseitig begrenzte Aggregate. */
 (function () {
@@ -774,9 +791,17 @@ window.addEventListener('popstate',fromHash);fromHash();
     return kacheln;
   }
 
+  function clusterName(c) {
+    if(Number(c.id)===0)return 'Ohne Cluster';
+    var base='Cluster '+c.id;
+    var label=typeof c.label==='string'?c.label.trim():'';
+    if(!label)return base;
+    return /^Netzwerkcluster\s+\d+\b/i.test(label) ? label.replace(/^Netzwerkcluster/i,'Cluster') :
+      /^Cluster\s+\d+\b/i.test(label) ? label : base+' – '+label;
+  }
   function zeichneTreemap(d) {
     var svg = id('c2Treemap'), NS = 'http://www.w3.org/2000/svg'; svg.textContent = '';
-    var alle = d.cluster.map(function (c) { return { cluster: c.id, name: Number(c.id) === 0 ? 'Ohne Cluster' : 'Cluster ' + c.id, wert: c.groesse_gefiltert }; });
+    var alle = d.cluster.map(function (c) { return { cluster: c.id, name: clusterName(c), wert: c.groesse_gefiltert }; });
     var isolate = alle.filter(function (e) { return Number(e.cluster) === 0; }).reduce(function (n, e) { return n + e.wert; }, 0);
     var echte = alle.filter(function (e) { return Number(e.cluster) !== 0; });
     id('c2ClusterZahl').textContent = echte.length + (d.abgeschnitten && d.abgeschnitten.cluster ? ' Cluster im Auszug' : ' Cluster vertreten'); id('c2ClusterListe').replaceChildren();
@@ -801,7 +826,7 @@ window.addEventListener('popstate',fromHash);fromHash();
     var uebrig = echte.slice(12).reduce(function (n, e) { return n + e.wert; }, 0), teile = ['Die Fläche zeigt die Zahl der Organisationen.'];
     if (uebrig) teile.push('Nicht abgebildet: ' + zahl(uebrig) + ' Organisationen in ' + echte.slice(12).length + ' weiteren Clustern.');
     if (isolate) teile.push(zahl(isolate) + ' Organisationen haben keine belegte Projektion und gehören keinem Cluster an — eine Abdeckungslücke der Erhebung, kein Nachweis fehlender Vernetzung.');
-    teile.push('Cluster sind rechnerische Gruppen, keine Akteure; die Nummern sind Kennzeichnungen, keine Bewertung.');
+    teile.push('Cluster bilden Gruppen anhand der erfassten Beziehungen.');
     id('c2ClusterFuss').textContent = teile.join(' ');
     balkenListe(id('c2ClusterListe'), alle.map(function (e) { return { name: e.name, wert: e.wert }; }), '');
   }
@@ -861,15 +886,21 @@ window.addEventListener('popstate',fromHash);fromHash();
   function fuelleAuswahl() {
     var z = optionen.zaehler || {};
     (z.kategorie || []).forEach(function (e) { var o = document.createElement('option'); o.value = e.wert; o.textContent = e.label + ' (' + e.anzahl + ')'; id('c2Kategorie').appendChild(o); });
-    var national=/^(?:BDP|CVP|Die Mitte|EDU|EVP|FDP(?:[. ]Die Liberalen)?|GLP|Grüne(?: Schweiz)?|SP(?:\/PS)?|SVP|PdA|Piratenpartei)$/i;
-    var kantonal=/^(?:ALG(?: Kanton Zug)?|Grüne Kanton Zürich|Indipendente|LDP|Lega|MCG)$/i;
-    var gruppen=[['Nationale Parteien',[]],['Kantonale Parteien und Listen',[]],['Weitere und historische Angaben',[]]];
-    (z.partei||[]).forEach(function(x){gruppen[national.test(x.wert)?0:kantonal.test(x.wert)?1:2][1].push(x);});
+    var national=/^(?:Die Mitte|EDU|EVP|FDP(?:[. ]Die Liberalen)?|GLP|Grüne(?: Schweiz)?|SP(?:\/PS)?|SVP|PdA|Piratenpartei)$/i;
+    var historisch=/\b(?:CVP|BDP|vormals|historisch)\b/i;
+    var kantonsLabel=new Map([['ldp','LDP (BS)'],['lega','Lega (TI)'],['mcg','MCG (GE)']]);
+    var ausdruecklich=/^(?:ALG Kanton Zug|Grüne Kanton Zürich)$/i;
+    var gruppen=[['Nationale Parteien',[]],['Kantonale Parteien und Listen',[]],['Historische Namen und Bezeichnungen',[]],['Weitere Angaben',[]]];
+    (z.partei||[]).forEach(function(x){
+      var wert=String(x.wert), label=kantonsLabel.get(wert.trim().toLowerCase())||wert;
+      var g=historisch.test(wert)?2:national.test(wert)?0:label!==wert||ausdruecklich.test(wert)?1:3;
+      gruppen[g][1].push({wert:wert,label:label});
+    });
     gruppen.forEach(function(g){
       if(!g[1].length)return;
       var group=document.createElement('optgroup'); group.label=g[0];
-      g[1].sort(function(a,b){return a.wert.localeCompare(b.wert,'de-CH');}).forEach(function(x){
-        var o=document.createElement('option'); o.value=x.wert; o.textContent=x.wert; group.appendChild(o);
+      g[1].sort(function(a,b){return a.label.localeCompare(b.label,'de-CH');}).forEach(function(x){
+        var o=document.createElement('option'); o.value=x.wert; o.textContent=x.label; group.appendChild(o);
       });
       id('c2Partei').appendChild(group);
     });
@@ -967,7 +998,7 @@ window.addEventListener('popstate',fromHash);fromHash();
     id('c2AlleCluster').onclick = function () { var offen = id('c2ClusterListe').hidden; id('c2ClusterListe').hidden = !offen; this.setAttribute('aria-expanded', String(offen)); this.textContent = offen ? 'Clusterliste ausblenden' : 'Clusterliste anzeigen'; };
   }
 
-  var HINWEISE = { kategorie: 'Die Kategorie ordnet eine Organisation fachlich nach Sachgebiet ein. Datenbestand und ist keine Bewertung.', cluster: 'Ein Cluster ist eine Gruppe von Organisationen, die im Netz besonders dicht untereinander verbunden sind. Cluster sind rechnerische Gruppen, keine Akteure; die Nummern sind Kennzeichnungen, keine Bewertung.', partei: 'Parteiangaben gehören zu einzelnen Personen. Aus ihnen lässt sich keine Parteizugehörigkeit der Organisation ableiten.' };
+  var HINWEISE = { kategorie: 'Die Kategorie fasst Organisationen nach Sachgebiet zusammen.', cluster: 'Ein Cluster ist eine Gruppe von Organisationen, die im Netz besonders dicht untereinander verbunden sind. Cluster bilden Gruppen anhand der erfassten Beziehungen.', partei: 'Parteiangaben gehören zu einzelnen Personen. Aus ihnen lässt sich keine Parteizugehörigkeit der Organisation ableiten.' };
   function hinweise() { Array.from(document.querySelectorAll('[data-c2-hinweis]')).forEach(function (b) { b.onclick = function () { var karte = b.closest('.c2-karte'), alt = karte.querySelector('.ck-hinweis'); if (alt) alt.remove(); else b.closest('.c2-karte-kopf').insertAdjacentElement('afterend', knoten('p', 'ck-hinweis', HINWEISE[b.getAttribute('data-c2-hinweis')])); }; }); }
 
   try { api = Object.assign({},window.NgoApi({ basis: haupt.getAttribute('data-api-basis') }),{suchen:window.NgoSearchPublic}); }
