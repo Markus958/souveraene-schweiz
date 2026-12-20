@@ -115,18 +115,27 @@ def _nsb_map(source: dict[str, Any]) -> dict[str, dict[str, str | None]]:
         "start_date": (now - timedelta(days=3)).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "end_date": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
-    raw = _request(source["url"] + "?" + urllib.parse.urlencode(params), "application/json")
-    payload = json.loads(raw.decode("utf-8", errors="replace"))
-    records: list[dict[str, Any]] = []
-    if isinstance(payload, list):
-        records = [r for r in payload if isinstance(r, dict)]
-    elif isinstance(payload, dict):
-        for key in ("items", "results", "news", "content"):
-            value = payload.get(key)
-            if isinstance(value, list):
-                records = [r for r in value if isinstance(r, dict)]
-                break
-
+    records = []
+    seen = set()
+    for offset in range(0, 3000, 50):
+        params["offset"] = str(offset)
+        payload = json.loads(_request(source["url"] + "?" + urllib.parse.urlencode(params), "application/json"))
+        page = payload if isinstance(payload, list) else next(
+            (payload[k] for k in ("items", "results", "news", "content")
+             if isinstance(payload, dict) and isinstance(payload.get(k), list)), None)
+        if page is None:
+            raise ValueError("Unrecognised NSB response")
+        if not page:
+            break
+        signature = json.dumps(page, sort_keys=True)
+        if signature in seen:
+            raise ValueError("NSB date pagination repeated a page")
+        seen.add(signature)
+        records.extend(r for r in page if isinstance(r, dict))
+        if len(page) < 50:
+            break
+    else:
+        raise ValueError("NSB date pagination limit exceeded")
     result: dict[str, dict[str, str | None]] = {}
     for record in records:
         url = str(record.get("url") or record.get("webUrl") or record.get("link") or "").strip()
@@ -139,7 +148,7 @@ def _nsb_map(source: dict[str, Any]) -> dict[str, dict[str, str | None]]:
                 url = f"https://www.newsd.admin.ch/v1/{rid}"
         if not url:
             continue
-        published = _first(record, ("publicationDate", "publishedAt", "published_at", "date", "newsDate", "releaseDate", "createdAt", "created_at"))
+        published = _first(record, ("publicationDate", "publication_date", "publishedAt", "published_at", "date", "newsDate", "releaseDate"))
         updated = _first(record, ("modifiedAt", "modified_at", "updatedAt", "updated_at", "lastModified", "lastModifiedAt"))
         result[_norm_url(url)] = {"published_at": _iso(published), "updated_at": _iso(updated)}
     return result

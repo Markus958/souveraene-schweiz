@@ -83,6 +83,8 @@ def _source_view(source: dict[str, Any]) -> dict[str, Any]:
         "subtitle": source.get("subtitle"), "url": source.get("url"), "priority": source.get("priority"),
         "class": source.get("source_class"), "role": source.get("source_role"), "stage": source.get("source_stage"),
         "page": source.get("page"), "article_facts": source.get("article_facts") or {},
+        "official_release_verified": bool(source.get("official_release_verified")),
+        "official_context": str(source.get("article_text") or "")[:1800],
         "original_source": source.get("original_source"),
         "original_url": source.get("original_url") or source.get("canonical_url") or source.get("url"),
         "discovery_channels": source.get("discovery_channels") or [],

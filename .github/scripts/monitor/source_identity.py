@@ -118,6 +118,12 @@ def resolve_original_source(
     return _identity({}, domain, "unknown", "no_unambiguous_evidence")
 
 
+def verified_federal_portal_identity(registry: list[dict[str, Any]]) -> dict[str, Any]:
+    """Identify the verified publication portal, not its unknown authoring office."""
+    source = next(s for s in registry if s.get("id") == "ch-bund-news")
+    return _identity(source, "admin.ch", "verified", "verified_public_federal_notice")
+
+
 def discovery_channel(source: dict[str, Any], discovered_at: str) -> dict[str, Any]:
     method = str(source.get("method") or "html")
     channel_id = {
@@ -178,6 +184,9 @@ def merge_same_article(existing: dict[str, Any], incoming: dict[str, Any]) -> di
     if confidence_score(incoming.get("source_confidence")) > confidence_score(existing.get("source_confidence")):
         for key in ("original_source", "source_id", "source_name", "source_class", "priority", "source_type", "source_confidence", "source_usage"):
             merged[key] = incoming.get(key)
+    if incoming.get("official_release_verified") and not merged.get("official_release_verified"):
+        merged["official_release_verified"] = True
+        merged["article_text"] = incoming.get("article_text", "")
     if not merged.get("published_at") and incoming.get("published_at"):
         merged["published_at"] = incoming["published_at"]
         merged["publication_date_status"] = "known"

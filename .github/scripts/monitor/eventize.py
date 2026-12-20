@@ -394,7 +394,7 @@ def score_finding(finding: dict[str, Any], procedure_watches: list[dict[str, Any
     title = _clean_title(str(finding.get("title", "")))
     title_norm = _norm(title)
     subtitle = str(finding.get("subtitle", "") or "").strip()
-    searchable_norm = _norm(f"{title} {subtitle}")
+    searchable_norm = _norm(f"{title} {subtitle} {finding.get('article_text', '')}")
     if not title_norm or _is_generic_or_static(finding, title_norm):
         return 0, ["filtered:generic_or_static"]
 
@@ -458,6 +458,15 @@ def score_finding(finding: dict[str, Any], procedure_watches: list[dict[str, Any
             score += 8
             semantic_hits += 1
             reasons.append(f"procedure:{watch.get('id')}")
+
+    if (
+        finding.get("official_release_verified")
+        and re.search(r"\bschweiz\w*\b", searchable_norm)
+        and re.search(r"\beu\b", searchable_norm)
+        and re.search(r"\b(?:mra|bilaterale iii|marktzugang|eu-markt|konformitaetsbewertung\w*)\b", searchable_norm)
+    ):
+        score = max(score, 16)
+        reasons.append("profile:verified-swiss-eu-market-access")
 
     if semantic_hits == 0:
         return 0, ["filtered:no_relevance_signal"]
