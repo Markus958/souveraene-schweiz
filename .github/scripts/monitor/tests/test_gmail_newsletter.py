@@ -184,6 +184,15 @@ class GmailIncrementalTests(unittest.TestCase):
 
 
 class MonitorFeedTests(unittest.TestCase):
+    def setUp(self) -> None:
+        # These tests deliberately exercise the legacy HTTP feed. A real
+        # production handoff must not override their mocked HTTP responses.
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        patcher = patch.object(fetch, "HANDOFF", Path(temp.name) / "absent.json")
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_http_error_tuple_shapes_match_their_callers(self) -> None:
         nsb = {"id": "bund", "url": "https://api.example/search"}
         gmail = {"id": "gmail-newsletters", "url": "https://feed.example/gmail"}

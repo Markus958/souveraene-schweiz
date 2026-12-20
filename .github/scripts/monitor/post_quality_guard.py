@@ -9,7 +9,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 from gmail_trace import finalise_gmail_trace
-from filter_report_freshness import swiss_eu_treaty_context
+from filter_report_freshness import swiss_eu_treaty_context, _load_pending, _write_pending, _pending_key
 from url_identity import article_identity, is_nzz_epaper_source
 from selection_trace import finalise_selection_trace
 
@@ -370,6 +370,13 @@ def main() -> int:
     report["news"] = news
     report["news_candidates"] = news
     report["news_candidate_pool"] = pool
+    pending = _load_pending()
+    for item in news:
+        key = _pending_key(item)
+        if key in pending:
+            pending[key]["status"] = "published"
+    if pending:
+        _write_pending(pending)
     qp = report.setdefault("quality_policy", {})
     qp["contextual_guard"] = True
     qp["qualified_count"] = len(news)

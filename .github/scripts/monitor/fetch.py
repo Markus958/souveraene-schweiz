@@ -10,13 +10,15 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, asdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from typing import Any, Callable
 
 from authority_mail import HANDOFF, load_handoff
-from source_identity import apply_source_model, load_source_registry, resolve_original_source
+from federal_notice import fetch_federal_notice, is_federal_notice
+from source_identity import apply_source_model, load_source_registry, resolve_original_source, verified_federal_portal_identity
 from url_identity import canonical_url, merge_discovery_channels
 
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/153 Safari/537.36"
@@ -302,26 +304,41 @@ def _fetch_nsb_findings(source: dict[str, Any], max_findings: int) -> tuple[list
         "start_date": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "end_date": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
-    url = source["url"] + "?" + urllib.parse.urlencode(params)
     headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
-    raw, final_url, status, _content_type = _request(url, headers=headers)
-    if status != 200:
-        return [], final_url, status
-
-    payload = json.loads(raw.decode("utf-8", errors="replace"))
-    records: list[dict[str, Any]] = []
-    if isinstance(payload, list):
-        records = payload
-    elif isinstance(payload, dict):
-        for key in ("items", "results", "news", "content"):
-            value = payload.get(key)
-            if isinstance(value, list):
-                records = value
-                break
+    records, final_url, status = [], "", 200
+    page_size = int(params["limit"])
+    if page_size < 1:
+        raise ValueError("Invalid NSB page size")
+    seen_pages = set()
+    # max_findings is the page size for NSB, not a total cap.
+    for offset in range(0, 3000, page_size):
+        params["offset"] = str(offset)
+        url = source["url"] + "?" + urllib.parse.urlencode(params)
+        raw, page_url, status, _ = _request(url, headers=headers)
+        final_url = final_url or page_url
+        if status != 200:
+            return [], final_url, status
+        payload = json.loads(raw.decode("utf-8", errors="replace"))
+        page = payload if isinstance(payload, list) else next(
+            (payload[k] for k in ("items", "results", "news", "content")
+             if isinstance(payload, dict) and isinstance(payload.get(k), list)), None)
+        if page is None:
+            raise ValueError("Unrecognised NSB response")
+        if not page:
+            break
+        signature = hashlib.sha256(json.dumps(page, sort_keys=True).encode()).hexdigest()
+        if signature in seen_pages:
+            raise RuntimeError("NSB pagination repeated a page")
+        seen_pages.add(signature)
+        records.extend(page)
+        if len(page) < page_size:
+            break
+    else:
+        raise RuntimeError("NSB pagination exceeded safety limit; coverage incomplete")
 
     findings: list[dict[str, Any]] = []
     fetched_at = now.isoformat()
-    for record in records[:max_findings]:
+    for record in records:
         if not isinstance(record, dict):
             continue
         title = str(record.get("title") or record.get("headline") or record.get("label") or "").strip()
@@ -334,7 +351,7 @@ def _fetch_nsb_findings(source: dict[str, Any], max_findings: int) -> tuple[list
             elif rid:
                 detail_url = f"https://www.newsd.admin.ch/v1/{rid}"
         published = _first_record_value(record, (
-            "publicationDate", "publishedAt", "published_at", "date", "newsDate", "releaseDate", "createdAt", "created_at",
+            "publicationDate", "publication_date", "publishedAt", "published_at", "date", "newsDate", "releaseDate",
         ))
         updated = _first_record_value(record, (
             "modifiedAt", "modified_at", "updatedAt", "updated_at", "lastModified", "lastModifiedAt",
@@ -346,6 +363,26 @@ def _fetch_nsb_findings(source: dict[str, Any], max_findings: int) -> tuple[list
                 source, title, detail_url, fetched_at,
                 published_at=published, updated_at=updated, subtitle=subtitle, publisher=publisher,
             ))
+    # The federal portal may omit publisher/date in API previews. Verify the
+    # actual press release and use its body for relevance, not inferred metadata.
+    targets = [f for f in findings if is_federal_notice(f["url"])]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for finding, detail in zip(targets, pool.map(
+            lambda f: fetch_federal_notice(f["url"], _request), targets
+        )):
+            if not detail:
+                continue
+            if not finding.get("published_at"):
+                finding["published_at"] = _normalize_datetime(detail["published_date"])
+                finding["publication_date_status"] = "known"
+            finding["article_text"] = detail["article_text"]
+            finding["official_release_verified"] = True
+            finding["content_access"] = "verified_official_text"
+            # Verified portal, not an inferred publishing department.
+            if not (finding.get("original_source") or {}).get("reliably_identified"):
+                identity = verified_federal_portal_identity(SOURCE_REGISTRY)
+                finding.update(original_source=identity, source_type=identity["source_type"],
+                               source_confidence=identity["source_confidence"], source_usage=identity["source_usage"])
     return findings, final_url, status
 
 

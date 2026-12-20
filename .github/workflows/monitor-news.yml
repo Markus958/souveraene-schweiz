@@ -229,7 +229,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main
           python .github/scripts/monitor/sync_editorial_usage.py
-          git add data/monitor/state/news_state.json data/monitor/state/procedure_state.json data/monitor/state/risk_state.json data/monitor/state/reminders.json data/monitor/state/run_history.json data/monitor/state/editorial_ai_usage.json data/monitor/reports/ data/monitor/review/ || true
+          git add data/monitor/state/authority_pending.json data/monitor/state/news_state.json data/monitor/state/procedure_state.json data/monitor/state/risk_state.json data/monitor/state/reminders.json data/monitor/state/run_history.json data/monitor/state/editorial_ai_usage.json data/monitor/reports/ data/monitor/review/ || true
           if git diff --cached --quiet; then
             echo "No monitor state or archive changes to commit."
             exit 0

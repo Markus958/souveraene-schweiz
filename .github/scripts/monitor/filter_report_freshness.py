@@ -6,15 +6,19 @@ import re
 import ssl
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime
+from datetime import datetime, date, timedelta
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
+from federal_notice import is_federal_notice, parse_federal_notice, fetch_federal_notice
+from fetch import _request
+from url_identity import canonical_url
 from zoneinfo import ZoneInfo
 
 ZURICH = ZoneInfo("Europe/Zurich")
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/153 Safari/537.36"
 REPORT_DIR = Path("data/monitor/reports")
+PENDING_PATH = Path("data/monitor/state/authority_pending.json")
 
 DATE_PATTERNS = (
     re.compile(r'"datePublished"\s*:\s*"([^"]+)"', re.I),
@@ -105,6 +109,10 @@ def _request_html(url: str) -> str:
 
 
 def _extract_dates(url: str) -> dict[str, str | None]:
+    if is_federal_notice(url):
+        detail = fetch_federal_notice(url, _request)
+        if detail:
+            return {"published_date": detail["published_date"], "updated_date": None}
     try:
         html = _request_html(url)
     except Exception:
@@ -124,6 +132,10 @@ def _extract_dates(url: str) -> dict[str, str | None]:
             updated = _parse_date(match.group(1))
             if updated:
                 break
+    if is_federal_notice(url):
+        detail = parse_federal_notice(html)
+        if detail:
+            published = published or detail["published_date"]
     return {"published_date": published, "updated_date": updated}
 
 
@@ -198,7 +210,7 @@ def _source_text(item: dict[str, Any]) -> str:
     sources = [src for src in [item.get("source"), *(item.get("sources") or [])] if isinstance(src, dict)]
     return " ".join(
         [str(item.get("headline") or "")]
-        + [str(src.get(field) or "") for src in sources for field in ("title", "subtitle")]
+        + [str(src.get(field) or "") for src in sources for field in ("title", "subtitle", "official_context")]
         + ([str(item.get("summary") or "")] if not sources else [])
     ).casefold()
 
@@ -246,6 +258,9 @@ def _relevance_score(item: dict[str, Any]) -> tuple[int, list[str]]:
     source_text = _source_text(item)
     if swiss_eu_treaty_context(item):
         core_hits.append("eu-vertraege-schweiz")
+    if (re.search(r"\bschweiz\w*\b", source_text) and re.search(r"\beu\b", source_text)
+        and re.search(r"\b(?:mra|bilaterale iii|marktzugang|eu-markt|konformitätsbewertung\w*)\b", source_text)):
+        core_hits.append("schweiz-eu-marktzugang")
     if ("rechtsübernahme" in source_text or "rechtsuebernahme" in source_text) and any(
         marker in source_text for marker in ("schweiz", "schweizer", "bilateral")
     ):
@@ -302,6 +317,11 @@ def _novelty_score(item: dict[str, Any]) -> tuple[int, list[str]]:
 
     action_hits = [term for term in NOVELTY_ACTION_TERMS if term in text]
     parliamentary_outcome = _parliamentary_treaty_outcome(item)
+    source_text = _source_text(item)
+    if (re.search(r"\bschweiz\w*\b", source_text) and re.search(r"\beu\b", source_text)
+        and re.search(r"\b(?:mra|marktzugang|eu-markt|konformitätsbewertung\w*)\b", source_text)
+        and re.search(r"\b(?:geeinigt|aktualisiert|beschlossen|vereinbart|einigt sich|tritt in kraft)\b", source_text)):
+        action_hits.append("schweiz-eu-marktzugang")
     if action_hits or parliamentary_outcome:
         score += 3
         if action_hits:
@@ -368,6 +388,52 @@ def _rank(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     )
 
 
+def _pending_key(item: dict) -> str:
+    url = _url(item)
+    return canonical_url(url) if is_federal_notice(url) else ""
+
+
+def _load_pending() -> dict:
+    if not PENDING_PATH.exists():
+        return {}
+    return json.loads(PENDING_PATH.read_text(encoding="utf-8")).get("entries", {})
+
+
+def _write_pending(entries: dict) -> None:
+    PENDING_PATH.parent.mkdir(parents=True, exist_ok=True)
+    temp = PENDING_PATH.with_suffix(".tmp")
+    temp.write_text(json.dumps({"schema_version": 1, "entries": entries}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temp.replace(PENDING_PATH)
+
+
+def _retry_candidates(entries: dict, current_urls: set[str], report_date: str) -> list[dict]:
+    return [entry["item"] for key, entry in entries.items()
+            if key not in current_urls and (entry.get("status") == "pending_date" or (entry.get("status") == "verified_not_selected" and entry.get("item", {}).get("published_date") == report_date))
+            and entry.get("first_seen", "") >= (date.fromisoformat(report_date)-timedelta(days=30)).isoformat()]
+
+
+def _record_pending(entries: dict, items: list[dict], selected_ids: set[str], report_date: str) -> dict:
+    for item in items:
+        key = _pending_key(item)
+        if not key:
+            continue
+        prior = entries.get(key)
+        published = _parse_date(item.get("published_date") or item.get("published_at"))
+        # Only unverified relevant public candidates and previously queued records.
+        if not prior and (_relevance_score(item)[0] < 6 or (published and published != report_date)):
+            continue
+        if prior and prior.get("status") == "published":
+            continue
+        status = ("published" if _key(item) in selected_ids else
+                  "pending_date" if not published else
+                  "recovered_historical" if published < report_date else
+                  "verified_not_selected")
+        entries[key] = {"first_seen": (prior or {}).get("first_seen", report_date),
+                        "last_checked": report_date, "status": status, "item": item}
+    return {k:v for k,v in entries.items()
+            if v.get("first_seen","") >= (date.fromisoformat(report_date)-timedelta(days=30)).isoformat()}
+
+
 def main() -> int:
     report_date = datetime.now(ZURICH).date().isoformat()
     report_path = REPORT_DIR / f"{report_date}.json"
@@ -378,6 +444,9 @@ def main() -> int:
     original_news = report.get("news") or []
     original_candidates = report.get("news_candidates") or []
     original_pool = report.get("news_candidate_pool") or []
+    pending = _load_pending()
+    current_urls = {_pending_key(i) for i in [*original_news, *original_candidates, *original_pool] if isinstance(i, dict)}
+    original_pool = [*original_pool, *_retry_candidates(pending, current_urls, report_date)]
 
     pools = [original_news, original_candidates, original_pool]
     all_items = _dedupe([item for pool in pools for item in pool if isinstance(item, dict)])
@@ -387,8 +456,7 @@ def main() -> int:
     fallback_items = [
         item for item in all_items
         if not _is_epaper(item, report_date)
-        and not _parse_date(item.get("published_date"))
-        and not _parse_date(item.get("updated_date"))
+        and not _parse_date(item.get("published_date") or item.get("published_at"))
         and _url(item)
     ]
     urls = sorted({_url(item) for item in fallback_items})
@@ -436,6 +504,9 @@ def main() -> int:
     for item in public_today:
         item["selected"] = True
 
+    pending = _record_pending(pending, all_items, set(), report_date)
+    if pending or PENDING_PATH.exists():
+        _write_pending(pending)
     report["news_delta"] = _rank(fresh_delta)
     report["news"] = public_today
     report["news_candidates"] = public_today

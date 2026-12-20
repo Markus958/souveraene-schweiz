@@ -1,0 +1,32 @@
+name: Monitor - Authority History Audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/monitor/audit_authority_history.py'
+      - '.github/workflows/monitor-authority-history-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Compare historic official candidates against published reports
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/scripts/monitor/audit_authority_history.py --since 2026-12-01
+      - name: Preserve review results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: authority-history-audit
+          path: authority-history-audit.json
