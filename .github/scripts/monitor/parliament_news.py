@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 from datetime import datetime, timezone
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
 from federal_notice import MONTHS, VisibleText
@@ -64,7 +64,14 @@ def fetch_parliament_news(url, request):
     if not is_parliament_news(url):
         return {}
     try:
-        raw, final, status, _ = request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "text/html"}, timeout=15)
+        # A canonical identity drops www, but the Parliamentary Services
+        # content endpoint uses www.parlament.ch. Never use the identity as
+        # the network host (the bare host can serve a different response).
+        parsed = urlsplit(url)
+        original = urlunsplit(("https", "www.parlament.ch", parsed.path, parsed.query, ""))
+        raw, final, status, _ = request(original, headers={
+            "User-Agent": "Mozilla/5.0", "Accept": "text/html",
+            "Accept-Language": "de-CH,de;q=0.9"}, timeout=15)
         if status != 200 or not is_parliament_news(final) or urlsplit(url).path.casefold() != urlsplit(final).path.casefold():
             return {}
         return parse_parliament_news(raw.decode("utf-8", errors="replace"))
@@ -74,10 +81,12 @@ def fetch_parliament_news(url, request):
 def enrich_parliament_finding(finding, detail):
     if not detail:
         finding["parliament_detail_status"] = "unavailable"
-        return finding
-    finding.update({k: detail[k] for k in ("published_at", "article_text", "parliament_timeline")})
-    finding.update(parliament_detail_status="verified", publication_date_status="known")
-    if detail["is_sda"]:
+    else:
+        finding.update({k: detail[k] for k in ("published_at", "article_text", "parliament_timeline")})
+        finding.update(parliament_detail_status="verified", publication_date_status="known")
+    # The RSS label is sufficient evidence of a media report even if the
+    # article itself is temporarily inaccessible.
+    if detail.get("is_sda") or re.match(r"SDA[- ]Meldung\b", str(finding.get("title") or ""), re.I):
         # The parliamentary site is the host, not the author of an SDA report.
         original = dict(finding.get("original_source") or {})
         original.update(name="Keystone-SDA (auf parlament.ch)", source_type="medienbericht", **{"class": "B"},
@@ -86,3 +95,4 @@ def enrich_parliament_finding(finding, detail):
         finding.update(original_source=original, source_name=original["name"],
                        source_type="medienbericht", source_class="B", source_usage=original["source_usage"])
     return finding
+

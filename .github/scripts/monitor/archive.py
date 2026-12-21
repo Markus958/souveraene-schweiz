@@ -544,7 +544,7 @@ def _source_statuses(result: dict[str, Any]) -> list[dict[str, Any]]:
         "id": run.get("source_id"), "name": run.get("source_name") or run.get("source_id"),
         "status": run.get("status"), "ok": run.get("status") in good,
         "retry": run.get("source_retry") if isinstance(run.get("source_retry"), dict) else None,
-        "diagnostics": run.get("diagnostics") if run.get("source_id") == "gmail-newsletters" else None,
+        "diagnostics": run.get("diagnostics") if run.get("source_id") in {"gmail-newsletters", "ch-parlament"} else None,
     } for run in runs]
 
 
@@ -623,4 +623,5 @@ def write_public_archive(report: dict[str, Any]) -> tuple[Path, Path]:
     index["reports"] = entries
     write_json(INDEX_PATH, index)
     return report_path, INDEX_PATH
+
 

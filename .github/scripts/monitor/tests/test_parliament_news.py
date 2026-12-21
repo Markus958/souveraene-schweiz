@@ -35,3 +35,51 @@ class ParliamentRegression(unittest.TestCase):
     def test_unrelated_year_and_missing_stamp(self):
         self.assertFalse(p.timeline_signals("Abstimmung wohl erst 2028 über das Budget"))
         self.assertFalse(p.parse_parliament_news("<p>Abstimmung wohl erst 2028</p>"))
+
+
+    def test_canonical_identity_does_not_replace_actual_http_host(self):
+        from url_identity import canonical_url
+        request = unittest.mock.Mock(return_value=(HTML.encode(), URL, 200, "text/html"))
+        detail = p.fetch_parliament_news(canonical_url(URL), request)
+        self.assertEqual(request.call_args.args[0], URL)
+        self.assertEqual(detail["parliament_timeline"][0]["year"], 2028)
+        request.return_value = HTML.encode(), "https://www.parlament.ch/de/other", 200, "text/html"
+        self.assertFalse(p.fetch_parliament_news(canonical_url(URL), request))
+
+    def test_incomplete_detail_not_reported_as_success(self):
+        source = next(s for s in fetch.SOURCE_REGISTRY if s["id"]=="ch-parlament")
+        finding = fetch._finding(source,TITLE,URL,"2026-12-03T18:42:00Z",published_at="2026-12-03T07:30:00Z")
+        with patch.object(fetch,"_fetch_rss_findings",return_value=([finding],source["url"],200)), patch.object(fetch,"_request",side_effect=TimeoutError):
+            result=fetch.fetch_source(source,200)
+        self.assertEqual(result["status"], "incomplete")
+        self.assertEqual(result["diagnostics"]["detail_unavailable"], [URL])
+        self.assertEqual(result["findings"][0]["source_class"], "B")
+        report=archive._source_statuses({"news_discovery":{"source_runs":[result]}})[0]
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["diagnostics"]["detail_verified"], 0)
+
+    def test_pending_detail_and_late_candidate_do_not_become_today_news(self):
+        item={"event_id":"test","headline":TITLE,"summary":"Nationalrat berät Bilaterale III.",
+              "published_date":"2026-12-03","source":{"url":URL,"title":TITLE,
+                "parliament_detail_status":"unavailable","class":"B"}}
+        key=fresh._pending_key(item)
+        queued=fresh._record_pending({},[item],set(),"2026-12-03")
+        self.assertEqual(queued[key]["status"],"pending_detail")
+        self.assertEqual(len(fresh._retry_candidates(queued,set(),"2026-12-04")),1)
+        item["source"]["parliament_detail_status"]="verified"
+        self.assertFalse(fresh._fresh(item,"2026-12-04"))
+        queued=fresh._record_pending(queued,[item],set(),"2026-12-04")
+        self.assertEqual(queued[key]["status"],"recovered_historical")
+        self.assertFalse(fresh._retry_candidates(queued,set(),"2026-12-05"))
+
+    def test_not_selected_yesterday_goes_to_historical_review(self):
+        item={"event_id":"test","headline":TITLE,"summary":"Nationalrat berät Bilaterale III.",
+              "published_date":"2026-12-03","source":{"url":URL,"title":TITLE,
+                "parliament_detail_status":"verified","class":"B"}}
+        key=fresh._pending_key(item)
+        queued=fresh._record_pending({},[item],set(),"2026-12-03")
+        self.assertEqual(queued[key]["status"],"verified_not_selected")
+        self.assertEqual(len(fresh._retry_candidates(queued,set(),"2026-12-04")),1)
+        self.assertFalse(fresh._fresh(item,"2026-12-04"))
+        queued=fresh._record_pending(queued,[item],set(),"2026-12-04")
+        self.assertEqual(queued[key]["status"],"recovered_historical")

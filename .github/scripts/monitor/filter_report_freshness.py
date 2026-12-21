@@ -12,6 +12,7 @@ from typing import Any
 from urllib.parse import urlparse
 from federal_notice import is_federal_notice, parse_federal_notice, fetch_federal_notice
 from fetch import _request
+from parliament_news import is_parliament_news, fetch_parliament_news, timeline_summary
 from url_identity import canonical_url
 from zoneinfo import ZoneInfo
 
@@ -394,7 +395,7 @@ def _rank(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 def _pending_key(item: dict) -> str:
     url = _url(item)
-    return canonical_url(url) if is_federal_notice(url) else ""
+    return canonical_url(url) if is_federal_notice(url) or is_parliament_news(url) else ""
 
 
 def _load_pending() -> dict:
@@ -412,7 +413,7 @@ def _write_pending(entries: dict) -> None:
 
 def _retry_candidates(entries: dict, current_urls: set[str], report_date: str) -> list[dict]:
     return [entry["item"] for key, entry in entries.items()
-            if key not in current_urls and (entry.get("status") == "pending_date" or (entry.get("status") == "verified_not_selected" and entry.get("item", {}).get("published_date") == report_date))
+            if key not in current_urls and (entry.get("status") in {"pending_date", "pending_detail", "verified_not_selected"})
             and entry.get("first_seen", "") >= (date.fromisoformat(report_date)-timedelta(days=30)).isoformat()]
 
 
@@ -424,11 +425,19 @@ def _record_pending(entries: dict, items: list[dict], selected_ids: set[str], re
         prior = entries.get(key)
         published = _parse_date(item.get("published_date") or item.get("published_at"))
         # Only unverified relevant public candidates and previously queued records.
-        if not prior and (_relevance_score(item)[0] < 6 or (published and published != report_date)):
+        parliament = is_parliament_news(_url(item))
+        detail_verified = (item.get("source") or {}).get("parliament_detail_status") == "verified"
+        if not prior and (_relevance_score(item)[0] < 6 or
+                          (published and published != report_date and not parliament)):
             continue
-        if prior and prior.get("status") == "published":
+        # Historical candidates are review records, not current news. Do not
+        # keep the whole historical feed indefinitely.
+        if not prior and published and published < (date.fromisoformat(report_date)-timedelta(days=30)).isoformat():
+            continue
+        if prior and prior.get("status") in {"published", "recovered_historical"}:
             continue
         status = ("published" if _key(item) in selected_ids else
+                  "pending_detail" if parliament and not detail_verified else
                   "pending_date" if not published else
                   "recovered_historical" if published < report_date else
                   "verified_not_selected")
@@ -454,6 +463,29 @@ def main() -> int:
 
     pools = [original_news, original_candidates, original_pool]
     all_items = _dedupe([item for pool in pools for item in pool if isinstance(item, dict)])
+
+    # Retry an incomplete linked parliamentary article even when its RSS date
+    # was known. Copy only the structured, source-backed timetable and date
+    # into the public-safe event view, never the SDA article body.
+    for item in all_items:
+        key = _pending_key(item)
+        if not is_parliament_news(_url(item)) or pending.get(key, {}).get("status") != "pending_detail":
+            continue
+        if (item.get("source") or {}).get("parliament_detail_status") == "verified":
+            continue
+        detail = fetch_parliament_news(_url(item), _request)
+        if not detail:
+            continue
+        item["published_at"] = detail["published_at"]
+        item["published_date"] = _parse_date(detail["published_at"])
+        for src in [item.get("source"), *(item.get("sources") or [])]:
+            if isinstance(src, dict) and canonical_url(str(src.get("url") or "")) == key:
+                src["parliament_detail_status"] = "verified"
+                src["parliament_timeline"] = detail["parliament_timeline"]
+                src["published_at"] = detail["published_at"]
+        timing = timeline_summary(detail["parliament_timeline"])
+        if timing:
+            item["summary"] = timing
 
     # Structured RSS/API dates, added by enrich_structured_dates.py, always win.
     # Only items without any usable structured date fall back to article-page metadata.
@@ -527,6 +559,10 @@ def main() -> int:
         "fresh_pool_count": len(fresh_pool),
         "public_news_count": len(public_today),
         "filtered_candidates": len(original_candidates) - len(fresh_candidates),
+        # Review counts, not confirmed missed publications: historical entries
+        # never enter the public current-news list.
+        "historical_review_count": sum(e.get("status") == "recovered_historical" for e in pending.values()),
+        "pending_parliament_detail_count": sum(e.get("status") == "pending_detail" for e in pending.values()),
     }
     report["quality_policy"] = {
         "max_items": 10,
@@ -548,4 +584,5 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 

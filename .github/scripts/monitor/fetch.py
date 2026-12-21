@@ -562,6 +562,9 @@ def fetch_source(source: dict[str, Any], max_findings: int = 30) -> dict[str, An
         if method == "gmail_feed" and result.get("diagnostics", {}).get("feed_stale"):
             result["status"] = "stale_feed"
             result["error"] = "Gmail feed is stale; last successful collector run exceeds threshold"
+        if source.get("id") == "ch-parlament" and result.get("diagnostics", {}).get("detail_unavailable"):
+            result["status"] = "incomplete"
+            result["error"] = "Parliament RSS fetched, but not all linked news details could be verified"
         if status != 200:
             result["status"] = "unreachable"
         return result
@@ -650,4 +653,5 @@ def retry_failed_priority_sources(
         }
         combined.append(final)
     return combined
+
 

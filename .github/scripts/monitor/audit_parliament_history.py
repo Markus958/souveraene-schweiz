@@ -74,21 +74,24 @@ def main():
     # Independent current source inventory; disclose if the server's RSS window
     # does not actually span the requested period.
     oldest = None
+    feed_urls = set()
     try:
         source = next(s for s in SOURCE_REGISTRY if s["id"] == "ch-parlament")
         src = dict(source, url=source["url"].replace("rowlimit=200", "rowlimit=500"))
         feed, _, status = _fetch_rss_findings(src, 500)
-        if status != 200:
-            raise ValueError(f"RSS HTTP {status}")
-        oldest = min((f["published_at"][:10] for f in feed if f.get("published_at")), default=None)
+        if status != 200 or not feed:
+            # Some SharePoint feeds reject a larger rowlimit or return an empty
+            # feed with HTTP 200. Retry the configured, known endpoint.
+            feed, _, status = _fetch_rss_findings(source, min(200, int(source.get("max_findings", 200))))
+        if status != 200 or not feed:
+            raise ValueError(f"RSS HTTP {status}; no articles returned")
         for f in feed:
             url = canonical_url(f.get("url", ""))
-            if is_parliament_news(url) and (f.get("published_at") or "9999")[:10] >= args.since:
+            if is_parliament_news(url):
+                feed_urls.add(url)
                 rows.setdefault(url, {"title": f["title"], "url": url, "finding": f, "observations": []})
     except Exception as exc:
         errors.append({"error": "independent_feed: "+str(exc)[:200]})
-    if not oldest or oldest > args.since:
-        errors.append({"error": "independent_feed_does_not_cover_entire_period", "oldest": oldest})
     def verify(row):
         f = row.pop("finding")
         detail = fetch_parliament_news(row["url"], _request)
@@ -98,11 +101,21 @@ def main():
                        rescored_relevance=score_finding(f, [])[0], detail_status="verified")
         else:
             row.update(published_at=f.get("published_at"), detail_status="unavailable")
-        row["delivered"] = row["url"] in delivered or any(o.get("selected") is True for o in row["observations"])
+        # A pre-filter selection trace does not prove that an item appeared
+        # in the public monitor. Keep the two signals separate.
+        row["delivered"] = row["url"] in delivered
+        row["selected_in_trace"] = any(o.get("selected") is True for o in row["observations"])
         row["captured"] = bool(row["observations"])
         return row
     with ThreadPoolExecutor(max_workers=8) as executor:
         findings = list(executor.map(verify, rows.values()))
+    feed_dates = [r["published_at"][:10] for r in findings
+                  if r["url"] in feed_urls and r.get("detail_status") == "verified" and r.get("published_at")]
+    oldest = min(feed_dates, default=None)
+    if not oldest or oldest > args.since:
+        errors.append({"error": "independent_feed_does_not_cover_entire_period", "oldest": oldest})
+    if any(r["url"] in feed_urls and r.get("detail_status") != "verified" for r in findings):
+        errors.append({"error": "independent_feed_contains_unverified_details"})
     findings = [r for r in findings if (r.get("published_at") or "9999")[:10] >= args.since]
     result = {"since": args.since, "artifacts_processed": processed, "independent_feed_oldest": oldest,
               "errors": errors, "findings": findings, "total": len(findings),
@@ -116,3 +129,4 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
