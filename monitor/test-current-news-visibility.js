@@ -67,4 +67,9 @@ for (const date of ['2026-11-08', '2026-11-09', '2026-11-10']) {
   assert.equal(visible(value, news), true, `${date} must remain visible under the news filter`);
 }
 
+const delayed = {...report(), news_catchup:[item({headline:'Nachgeholte Asylstatistik', published_date:'2026-12-18'})]};
+assert.equal(visible(delayed, {...news, term:'asylstatistik', status:'Nachtrag'}), true);
+assert.equal(visible(delayed, {...news, term:'nicht vorhanden'}), false);
+assert.equal(visible(delayed, {...news, status:'Neu'}), false);
+assert.equal(filterDay(delayed, news).news.length, 0);
 console.log('Current-news visibility regression tests passed.');

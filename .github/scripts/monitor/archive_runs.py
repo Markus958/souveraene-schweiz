@@ -425,6 +425,39 @@ def _select_new_risks(current_pool: list[dict[str, Any]], baseline: dict[str, An
     return selected
 
 
+def _filter_authority_catchup(current: dict[str, Any]) -> None:
+    """Show a verified missed notice once per report day, not as today's news."""
+    today = str(current.get("date") or "")
+    earlier_ids = set()
+    current_ids = set()
+    for item in current.get("news_candidates", []) or []:
+        if isinstance(item, dict):
+            current_ids.update(_news_ids(item))
+    paths = list(RUNS_DIR.glob("*/*.json")) if RUNS_DIR.is_dir() else []
+    paths.extend(REPORT_DIR.glob("????-??-??.json"))
+    for path in paths:
+        report = _load_json(path)
+        if not report or _generated_at(report) >= _generated_at(current):
+            continue
+        # A previously displayed current candidate counts as seen even if the
+        # strict delta suppressed it. Keep same-day catchups for later viewers.
+        for item in [*(report.get("news") or []), *(report.get("news_candidates") or [])]:
+            if isinstance(item, dict) and item.get("quality_qualified") is not False:
+                earlier_ids.update(_news_ids(item))
+        if str(report.get("date") or "") < today:
+            for item in report.get("news_catchup", []) or []:
+                if isinstance(item, dict):
+                    earlier_ids.update(_news_ids(item))
+    result = []
+    for item in current.get("news_catchup", []) or []:
+        ids = _news_ids(item)
+        if not ids or ids & (earlier_ids | current_ids):
+            continue
+        result.append(item)
+        current_ids.update(ids)
+    current["news_catchup"] = result
+
+
 def _apply_delta(current: dict[str, Any], baseline: dict[str, Any] | None) -> dict[str, Any]:
     full_procedures = [item for item in current.get("procedures", []) or [] if isinstance(item, dict)]
     full_risks = [item for item in current.get("risks", []) or [] if isinstance(item, dict)]
@@ -436,6 +469,8 @@ def _apply_delta(current: dict[str, Any], baseline: dict[str, Any] | None) -> di
     # the unchanged 'news' delta, which must only describe genuinely new or
     # materially updated articles.
     _annotate_first_qualification(current, baseline)
+    if "news_catchup" in current:
+        _filter_authority_catchup(current)
     current["procedures"] = _select_new_procedures(full_procedures, baseline)
     current["risks"] = _select_new_risks(full_risks, baseline)
     current["schema_version"] = max(8, int(current.get("schema_version") or 0))

@@ -184,7 +184,7 @@ class ExistingMonitorViewTests(unittest.TestCase):
         html = (ROOT / "monitor/index.html").read_text(encoding="utf-8")
         workflow = (ROOT / ".github/workflows/test-gmail-newsletter.yml").read_text(encoding="utf-8")
         for name in ("monitor.js", "accordion.js"):
-            self.assertIn(f'{name}?v=20261109-pr34', html)
+            self.assertIn(f'{name}?v=20261221-nm04', html)
             self.assertIn(f"node --check monitor/{name}", workflow)
             self.assertIn(f"'monitor/{name}'", workflow)
 
