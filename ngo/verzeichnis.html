@@ -56,7 +56,22 @@
 #profil .edges h4{font-weight:700;margin:.2rem 0 .4rem}
 #profil .relationship-role{padding:.2rem 0 .1rem}
 #profil .relationship-role+.relationship-role{border-top:1px solid var(--linie)}
-#c2.person-focus #c2Kpi,#c2.person-focus #c2Filter,#c2.person-focus #c2FilterKnopf,#c2.person-focus .c2-raster,#c2.person-focus .ck-einstiege,#c2.person-focus .c2-transparenz,#c2.person-focus #c2Lage{display:none!important}
+#c2.profile-focus #c2Kpi,#c2.profile-focus #c2KennzahlenMeta,#c2.profile-focus #c2Filter,#c2.profile-focus .c2-raster,#c2.profile-focus .ck-einstiege,#c2.profile-focus .c2-transparenz{display:none!important}
+#c2 .c2-neue-reihenfolge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+#c2 .c2-neue-reihenfolge>.c2-karte:nth-child(n+5){grid-column:1/-1}
+@media(max-width:700px){#c2 .c2-neue-reihenfolge{grid-template-columns:minmax(0,1fr)}}
+#c2 .c2-suchkarte{margin:1rem 0;position:relative}
+#c2 .c2-suchkarte .c2-suchfeld{width:min(100%,40rem);margin:.65rem 0}
+#c2 .c2-suchkarte .c2-suchfeld input{display:block;width:100%}
+#c2 .c2-suchkarte .c2-treffer{position:static;width:100%;max-height:none;margin:.65rem 0 0;box-shadow:none}
+#c2 .c2-suchaktionen{margin-top:.8rem}
+#c2 #c2Suchen{background:#1a3f6e;color:#fff}
+#c2 .c2-tm-feld[role=button]{cursor:pointer}
+#c2 .c2-tm-feld[role=button]:focus rect{stroke:#1a3f6e;stroke-width:3}
+#c2 .c2-cluster-panel{margin:.75rem 0;padding:.75rem;border:1px solid var(--linie);border-radius:6px}
+#c2 .c2-cluster-panel ul{padding-left:1.25rem;columns:2;column-width:18rem}
+#c2 .c2-cluster-panel li{break-inside:avoid;margin:.2rem 0}
+#c2 .c2-cluster-panel a{text-decoration:underline;color:var(--blau)}
 #profil .network-expand{margin:.5rem 0 .9rem}
 #profil .graph-stage{position:relative;text-align:center}#profil .graph-stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#profil .graph-stage line{stroke:#8096a7;stroke-width:1.4}#profil .graph-stage .relationship-root{position:relative}#profil .graph-nodes{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.65rem;border:0 !important;padding:0 !important;margin:1.5rem 0 .55rem !important}
 #profil .graph-nodes li{margin:0;text-align:left;border:1px solid #8096a7;}
@@ -152,29 +167,21 @@
     <div id="c2Fehler" role="status" hidden></div>
 
 
-    <div class="c2-kopf">
-      <div class="c2-kopf-text">
-        <h2 class="sr-only">Überblick</h2>
-        <p class="c2-kopf-meta" id="c2Version"></p>
-        <p class="c2-kopf-meta" id="c2Lage"></p>
-      </div>
-      <div class="c2-kopf-werkzeuge">
-        <div class="c2-suchfeld">
-          <label class="sr-only" for="c2Suche">Organisation oder Person suchen</label>
-          <input type="search" id="c2Suche" autocomplete="off"
-                 placeholder="Organisation oder Person suchen &hellip;" />
-          <div class="c2-treffer" id="c2Treffer" hidden></div>
-        </div>
-        <button type="button" class="c2-knopf" id="c2FilterKnopf"
-                aria-expanded="true" aria-controls="c2Filter">Filter</button>
-      </div>
-    </div>
-
-    <p id="status" role="status" hidden></p><article id="profil" hidden></article>
-    <!-- Kennzahlen. Vier davon setzen einen Filter, die fünfte ist eine
-         abgeleitete Grösse ohne eigenen Filter und deshalb kein Knopf. -->
+    <h2 class="sr-only">Kennzahlen zum NGO-Verzeichnis</h2>
     <div class="c2-kpi" id="c2Kpi"></div>
-
+    <div id="c2KennzahlenMeta" class="c2-kopf-meta">
+      <p id="c2Lage" aria-live="polite"></p>
+      <p id="c2Version"></p>
+      <div class="c2-chips" id="c2Chips"></div>
+    </div>
+    <form id="c2SuchForm" class="c2-karte c2-suchkarte">
+      <h2>Suche und Filter</h2>
+      <div class="c2-suchfeld">
+        <label for="c2Suche">Organisation oder Person suchen</label>
+        <input type="search" id="c2Suche" autocomplete="off" maxlength="60"
+               placeholder="Name oder Abkürzung …" />
+        <p class="c2-fuss">Der Name öffnet ein Profil. Die Filter bestimmen die Auswertungen darunter.</p>
+      </div>
     <div class="c2-filter" id="c2Filter">
       <div class="c2-filter-zeile">
         <label class="c2-feld"><span>Kategorie</span>
@@ -204,66 +211,17 @@
         <label class="c2-schalter"><input type="checkbox" id="c2Bruecken" />
           <span>nur Brückenpersonen</span></label>
       </div>
-      <div class="c2-chips" id="c2Chips"></div>
     </div>
-
-    <div class="c2-raster">
-
-      <div class="c2-spalte">
-        <section class="c2-karte">
-          <div class="c2-karte-kopf">
-            <h2>Verteilung nach Kategorie
-              <button type="button" class="ngo-info" data-c2-hinweis="kategorie"
-                      aria-label="Erläuterung zur Kategorie">i</button></h2>
-            <span class="c2-karte-zahl" id="c2KategorieZahl"></span>
-          </div>
-          <ol class="c2-balken" id="c2KategorieBalken"></ol>
-          <p class="c2-fuss" id="c2KategorieFuss"></p>
-        </section>
-
-        <section class="c2-karte">
-          <div class="c2-karte-kopf">
-            <h2>Verteilung nach Art der Beziehung</h2>
-            <span class="c2-karte-zahl" id="c2KlassenZahl"></span>
-          </div>
-          <ol class="c2-balken" id="c2KlassenBalken"></ol>
-          <p class="c2-fuss">N1 Organ- oder Leitungsfunktion, N2 Gremium oder Mitgliedschaft,
-            N3 Allianz oder Dachverband, N4 weitere erfasste Beziehung. Das Kernnetz
-            umfasst N1 bis N3.</p>
-        </section>
-
-        <section class="c2-karte">
-          <div class="c2-karte-kopf">
-            <h2>Parteiangaben erfasster Personen
-              <button type="button" class="ngo-info" data-c2-hinweis="partei"
-                      aria-label="Erläuterung zu den Parteiangaben">i</button></h2>
-            <span class="c2-karte-zahl" id="c2ParteiZahl"></span>
-          </div>
-          <ol class="c2-balken" id="c2ParteiBalken"></ol>
-          <p class="c2-fuss">Der Balken zählt Personen, nicht Organisationen.</p>
-        </section>
+      <div class="c2-knopfzeile c2-suchaktionen">
+        <button type="submit" class="c2-knopf" id="c2Suchen" disabled>Suchen</button>
+        <button type="button" class="c2-knopf" id="c2Reset" disabled>Zurücksetzen</button>
       </div>
+      <div class="c2-treffer" id="c2Treffer" aria-live="polite" hidden></div>
+    </form>
+    <p id="status" role="status" hidden></p><article id="profil" hidden></article>
 
-      <div class="c2-spalte">
-        <section class="c2-karte">
-          <div class="c2-karte-kopf">
-            <h2>Die grössten Cluster
-              <button type="button" class="ngo-info" data-c2-hinweis="cluster"
-                      aria-label="Was ist ein Cluster?">i</button></h2>
-            <span class="c2-karte-zahl" id="c2ClusterZahl"></span>
-          </div>
-          <svg id="c2Treemap" class="c2-treemap" viewBox="0 0 640 330" role="img"
-               aria-label="Die grössten Cluster, Fläche nach Zahl der Organisationen"></svg>
-          <p class="c2-fuss" id="c2ClusterFuss"></p>
-          <div class="c2-knopfzeile">
-            <a class="c2-knopf" id="c2ClusterOeffnen" href="#c2ClusterListe">Cluster öffnen</a>
-            <button type="button" class="c2-knopf" id="c2AlleCluster"
-                    aria-expanded="false" aria-controls="c2ClusterListe">Clusterliste anzeigen</button>
-          </div>
-          <ol class="c2-balken" id="c2ClusterListe" tabindex="-1" hidden></ol>
-        </section>
-
-        <section class="c2-karte">
+    <div class="c2-raster c2-neue-reihenfolge">
+      <section class="c2-karte">
           <div class="c2-karte-kopf">
             <h2 id="c2PersonenTitel">Personen mit den meisten Organisationen</h2>
             <span class="c2-karte-zahl" id="c2PersonenZahl"></span>
@@ -275,7 +233,7 @@
           </div>
         </section>
 
-        <section class="c2-karte">
+      <section class="c2-karte">
           <div class="c2-karte-kopf">
             <h2>Organisationen mit den meisten erfassten Personen</h2>
             <span class="c2-karte-zahl" id="c2OrgZahl"></span>
@@ -285,8 +243,63 @@
             <a class="c2-knopf" id="c2OrgLink" href="#c2Suche">Organisation suchen</a>
           </div>
         </section>
-      </div>
 
+      <section class="c2-karte">
+          <div class="c2-karte-kopf">
+            <h2>Parteiangaben erfasster Personen
+              <button type="button" class="ngo-info" data-c2-hinweis="partei"
+                      aria-label="Erläuterung zu den Parteiangaben">i</button></h2>
+            <span class="c2-karte-zahl" id="c2ParteiZahl"></span>
+          </div>
+          <ol class="c2-balken" id="c2ParteiBalken"></ol>
+          <p class="c2-fuss">Der Balken zählt Personen, nicht Organisationen.</p>
+        </section>
+
+      <section class="c2-karte">
+          <div class="c2-karte-kopf">
+            <h2>Verteilung nach Kategorie
+              <button type="button" class="ngo-info" data-c2-hinweis="kategorie"
+                      aria-label="Erläuterung zur Kategorie">i</button></h2>
+            <span class="c2-karte-zahl" id="c2KategorieZahl"></span>
+          </div>
+          <ol class="c2-balken" id="c2KategorieBalken"></ol>
+          <p class="c2-fuss" id="c2KategorieFuss"></p>
+        </section>
+
+      <section class="c2-karte">
+          <div class="c2-karte-kopf">
+            <h2>Die grössten Cluster
+              <button type="button" class="ngo-info" data-c2-hinweis="cluster"
+                      aria-label="Was ist ein Cluster?">i</button></h2>
+            <span class="c2-karte-zahl" id="c2ClusterZahl"></span>
+          </div>
+          <svg id="c2Treemap" class="c2-treemap" viewBox="0 0 640 330" role="group"
+               aria-label="Die grössten Cluster, Fläche nach Zahl der Organisationen"></svg>
+          <p class="c2-fuss" id="c2ClusterFuss"></p>
+          <div class="c2-knopfzeile">
+            
+            <button type="button" class="c2-knopf" id="c2AlleCluster"
+                    aria-expanded="false" aria-controls="c2ClusterListe">Clusterliste anzeigen</button>
+          </div>
+          <ol class="c2-balken" id="c2ClusterListe" tabindex="-1" hidden></ol>
+          <div id="c2ClusterMitglieder" class="c2-cluster-panel" hidden>
+            <h3 id="c2ClusterTitel" tabindex="-1"></h3>
+            <p id="c2ClusterStand" class="c2-fuss" aria-live="polite"></p>
+            <ul id="c2ClusterOrganisationen"></ul>
+            <button type="button" class="c2-knopf" id="c2ClusterSchliessen">Mitgliederliste schliessen</button>
+          </div>
+        </section>
+
+      <section class="c2-karte">
+          <div class="c2-karte-kopf">
+            <h2>Verteilung nach Art der Beziehung</h2>
+            <span class="c2-karte-zahl" id="c2KlassenZahl"></span>
+          </div>
+          <ol class="c2-balken" id="c2KlassenBalken"></ol>
+          <p class="c2-fuss">N1 Organ- oder Leitungsfunktion, N2 Gremium oder Mitgliedschaft,
+            N3 Allianz oder Dachverband, N4 weitere erfasste Beziehung. Das Kernnetz
+            umfasst N1 bis N3.</p>
+        </section>
     </div>
 
     <p class="ck-einstiege"><a href="#c2Suche">Organisation oder Person suchen</a>. Öffne einen Treffer für seine Netzwerkgrafik und die belegten Beziehungen.</p>
@@ -628,7 +641,7 @@ function network(d,name,rootRef){
 async function openProfile(kind,ref,change){
  if(!validRef(ref)||!['organisation','person'].includes(kind))return;
  if(change&&!profile.contains(document.activeElement))opener=document.activeElement;
- $('#c2').classList.remove('person-focus');
+ $('#c2').classList.add('profile-focus');
  const c=begin();status.textContent='Profil wird geladen …';profile.hidden=true;status.hidden=false;
  try {const d=await getRelationship(ref,kind,c);if(c!==active)return;
  const p=d[kind], h=e('h2',p.name);h.tabIndex=-1;
@@ -645,10 +658,9 @@ async function openProfile(kind,ref,change){
    klimaPanel.hidden=false; profile.append(klimaPanel);
   }
  }
- $('#c2').classList.toggle('person-focus',kind==='person');
  profile.hidden=false;status.textContent='Profil geöffnet.';
  if(change)history.pushState(null,'','#'+kind+':'+ref); h.focus({preventScroll:true});profile.scrollIntoView({block:'start'});
- }catch(x){error(x,c);}
+ }catch(x){if(c===active)$('#c2').classList.remove('profile-focus');error(x,c);}
 }
 
 window.NgoSearchPublic=(kind,q,unused,signal)=>{
@@ -662,11 +674,9 @@ $('#c2').addEventListener('click',ev=>{
  const m=a.hash.match(/^#(organisation|person):(r1_[a-f0-9]{64})$/);
  if(m){ev.preventDefault();openProfile(m[1],m[2],true);}
 });
-const cl=$('#c2ClusterOeffnen');
-cl.addEventListener('click',ev=>{ev.preventDefault(); const list=$('#c2ClusterListe');if(list.hidden)$('#c2AlleCluster').click();list.focus();list.scrollIntoView({block:'nearest'});});
 const profileHash=/^#(organisation|person):(r1_[a-f0-9]{64})$/;
 function closeProfile(restoreFocus){
- $('#c2').classList.remove('person-focus');
+ $('#c2').classList.remove('profile-focus');
  if(active){active.abort();active=null;}
  if(profile.contains(klimaPanel)){klimaPanel.hidden=true;klimaPanel.open=false;document.body.append(klimaPanel);}
  profile.replaceChildren();profile.hidden=true;status.hidden=true;status.textContent='';
@@ -676,6 +686,10 @@ function closeProfile(restoreFocus){
   target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});opener=null;
  }
 }
+window.NgoClosePublicProfile=()=>{
+ if(profileHash.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search);
+ closeProfile(false);opener=null;
+};
 function fromHash(){
  const m=location.hash.match(profileHash);
  if(m)openProfile(m[1],m[2],false);else closeProfile(false);
@@ -699,7 +713,7 @@ fromHash();
   var zuPersonen = false;
   var filterTimer;
   var suchTimer;
-  var suchLaufend;
+  var suchLaufend, clusterLaufend, clusterAusloeser, entwurfAktualisieren, entwurfOffen=false;
   var KLASSEN = ['N1', 'N2', 'N3', 'N4'];
   var KERN = ['N1', 'N2', 'N3'];
   var KLASSENTEXT = {
@@ -728,9 +742,10 @@ fromHash();
   function fehler(text) {
     var el = id('c2Fehler'); el.hidden = false; el.className = 'nv-fehler'; el.textContent = text;
   }
-  function aktiveKlassen() {
+  function aktiveKlassen(f) {
+    f=f||zustand;
     return KLASSEN.filter(function (k) {
-      return zustand.klassen[k] && (!zustand.kernnetz || KERN.indexOf(k) !== -1);
+      return f.klassen[k] && (!f.kernnetz || KERN.indexOf(k) !== -1);
     });
   }
   function filterAktiv() {
@@ -870,7 +885,33 @@ fromHash();
     return /^Netzwerkcluster\s+\d+\b/i.test(label) ? label.replace(/^Netzwerkcluster/i,'Cluster') :
       /^Cluster\s+\d+\b/i.test(label) ? label : base+' – '+label;
   }
+  function clusterSchliessen(fokus) {
+    if(clusterLaufend){clusterLaufend.abort();clusterLaufend=null;}
+    id('c2ClusterMitglieder').hidden=true;id('c2ClusterOrganisationen').replaceChildren();
+    if(fokus&&clusterAusloeser?.isConnected)clusterAusloeser.focus();
+    clusterAusloeser=null;
+  }
+  async function clusterOeffnen(e,ausloeser) {
+    if(!Number.isInteger(e.cluster)||e.cluster<1)return;
+    clusterSchliessen(false);clusterAusloeser=ausloeser;
+    var ctr=new AbortController();clusterLaufend=ctr;
+    var titel=id('c2ClusterTitel'), stand=id('c2ClusterStand'), liste=id('c2ClusterOrganisationen');
+    titel.textContent=e.name;stand.textContent='Mitgliederliste wird geladen …';
+    id('c2ClusterMitglieder').hidden=false;titel.focus();
+    try{
+      var antwort=await api.cockpit({cluster:e.cluster},ctr.signal);
+      if(clusterLaufend!==ctr)return;
+      var mitglieder=antwort.cluster_mitglieder;
+      if(!Array.isArray(mitglieder))throw new Error('Mitgliederliste fehlt');
+      for(var row of mitglieder){
+        var li=knoten('li'), link=knoten('a',null,row.name);
+        link.href=referenzLink(row.ref,'organisation');li.appendChild(link);liste.appendChild(li);
+      }
+      stand.textContent=zahl(mitglieder.length)+' Organisationen im Cluster insgesamt.';
+    }catch(error){if(clusterLaufend===ctr)stand.textContent='Mitgliederliste gerade nicht verfügbar. Bitte Cluster erneut auswählen.';}
+  }
   function zeichneTreemap(d) {
+    clusterSchliessen(false);
     var svg = id('c2Treemap'), NS = 'http://www.w3.org/2000/svg'; svg.textContent = '';
     var alle = d.cluster.map(function (c) { return { cluster: c.id, name: clusterName(c), wert: c.groesse_gefiltert }; });
     var isolate = alle.filter(function (e) { return Number(e.cluster) === 0; }).reduce(function (n, e) { return n + e.wert; }, 0);
@@ -881,6 +922,9 @@ fromHash();
     kacheln.forEach(function (k) {
       var a = document.createElementNS(NS, 'g');
       a.setAttribute('class', 'c2-tm-feld');
+      a.setAttribute('role','button');a.setAttribute('tabindex','0');a.setAttribute('aria-label',k.daten.name+' öffnen');
+      a.addEventListener('click',function(){clusterOeffnen(k.daten,a);});
+      a.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();clusterOeffnen(k.daten,a);}});
       var rect = document.createElementNS(NS, 'rect');
       rect.setAttribute('x', k.x.toFixed(1)); rect.setAttribute('y', k.y.toFixed(1));
       rect.setAttribute('width', Math.max(0, k.breite).toFixed(1)); rect.setAttribute('height', Math.max(0, k.hoehe).toFixed(1));
@@ -899,7 +943,7 @@ fromHash();
     if (isolate) teile.push(zahl(isolate) + ' Organisationen haben keine belegte Projektion und gehören keinem Cluster an — eine Abdeckungslücke der Erhebung, kein Nachweis fehlender Vernetzung.');
     teile.push('Cluster bilden Gruppen anhand der erfassten Beziehungen.');
     id('c2ClusterFuss').textContent = teile.join(' ');
-    balkenListe(id('c2ClusterListe'), alle.map(function (e) { return { name: e.name, wert: e.wert }; }), '');
+    balkenListe(id('c2ClusterListe'), echte, '', function(e){clusterOeffnen(e,document.activeElement);});
   }
 
   function referenzLink(ref, typ) { return /^r1_[a-f0-9]{64}$/.test(ref) ? '#' + typ + ':' + ref : '#c2Suche'; }
@@ -931,20 +975,21 @@ fromHash();
     if (KLASSEN.some(function (k) { return !zustand.klassen[k]; })) chips.push(['Beziehungsart', aktiveKlassen().join(', ') || 'keine', function () { KLASSEN.forEach(function (k) { zustand.klassen[k] = true; }); }]);
     if (!chips.length) { ziel.appendChild(knoten('span', 'c2-chips-leer', 'Kein Filter gesetzt — gezeigt wird der ganze Bestand.')); return; }
     chips.forEach(function (c) { var b = knoten('button', 'c2-chip'); b.type = 'button'; b.title = c[0] + ' ' + c[1] + ' entfernen'; b.appendChild(knoten('b', null, c[0] + ': ')); b.appendChild(document.createTextNode(c[1])); b.appendChild(knoten('span', 'c2-chip-weg', '×')); b.onclick = function () { c[2](); laden(); }; ziel.appendChild(b); });
-    var reset = knoten('button', 'c2-zuruecksetzen', 'alle zurücksetzen'); reset.type = 'button'; reset.onclick = zuruecksetzen; ziel.appendChild(reset);
   }
 
-  function synchronisieren() {
-    id('c2Kategorie').value = zustand.kategorie; id('c2Partei').value = zustand.partei; id('c2Kanton').value = zustand.kanton; id('c2ClusterMin').value = String(zustand.clusterMin);
-    id('c2Kernnetz').checked = zustand.kernnetz; id('c2Bruecken').checked = zustand.bruecken;
-    Array.from(document.querySelectorAll('#c2Klassen button')).forEach(function (b) { var k = b.getAttribute('data-klasse'); b.setAttribute('aria-pressed', String(zustand.klassen[k] && (!zustand.kernnetz || k !== 'N4'))); b.disabled = zustand.kernnetz && k === 'N4'; });
+  function synchronisieren(f) {
+    f=f||zustand;
+    id('c2Kategorie').value = f.kategorie; id('c2Partei').value = f.partei; id('c2Kanton').value = f.kanton; id('c2ClusterMin').value = String(f.clusterMin);
+    id('c2Kernnetz').checked = f.kernnetz; id('c2Bruecken').checked = f.bruecken;
+    Array.from(document.querySelectorAll('#c2Klassen button')).forEach(function (b) { var k = b.getAttribute('data-klasse'); b.setAttribute('aria-pressed', String(f.klassen[k] && (!f.kernnetz || k !== 'N4'))); b.disabled = f.kernnetz && k === 'N4'; });
   }
   function zeichnen(d) {
-    aktuell = d; zeichneKennzahlen(d); zeichneVerteilungen(d); zeichneTreemap(d); zeichneRanglisten(d); zeichneChips(); synchronisieren();
+    aktuell = d; zeichneKennzahlen(d); zeichneVerteilungen(d); zeichneTreemap(d); zeichneRanglisten(d); zeichneChips(); if(!entwurfOffen){synchronisieren();if(entwurfAktualisieren)entwurfAktualisieren();}
     var k = d.kennzahlen, b = basisDaten.kennzahlen;
     id('c2Lage').textContent = filterAktiv() ? 'Gefilterter Ausschnitt: ' + zahl(k.organisationen) + ' von ' + zahl(b.organisationen) + ' Organisationen, ' + zahl(k.beziehungen) + ' von ' + zahl(b.beziehungen) + ' Beziehungen.' : 'Ganzer Bestand. Kennzahl oder Balken anklicken filtert die Seite.';
   }
   function laden() {
+    entwurfOffen=false;
     clearTimeout(filterTimer); if(laufend)laufend.abort(); var nr=++seriennummer;
     filterTimer = setTimeout(function () {
       laufend = new AbortController();
@@ -953,7 +998,7 @@ fromHash();
       } }).catch(function (e) { if (nr === seriennummer && e.name !== 'AbortError') fehler(e.status===429?'Abruflimit erreicht. Bitte später erneut versuchen.':'Die Cockpit-Daten sind gerade nicht verfügbar.'); });
     }, 180);
   }
-  function zuruecksetzen() { zustand = { kategorie: '', partei: '', kanton: '', clusterMin: 0, klassen: { N1: true, N2: true, N3: true, N4: true }, kernnetz: false, bruecken: false, mitPersonen: false }; zuPersonen=false; synchronisieren(); laden(); }
+  function zuruecksetzen() { id('c2Suche').value='';nameVerworfen(); zustand = { kategorie: '', partei: '', kanton: '', clusterMin: 0, klassen: { N1: true, N2: true, N3: true, N4: true }, kernnetz: false, bruecken: false, mitPersonen: false }; zuPersonen=false; synchronisieren(); laden(); }
 
   function fuelleAuswahl() {
     var z = optionen.zaehler || {};
@@ -987,12 +1032,20 @@ fromHash();
     return q.normalize('NFKC').toUpperCase() === 'HEKS' ? 'Hilfswerk der Evangelisch-reformierten Kirche Schweiz' : q;
   }
   function sucheErlaubt(q) { return q.length <= 60 && (q.length >= 3 || /^(?:SP|PS)$/i.test(q.normalize('NFKC'))); }
+  function nameVerworfen() {
+    clearTimeout(suchTimer);
+    if(suchLaufend){suchLaufend.abort();suchLaufend=null;}
+    id('c2Treffer').replaceChildren();id('c2Treffer').hidden=true;
+    window.NgoClosePublicProfile();
+    var u=new URL(location.href);
+    if(u.searchParams.has('suche')){u.searchParams.delete('suche');history.replaceState(history.state,'',u);}
+  }
   function suche() {
     var q = id('c2Suche').value.trim(), ziel = id('c2Treffer');
     clearTimeout(suchTimer);
     if (suchLaufend) suchLaufend.abort();
     ziel.textContent = '';
-    if (!sucheErlaubt(q)) { ziel.hidden = true; return; }
+    if (!sucheErlaubt(q)) { ziel.hidden = !q; if(q)ziel.appendChild(knoten('p','c2-treffer-leer','Bitte mindestens drei Zeichen eingeben.')); return; }
     ziel.hidden = false;
     ziel.appendChild(knoten('p', 'c2-treffer-leer', 'Suche läuft …'));
     suchTimer = setTimeout(function () {
@@ -1034,15 +1087,11 @@ fromHash();
 
   function verdrahteSuche() {
     var field = id('c2Suche'), ziel = id('c2Treffer');
-    field.oninput = suche;
-    field.onfocus = function () { if (ziel.hidden) suche(); };
+    field.oninput = nameVerworfen;
     field.onkeydown = function (event) {
-      if (event.key === 'Escape') { clearTimeout(suchTimer); if (suchLaufend) suchLaufend.abort(); ziel.hidden = true; }
-      if (event.key === 'ArrowDown' || event.key === 'Enter') {
-        var buttons = ziel.querySelectorAll('button');
-        if (ziel.hidden || !buttons.length) return;
-        event.preventDefault();
-        if (event.key === 'Enter' && buttons.length === 1) buttons[0].click(); else buttons[0].focus();
+      if (event.key === 'Escape') { nameVerworfen(); }
+      if (event.key === 'ArrowDown' && !ziel.hidden) {
+        var b=ziel.querySelector('button');if(b){event.preventDefault();b.focus();}
       }
     };
     var query = new URLSearchParams(window.location.search).get('suche');
@@ -1052,24 +1101,33 @@ fromHash();
   }
 
   function verdrahte() {
-    [['c2Kategorie', 'kategorie'], ['c2Partei', 'partei'], ['c2Kanton', 'kanton']].forEach(function (x) { id(x[0]).onchange = function () { zustand[x[1]] = this.value; if(x[1]==='partei')zuPersonen=!!this.value; laden(); }; });
-    id('c2ClusterMin').onchange = function () { zustand.clusterMin = parseInt(this.value, 10) || 0; laden(); };
-    id('c2Kernnetz').onchange = function () { zustand.kernnetz = this.checked; laden(); }; id('c2Bruecken').onchange = function () { zustand.bruecken = this.checked; laden(); };
-    Array.from(document.querySelectorAll('#c2Klassen button')).forEach(function (b) {
-      var k=b.getAttribute('data-klasse'), hint=knoten('span','c2-klassen-tipp',KLASSENTEXT[k]); hint.id='c2Tipp'+k; hint.setAttribute('role','tooltip');
+    var entwurf;
+    function vorbereiten(){entwurf={...zustand,klassen:{...zustand.klassen}};}
+    vorbereiten();
+    [['c2Kategorie','kategorie'],['c2Partei','partei'],['c2Kanton','kanton'],['c2ClusterMin','clusterMin']].forEach(function(x){
+      id(x[0]).onchange=function(){entwurfOffen=true;entwurf[x[1]]=x[1]==='clusterMin'?Number(this.value):this.value;};
+    });
+    id('c2Kernnetz').onchange=function(){entwurfOffen=true;entwurf.kernnetz=this.checked;if(!aktiveKlassen(entwurf).length)KLASSEN.forEach(function(x){entwurf.klassen[x]=true;});synchronisieren(entwurf);};
+    id('c2Bruecken').onchange=function(){entwurfOffen=true;entwurf.bruecken=this.checked;};
+    Array.from(document.querySelectorAll('#c2Klassen button')).forEach(function(b){
+      var k=b.getAttribute('data-klasse'), hint=knoten('span','c2-klassen-tipp',KLASSENTEXT[k]);hint.id='c2Tipp'+k;hint.setAttribute('role','tooltip');
       b.setAttribute('aria-describedby',hint.id);b.after(hint);
-      b.onclick=function () {
-        var aktiv=aktiveKlassen();
-        if(aktiv.length===KLASSEN.length){
-          KLASSEN.forEach(function(x){zustand.klassen[x]=x===k;});
-        }else{
-          zustand.klassen[k]=!zustand.klassen[k];
-          if(!aktiveKlassen().length) KLASSEN.forEach(function(x){zustand.klassen[x]=true;});
-        }
-        synchronisieren(); laden();
+      b.onclick=function(){
+        entwurfOffen=true;
+        if(aktiveKlassen(entwurf).length===KLASSEN.length)KLASSEN.forEach(function(x){entwurf.klassen[x]=x===k;});
+        else{entwurf.klassen[k]=!entwurf.klassen[k];if(!aktiveKlassen(entwurf).length)KLASSEN.forEach(function(x){entwurf.klassen[x]=true;});}
+        synchronisieren(entwurf);
       };
     });
-    id('c2FilterKnopf').onclick = function () { var offen = id('c2Filter').hidden; id('c2Filter').hidden = !offen; this.setAttribute('aria-expanded', String(offen)); };
+    id('c2SuchForm').onsubmit=function(ev){
+      ev.preventDefault();window.NgoClosePublicProfile();
+      zustand={...entwurf,klassen:{...entwurf.klassen}};
+      zuPersonen=false;laden();suche();
+    };
+    id('c2Reset').onclick=function(){zuruecksetzen();id('c2Suche').focus();};
+    id('c2Suchen').disabled=false;id('c2Reset').disabled=false;
+    id('c2ClusterSchliessen').onclick=function(){clusterSchliessen(true);};
+    entwurfAktualisieren=vorbereiten;
     id('c2AlleCluster').onclick = function () { var offen = id('c2ClusterListe').hidden; id('c2ClusterListe').hidden = !offen; this.setAttribute('aria-expanded', String(offen)); this.textContent = offen ? 'Clusterliste ausblenden' : 'Clusterliste anzeigen'; };
   }
 
