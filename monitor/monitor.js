@@ -108,7 +108,8 @@ function filterDay(report, filters = currentFilters()) {
   });
 
   const candidates = filterNewsList(report.news_candidate_pool || [], filters);
-  return {news,procedures,risks,candidates};
+  const catchup = filterNewsList((report.news_catchup || []).map(item => ({...item, status:"Nachtrag"})), filters);
+  return {news,procedures,risks,candidates,catchup};
 }
 
 function newsItemKey(item) {
@@ -151,7 +152,7 @@ function earlierCurrentNews(report, newItems, maxTotal = 10, filters = currentFi
 }
 
 function dayHasVisibleItems(report, filtered, filters = currentFilters()) {
-  const visible = filtered.news.length + filtered.procedures.length + filtered.risks.length + filtered.candidates.length;
+  const visible = filtered.news.length + filtered.procedures.length + filtered.risks.length + filtered.candidates.length + (filtered.catchup || []).length;
   if (visible || filters.dossier === 'all') return true;
   return earlierCurrentNews(report, filtered.news, 10, filters).length > 0;
 }

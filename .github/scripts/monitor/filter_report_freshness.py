@@ -10,6 +10,7 @@ from datetime import datetime, date, timedelta
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
+from editorial_core import core_event
 from federal_notice import is_federal_notice, parse_federal_notice, fetch_federal_notice
 from fetch import _request
 from parliament_news import is_parliament_news, fetch_parliament_news, timeline_summary
@@ -303,6 +304,10 @@ def _relevance_score(item: dict[str, Any]) -> tuple[int, list[str]]:
         score = min(score, 3)
         reasons.append("no-swiss-core-anchor")
 
+    core, verified = core_event(item)
+    if core:
+        score = max(score, 9 if verified else 8)
+        reasons.append("strategy-v1.2:" + core)
     return max(0, min(10, score)), reasons
 
 
@@ -364,6 +369,10 @@ def _novelty_score(item: dict[str, Any]) -> tuple[int, list[str]]:
         score -= 1
         reasons.append("seen-before-no-new-signal")
 
+    core, verified = core_event(item)
+    if core and item.get("freshness_basis") in {"published_today", "material_update_today", "epaper_today", "authority_catchup"}:
+        score = max(score, 7 if verified else 6)
+        reasons.append("source-backed-new-development:" + core)
     return max(0, min(10, score)), reasons
 
 
@@ -376,6 +385,9 @@ def _quality(item: dict[str, Any]) -> dict[str, Any]:
     item["novelty_score"] = novelty
     item["quality_score"] = quality
     item["quality_reasons"] = relevance_reasons + novelty_reasons
+    core, verified = core_event(item)
+    item["editorial_core"] = core
+    item["verified_core"] = verified
     item["quality_qualified"] = relevance >= 6 and novelty >= 5 and quality >= 5.8
     return item
 
@@ -395,7 +407,7 @@ def _rank(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 def _pending_key(item: dict) -> str:
     url = _url(item)
-    return canonical_url(url) if is_federal_notice(url) or is_parliament_news(url) else ""
+    return canonical_url(url) if is_federal_notice(url) or is_parliament_news(url) or core_event(item)[1] else ""
 
 
 def _load_pending() -> dict:
@@ -413,7 +425,9 @@ def _write_pending(entries: dict) -> None:
 
 def _retry_candidates(entries: dict, current_urls: set[str], report_date: str) -> list[dict]:
     return [entry["item"] for key, entry in entries.items()
-            if key not in current_urls and (entry.get("status") in {"pending_date", "pending_detail", "verified_not_selected"})
+            if key not in current_urls and (entry.get("status") in {"pending_date", "pending_detail", "verified_not_selected"}
+                or (entry.get("status") == "recovered_historical" and core_event(entry["item"])[1]
+                    and str(entry["item"].get("published_date") or entry["item"].get("published_at") or "")[:10] >= (date.fromisoformat(report_date)-timedelta(days=3)).isoformat()))
             and entry.get("first_seen", "") >= (date.fromisoformat(report_date)-timedelta(days=30)).isoformat()]
 
 
@@ -527,6 +541,21 @@ def main() -> int:
                 result.append(_quality(item))
         return _dedupe(result)
 
+    # Previously missed verified core notices are presented separately; never
+    # pretend their original publication date was today or change the delta.
+    catchup = []
+    cutoff = (date.fromisoformat(report_date) - timedelta(days=3)).isoformat()
+    for item in all_items:
+        published = _parse_date(item.get("published_date") or item.get("published_at"))
+        if published and cutoff <= published < report_date and core_event(item)[1]:
+            key = _pending_key(item)
+            if key and pending.get(key, {}).get("status") == "published":
+                continue
+            candidate = dict(item, freshness_basis="authority_catchup", published_date=published)
+            candidate = _quality(candidate)
+            if candidate["quality_qualified"]:
+                catchup.append(candidate)
+
     fresh_delta = refresh(original_news)
     fresh_candidates = refresh(original_candidates)
     fresh_pool = refresh(original_pool)
@@ -543,6 +572,7 @@ def main() -> int:
     pending = _record_pending(pending, all_items, set(), report_date)
     if pending or PENDING_PATH.exists():
         _write_pending(pending)
+    report["news_catchup"] = _rank(_dedupe(catchup))
     report["news_delta"] = _rank(fresh_delta)
     report["news"] = public_today
     report["news_candidates"] = public_today

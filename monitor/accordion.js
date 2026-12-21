@@ -87,7 +87,7 @@ function renderRiskItems(items) {
   </table></div>`;
 }
 
-function renderNewsGroups(report, newItems) {
+function renderNewsGroups(report, newItems, filteredCatchup) {
   const earlier = earlierCurrentNews(report, newItems, 10);
   const newCount = Array.isArray(newItems) ? newItems.length : 0;
   const parts = [];
@@ -97,7 +97,12 @@ function renderNewsGroups(report, newItems) {
     parts.push(`<div class="news-group-title news-group-earlier">Weitere aktuelle Meldungen <span>${earlier.length}</span><small>bereits früher erfasst</small></div>`);
     parts.push(renderNews(earlier));
   }
-  return {html:parts.join(''), earlier};
+  const catchup = Array.isArray(filteredCatchup) ? filteredCatchup : filterNewsList((report.news_catchup || []).map(item => ({...item, status:"Nachtrag"})));
+  if (catchup.length) {
+    parts.push(`<div class="news-group-title news-group-earlier">Nachträge aus amtlichen Quellen <span>${catchup.length}</span><small>Originalpublikation vor heute</small></div>`);
+    parts.push(`<div class="table-wrap"><table class="risk-table"><thead><tr><th class="c-dossier">Originalpublikation / Quelle</th><th class="c-news">Meldung</th><th class="c-change">Datum</th></tr></thead><tbody>${catchup.map(item => `<tr><td><a class="article-link" href="${esc(item.source?.url || '#')}" target="_blank" rel="noopener noreferrer">${esc(sourceDisplay(item))}</a></td><td><strong>${esc(item.headline)}</strong><div>${esc(item.summary || '-')}</div></td><td>${esc(item.published_date || '-')}</td></tr>`).join('')}</tbody></table></div>`);
+  }
+  return {html:parts.join(''), earlier, catchup};
 }
 
 const renderSnapshotBase = renderSnapshot;
@@ -105,18 +110,18 @@ renderSnapshot = function(report, filtered = null) {
   const data = filtered || {news: newsPool(report), procedures: report.procedures || [], risks: report.risks || []};
   const hints = riskMediaHints(report);
   const risks = [...data.risks, ...hints];
-  const newsGroups = renderNewsGroups(report, data.news);
-  const totalNews = data.news.length + newsGroups.earlier.length;
+  const newsGroups = renderNewsGroups(report, data.news, data.catchup);
+  const totalNews = data.news.length + newsGroups.earlier.length + newsGroups.catchup.length;
   const firstQualified = newsGroups.earlier.filter(
     item => item.qualification_context === 'first_time_qualified'
   ).length;
   const previouslyQualified = newsGroups.earlier.length - firstQualified;
   const newsStatus = {
-    text: firstQualified
+    text: (firstQualified
       ? `${data.news.length} neu · ${firstQualified} erstmals qualifiziert · ${previouslyQualified} früher erfasst`
       : data.news.length
         ? `${data.news.length} neu · ${newsGroups.earlier.length} früher erfasst`
-        : `${newsGroups.earlier.length} aktuell · nichts neu`,
+        : `${newsGroups.earlier.length} aktuell · nichts neu`) + (newsGroups.catchup.length ? ` · ${newsGroups.catchup.length} Nachträge` : ""),
     // A qualified working-list candidate is actionable even if the strict
     // publication delta is empty. No candidate is relabelled as a new article.
     action: totalNews > 0,

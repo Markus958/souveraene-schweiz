@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from editorial_core import core_signal
+
 import hashlib
 import re
 from typing import Any
@@ -472,13 +474,19 @@ def score_finding(finding: dict[str, Any], procedure_watches: list[dict[str, Any
         score = max(score, 18)
         reasons.append("profile:swiss-eu-parliamentary-timeline")
 
+    core = core_signal(finding)
+    if core:
+        score = max(score, 16)
+        reasons.append("profile:strategy-v1.2:" + core)
+        semantic_hits += 1
+
     if semantic_hits == 0:
         return 0, ["filtered:no_relevance_signal"]
 
     # Internationale Meldungen ohne erkennbaren Schweiz-Bezug sollen die Inlandsauswahl
     # nicht mehr verdrängen. Sie bleiben als schwache Kandidaten verfügbar, erreichen aber
     # die öffentliche Post-Potenzial-Schwelle in der Regel nicht.
-    if not _has_direct_swiss_relevance(matched_terms, finding):
+    if not core and not _has_direct_swiss_relevance(matched_terms, finding):
         score = min(score, 8)
         reasons.append("cap:no-direct-swiss-anchor")
 

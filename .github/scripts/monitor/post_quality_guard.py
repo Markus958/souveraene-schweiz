@@ -8,6 +8,7 @@ from urllib.parse import urlparse
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+from editorial_core import core_event
 from gmail_trace import finalise_gmail_trace
 from filter_report_freshness import swiss_eu_treaty_context, _load_pending, _write_pending, _pending_key
 from url_identity import article_identity, is_nzz_epaper_source
@@ -123,7 +124,7 @@ def _apply(item: dict) -> dict:
         relevance = min(relevance, 5)
         reasons.append("guard:srg-wahlbarometer-not-service-public")
 
-    strategic = any(term in text for term in STRATEGIC_SWISS_TOPICS) or swiss_eu_treaty_context(item)
+    strategic = any(term in text for term in STRATEGIC_SWISS_TOPICS) or swiss_eu_treaty_context(item) or bool(core_event(item)[0])
     direct_democracy = any(term in text for term in DIRECT_DEMOCRACY_TERMS)
 
     # Sports bids can pick up generic Swiss political/financial score labels.
@@ -337,6 +338,8 @@ def _rank(items: list[dict]) -> list[dict]:
     return sorted(
         items,
         key=lambda item: (
+            bool(item.get("verified_core")),
+            bool(item.get("editorial_core")),
             int(item.get("post_potential") or 0),
             float(item.get("quality_score") or 0),
             int(item.get("novelty_score") or 0),
@@ -369,6 +372,10 @@ def main() -> int:
     for item in news:
         item["selected"] = True
 
+    # Apply the same contextual safeguards to delayed official items, but keep
+    # them out of the new/current list and preserve actual publication dates.
+    catchup = _cluster([_apply(dict(i)) for i in report.get("news_catchup", []) if isinstance(i, dict)])
+    report["news_catchup"] = [i for i in catchup if i.get("quality_qualified")]
     report["news"] = news
     report["news_candidates"] = news
     report["news_candidate_pool"] = pool
@@ -396,7 +403,7 @@ def main() -> int:
     qp["context_label_normalization"] = True
     qp["redundant_digest_suppression"] = True
     qp["primary_source_preference"] = True
-    qp["public_sort"] = "post_potential_desc_then_quality"
+    qp["public_sort"] = "verified_core_then_editorial_core_then_post_potential_and_quality"
 
     raw_path = Path(os.getenv("MONITOR_OUTPUT_DIR", "monitor-out")) / "monitor-daily-run.json"
     if raw_path.is_file():

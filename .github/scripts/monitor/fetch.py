@@ -220,6 +220,16 @@ def _fetch_html_findings(source: dict[str, Any], max_findings: int) -> tuple[lis
         findings.append(_finding(source, title, absolute, fetched_at))
         if len(findings) >= max_findings:
             break
+    if source.get("class") == "A":
+        targets = [f for f in findings if is_federal_notice(f["url"])]
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for finding, detail in zip(targets, pool.map(lambda f: fetch_federal_notice(f["url"], _request), targets)):
+                if detail:
+                    finding["published_at"] = _normalize_datetime(detail["published_date"])
+                    finding["publication_date_status"] = "known"
+                    finding["official_release_verified"] = True
+                    finding["article_text"] = detail["article_text"]
+                    finding["content_access"] = "verified_official_text"
     return findings, final_url, status
 
 
@@ -296,7 +306,8 @@ def _first_record_value(record: dict[str, Any], keys: tuple[str, ...]) -> Any:
 
 def _fetch_nsb_findings(source: dict[str, Any], max_findings: int) -> tuple[list[dict[str, Any]], str, int]:
     now = datetime.now(timezone.utc)
-    start = now - timedelta(days=3)
+    # Cover the complete oldest day in the three-day catch-up window.
+    start = (now - timedelta(days=4)).replace(hour=0, minute=0, second=0, microsecond=0)
     params = {
         "languages": "de",
         "limit": str(min(max_findings, 50)),
@@ -399,11 +410,13 @@ def _fetch_authority_handoff(source, max_findings):
     records, diagnostics = load_handoff(HANDOFF)
     registry = {item["id"]: item for item in SOURCE_REGISTRY if item.get("class") == "A"}
     findings = []
+    rejected = 0
     fetched_at = datetime.now(timezone.utc).isoformat()
     for row in records[:max_findings]:
         configured = registry.get(row["source_id"])
         if configured is None:
-            raise ValueError("unknown authority source ID")
+            rejected += 1
+            continue
         host = urllib.parse.urlsplit(row["url"]).hostname or ""
         registered = urllib.parse.urlsplit(configured["url"]).hostname or ""
         # Shared federal publication service legitimately hosts department notices.
@@ -411,15 +424,24 @@ def _fetch_authority_handoff(source, max_findings):
         federal = registered.endswith(".admin.ch") or registered == "admin.ch"
         same_host = host.removeprefix("www.") == registered.removeprefix("www.")
         eu_parliament = configured["id"] == "eu-parliament" and host.endswith(".europarl.europa.eu")
-        if not (same_host or (shared_bund and federal) or eu_parliament):
-            raise ValueError("authority source ID does not match original domain")
+        bfs_asset = configured["id"] == "ch-bfs" and host in {"statistik.admin.ch", "www.statistik.admin.ch"}
+        if not (same_host or (shared_bund and federal) or eu_parliament or bfs_asset):
+            rejected += 1
+            continue
         item = _finding(configured, row["title"], row["url"], fetched_at,
                         published_at=row["published_at"], updated_at=row.get("updated_at"),
                         subtitle=row["summary"], publisher=configured["name"])
         item["discovery_channel"] = {"id": "gmail-newsletters", "name": "Behördenpostfach"}
         item["discovery_channels"] = [item["discovery_channel"]]
         item["original_url"] = row["url"]
+        # Handoff contract: public original was independently verified.
+        item["official_release_verified"] = True
+        item["content_access"] = "verified_public_handoff"
         findings.append(item)
+    if rejected:
+        if not findings:
+            raise ValueError("No valid registered authority source in handoff")
+        diagnostics = {**diagnostics, "feed_stale": True, "handoff_rejected_source_count": rejected}
     return findings, "https://github.com/Markus958/souveraene-schweiz", 200, diagnostics
 
 
@@ -522,7 +544,7 @@ def fetch_source(source: dict[str, Any], max_findings: int = 30) -> dict[str, An
     result: dict[str, Any] = {
         "source_id": source.get("id"),
         "source_name": source.get("name"),
-        "priority": source.get("priority"),
+        "priority": "P1" if source.get("method") == "gmail_feed" and HANDOFF.is_file() else source.get("priority"),
         "status": "unreachable",
         "http_status": None,
         "final_url": None,
@@ -561,7 +583,9 @@ def fetch_source(source: dict[str, Any], max_findings: int = 30) -> dict[str, An
         result["status"] = "new_publication" if findings else "checked_no_new"
         if method == "gmail_feed" and result.get("diagnostics", {}).get("feed_stale"):
             result["status"] = "stale_feed"
-            result["error"] = "Gmail feed is stale; last successful collector run exceeds threshold"
+            result["error"] = ("Authority handoff contains rejected source mappings"
+                               if result["diagnostics"].get("handoff_rejected_source_count")
+                               else "Gmail feed is stale or not fully successful")
         if source.get("id") == "ch-parlament" and result.get("diagnostics", {}).get("detail_unavailable"):
             result["status"] = "incomplete"
             result["error"] = "Parliament RSS fetched, but not all linked news details could be verified"
