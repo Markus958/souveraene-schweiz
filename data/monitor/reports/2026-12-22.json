@@ -2,13 +2,13 @@
   "schema_version": 9,
   "date": "2026-12-22",
   "weekday": "Dienstag",
-  "generated_at": "2026-12-22T13:26:16.600776+01:00",
+  "generated_at": "2026-12-22T14:15:53.725850+01:00",
   "status": "success_with_warnings",
   "run_reliability": "incomplete",
   "news": [],
   "news_candidates": [],
   "candidate_sources": {
-    "web": 144,
+    "web": 145,
     "epaper": 0,
     "rescored": true
   },
@@ -17,30 +17,12 @@
     {
       "date": "2026-12-22",
       "topic": "Patriot / Bodluv GR",
-      "status": "changed",
-      "news": [
-        "Bodengestützte Luftverteidigung kleinerer Reichweite: armasuisse unterzeichnet Vertrag für acht Feuereinheiten Skyranger-35"
-      ],
-      "news_text": "Bodengestützte Luftverteidigung kleinerer Reichweite: armasuisse unterzeichnet Vertrag für acht Feuereinheiten Skyranger-35",
-      "change_recommended": "Ja",
-      "primary_source": {
-        "source_id": "ch-bund-news",
-        "source_name": "Bundesrat / News Service Bund",
-        "title": "Bodengestützte Luftverteidigung kleinerer Reichweite: armasuisse unterzeichnet Vertrag für acht Feuereinheiten Skyranger-35",
-        "url": "https://www.admin.ch/de/newnsb/G5VFTJHvxrBx",
-        "fingerprint": "19b4a62c19f50cafae2f27b9ad306d1705c99c65d1bff7ae1587820696eab33a",
-        "dedup_key": "official-title:12e7d262649372c6ad8dd05bf63afb985a902203c3896cd647a9df43ba70bd4a"
-      },
-      "sources": [
-        {
-          "source_id": "ch-bund-news",
-          "source_name": "Bundesrat / News Service Bund",
-          "title": "Bodengestützte Luftverteidigung kleinerer Reichweite: armasuisse unterzeichnet Vertrag für acht Feuereinheiten Skyranger-35",
-          "url": "https://www.admin.ch/de/newnsb/G5VFTJHvxrBx",
-          "fingerprint": "19b4a62c19f50cafae2f27b9ad306d1705c99c65d1bff7ae1587820696eab33a",
-          "dedup_key": "official-title:12e7d262649372c6ad8dd05bf63afb985a902203c3896cd647a9df43ba70bd4a"
-        }
-      ],
+      "status": "unchanged",
+      "news": [],
+      "news_text": "- | Websiteprüfung weiterhin offen (keine neue bestätigte Änderung).",
+      "change_recommended": "Nein",
+      "primary_source": null,
+      "sources": [],
       "source_check_complete": true,
       "failed_p1_sources": [],
       "missing_p1_sources": [],
@@ -292,7 +274,7 @@
         "diagnostics": {
           "handoff_revision": "2026-12-22T12:16:26Z",
           "last_successful_gmail_fetch_at": "2026-12-22T08:16:26+00:00",
-          "feed_age_seconds": 14645,
+          "feed_age_seconds": 17861,
           "feed_stale": true,
           "stale_after_seconds": 7200
         }
@@ -302,21 +284,21 @@
     "gmail_diagnostics": {
       "handoff_revision": "2026-12-22T12:16:26Z",
       "last_successful_gmail_fetch_at": "2026-12-22T08:16:26+00:00",
-      "feed_age_seconds": 14645,
+      "feed_age_seconds": 17861,
       "feed_stale": true,
       "stale_after_seconds": 7200,
       "article_hints_total": 16,
       "unique_canonical_articles": 16,
-      "baseline_new_article_hints": 1,
-      "already_known_article_hints": 15,
+      "baseline_new_article_hints": 0,
+      "already_known_article_hints": 16,
       "cross_channel_duplicate_hints": 15,
       "low_relevance_article_hints": 3,
       "relevance_qualified_article_hints": 13,
       "event_clustered_article_hints": 15,
       "event_clusters_with_gmail": 15,
-      "pre_filter_selected_article_hints": 1,
-      "pre_filter_selected_events": 1,
-      "additional_previously_unknown_articles": 1,
+      "pre_filter_selected_article_hints": 0,
+      "pre_filter_selected_events": 0,
+      "additional_previously_unknown_articles": 0,
       "qualified_gmail_items": 13,
       "legacy_metric_explanation": {
         "additional_previously_unknown_articles": "article hints not present in the previous baseline; not published news",
@@ -326,12 +308,12 @@
       "final_selected_article_hints": 0,
       "final_selected_events": 0,
       "freshness_excluded_article_hints": 0,
-      "quality_excluded_article_hints": 1
+      "quality_excluded_article_hints": 0
     },
     "selection_trace_counts": {
       "selected": 0,
-      "excluded_freshness_or_post_potential": 290,
-      "excluded_quality": 11,
+      "excluded_freshness_or_post_potential": 291,
+      "excluded_quality": 13,
       "qualified_outside_top_10": 0
     }
   },
@@ -342,409 +324,7 @@
     "errors": []
   },
   "news_catchup": [],
-  "news_delta": [
-    {
-      "event_id": "EV-90C080E8D2D2",
-      "weekday": "Dienstag",
-      "date": "2026-12-22",
-      "status": "Neu",
-      "source_stage": null,
-      "headline": "Bodengestützte Luftverteidigung kleinerer Reichweite: armasuisse unterzeichnet Vertrag für acht Feuereinheiten Skyranger-35",
-      "summary": "Das Bundesamt für Rüstung armasuisse hat mit der Rheinmetall Air Defence AG einen Vertrag über die Beschaffung von acht Feuereinheiten des Flugabwehrsystems Skyranger 35 unterzeichnet. Mit dem neuen System stärkt die Schweizer Armee ihre Fähigkeit, kritische zivile und militärische Infrastrukturen gegen Bedrohungen aus der Luft zu schützen. Möglich wird die Beschaffung auch dank der früheren Verfügbarkeit der erforderlichen finanziellen Mittel, die Bundesrat und Parlament für die beschleunigte Stärkung der Verteidigungsfähigkeit bereitstellen.",
-      "why_important": "Armee/Finanzierung · Bundesrat · Parlament",
-      "post_approach": "Das Bundesamt für Rüstung armasuisse hat mit der Rheinmetall Air Defence AG einen Vertrag über die Beschaffung von acht Feuereinheiten des Flugabwehrsystems Skyranger 35 unterzeichnet. Mit dem neuen System stärkt die Schweizer Armee ihre Fähigkeit, kritische zivile und militärische Infrastrukturen gegen Bedrohungen aus der Luft zu schützen. Möglich wird die Beschaffung auch dank der früheren Verfügbarkeit der erforderlichen finanziellen Mittel, die Bundesrat und Parlament für die beschleunigte Stärkung der Verteidigungsfähigkeit bereitstellen. Den Post auf Armee/Finanzierung · Bundesrat zuspitzen und den konkreten politischen Konflikt bzw. die Folge für die Schweiz herausarbeiten.",
-      "source_display": "Bundesrat / News Service Bund",
-      "section": null,
-      "page": null,
-      "relevance_factors": [
-        "Armee/Finanzierung",
-        "Bundesrat",
-        "Parlament",
-        "Rüstung"
-      ],
-      "post_potential": 10,
-      "post_potential_exact": null,
-      "selected": false,
-      "source": {
-        "id": "ch-bund-news",
-        "name": "Bundesrat / News Service Bund",
-        "title": "Bodengestützte Luftverteidigung kleinerer Reichweite: armasuisse unterzeichnet Vertrag für acht Feuereinheiten Skyranger-35",
-        "subtitle": "Das Bundesamt für Rüstung armasuisse hat mit der Rheinmetall Air Defence AG einen Vertrag über die Beschaffung von acht Feuereinheiten des Flugabwehrsystems Skyranger 35 unterzeichnet. Mit dem neuen System stärkt die Schweizer Armee ihre Fähigkeit, kritische zivile und militärische Infrastrukturen gegen Bedrohungen aus der Luft zu schützen. Möglich wird die Beschaffung auch dank der früheren Verfügbarkeit der erforderlichen finanziellen Mittel, die Bundesrat und Parlament für die beschleunigte Stärkung der Verteidigungsfähigkeit bereitstellen.",
-        "url": "https://www.admin.ch/de/newnsb/G5VFTJHvxrBx",
-        "priority": "P1",
-        "class": "A",
-        "role": null,
-        "stage": null,
-        "page": null,
-        "article_facts": {},
-        "official_release_verified": true,
-        "official_context": " Bodengestützte Luftverteidigung kleinerer Reichweite: armasuisse unterzeichnet Vertrag für acht Feuereinheiten Skyranger-35 Bern, 22.12.2026 — Das Bundesamt für Rüstung armasuisse hat mit der Rheinmetall Air Defence AG einen Vertrag über die Beschaffung von acht Feuereinheiten des Flugabwehrsystems Skyranger 35 unterzeichnet. Mit dem neuen System stärkt die Schweizer Armee ihre Fähigkeit, kritische zivile und militärische Infrastrukturen gegen Bedrohungen aus der Luft zu schützen. Möglich wird die Beschaffung auch dank der früheren Verfügbarkeit der erforderlichen finanziellen Mittel, die Bundesrat und Parlament für die beschleunigte Stärkung der Verteidigungsfähigkeit bereitstellen. Der Vertrag umfasst acht Feuereinheiten der Version Skyranger 35 TM (Truck Mounted). Jede Feuereinheit besteht aus vier Skyranger-35-Geschützen und einem Kommandoposten. Zum Beschaffungspaket gehören zudem ein Logistikpaket sowie ein erstes Munitionskontingent. Die Vertragsunterzeichnung fand am 16. Dezember 2026 bei armasuisse in Bern statt. Der Auftragswert liegt im mittleren dreistelligen Millionen-Franken-Bereich. Schutz vor Bedrohungen aus der Luft Das System bodengestützter Luftverteidigung kleinerer Reichweite (Bodluv KR) soll einem Gegner die Nutzung des unteren Luftraums zu verunmöglichen oder zumindest erschweren. Im Zentrum stehen Bedrohungen durch Angriffsdrohnen, Luft-Boden-Munition und Marschflugkörper. Weitere mögliche Bedrohungen sind Helikopter, Flächenflugzeuge und Boden-Boden-Munition. Der Skyranger 35 TM basiert auf einem lastwagen-gestützten, bewährten Flugabwehrgeschütz mit integrierter Sensorik und Feuerleitung. Die 35-mm-Revolverkanone verschiesst zeitprogrammierbare Zerlegmunition und ermöglicht damit die Bekämpfung unterschiedlicher Luftziele. Das System ist für d",
-        "parliament_timeline": [],
-        "parliament_detail_status": null,
-        "original_source": {
-          "id": "ch-bund-news",
-          "name": "Bundesrat / News Service Bund",
-          "domain": "admin.ch",
-          "class": "A",
-          "priority": "P1",
-          "source_type": "amtliche_mitteilung",
-          "reliably_identified": true,
-          "source_confidence": {
-            "level": "verified",
-            "score": 100,
-            "basis": "verified_public_federal_notice"
-          },
-          "source_usage": {
-            "independent_factcheck_eligible": false,
-            "legal_claim_preferred": false,
-            "note": "Vertragstexte sind für rechtliche CH–EU-Tatsachen massgebend"
-          }
-        },
-        "original_url": "https://admin.ch/de/newnsb/G5VFTJHvxrBx",
-        "discovery_channels": [
-          {
-            "id": "api",
-            "source_id": "ch-bund-news",
-            "discovered_at": "2026-12-22T12:19:46.864321+00:00"
-          },
-          {
-            "id": "website",
-            "source_id": "ch-efd",
-            "discovered_at": "2026-12-22T12:20:15.267629+00:00"
-          }
-        ],
-        "discovered_at": "2026-12-22T12:19:46.864321+00:00",
-        "canonical_url": "https://admin.ch/de/newnsb/G5VFTJHvxrBx",
-        "published_at": "2026-12-22T00:00:00+00:00",
-        "updated_at": null,
-        "source_type": "amtliche_mitteilung",
-        "source_confidence": {
-          "level": "verified",
-          "score": 100,
-          "basis": "verified_public_federal_notice"
-        },
-        "source_usage": {
-          "independent_factcheck_eligible": false,
-          "legal_claim_preferred": false,
-          "note": "Vertragstexte sind für rechtliche CH–EU-Tatsachen massgebend"
-        },
-        "publication_date_status": "known",
-        "newsletter_sent_at": null,
-        "received_at": null
-      },
-      "sources": [
-        {
-          "id": "ch-bund-news",
-          "name": "Bundesrat / News Service Bund",
-          "title": "Bodengestützte Luftverteidigung kleinerer Reichweite: armasuisse unterzeichnet Vertrag für acht Feuereinheiten Skyranger-35",
-          "subtitle": "Das Bundesamt für Rüstung armasuisse hat mit der Rheinmetall Air Defence AG einen Vertrag über die Beschaffung von acht Feuereinheiten des Flugabwehrsystems Skyranger 35 unterzeichnet. Mit dem neuen System stärkt die Schweizer Armee ihre Fähigkeit, kritische zivile und militärische Infrastrukturen gegen Bedrohungen aus der Luft zu schützen. Möglich wird die Beschaffung auch dank der früheren Verfügbarkeit der erforderlichen finanziellen Mittel, die Bundesrat und Parlament für die beschleunigte Stärkung der Verteidigungsfähigkeit bereitstellen.",
-          "url": "https://www.admin.ch/de/newnsb/G5VFTJHvxrBx",
-          "priority": "P1",
-          "class": "A",
-          "role": null,
-          "stage": null,
-          "page": null,
-          "article_facts": {},
-          "official_release_verified": true,
-          "official_context": " Bodengestützte Luftverteidigung kleinerer Reichweite: armasuisse unterzeichnet Vertrag für acht Feuereinheiten Skyranger-35 Bern, 22.12.2026 — Das Bundesamt für Rüstung armasuisse hat mit der Rheinmetall Air Defence AG einen Vertrag über die Beschaffung von acht Feuereinheiten des Flugabwehrsystems Skyranger 35 unterzeichnet. Mit dem neuen System stärkt die Schweizer Armee ihre Fähigkeit, kritische zivile und militärische Infrastrukturen gegen Bedrohungen aus der Luft zu schützen. Möglich wird die Beschaffung auch dank der früheren Verfügbarkeit der erforderlichen finanziellen Mittel, die Bundesrat und Parlament für die beschleunigte Stärkung der Verteidigungsfähigkeit bereitstellen. Der Vertrag umfasst acht Feuereinheiten der Version Skyranger 35 TM (Truck Mounted). Jede Feuereinheit besteht aus vier Skyranger-35-Geschützen und einem Kommandoposten. Zum Beschaffungspaket gehören zudem ein Logistikpaket sowie ein erstes Munitionskontingent. Die Vertragsunterzeichnung fand am 16. Dezember 2026 bei armasuisse in Bern statt. Der Auftragswert liegt im mittleren dreistelligen Millionen-Franken-Bereich. Schutz vor Bedrohungen aus der Luft Das System bodengestützter Luftverteidigung kleinerer Reichweite (Bodluv KR) soll einem Gegner die Nutzung des unteren Luftraums zu verunmöglichen oder zumindest erschweren. Im Zentrum stehen Bedrohungen durch Angriffsdrohnen, Luft-Boden-Munition und Marschflugkörper. Weitere mögliche Bedrohungen sind Helikopter, Flächenflugzeuge und Boden-Boden-Munition. Der Skyranger 35 TM basiert auf einem lastwagen-gestützten, bewährten Flugabwehrgeschütz mit integrierter Sensorik und Feuerleitung. Die 35-mm-Revolverkanone verschiesst zeitprogrammierbare Zerlegmunition und ermöglicht damit die Bekämpfung unterschiedlicher Luftziele. Das System ist für d",
-          "parliament_timeline": [],
-          "parliament_detail_status": null,
-          "original_source": {
-            "id": "ch-bund-news",
-            "name": "Bundesrat / News Service Bund",
-            "domain": "admin.ch",
-            "class": "A",
-            "priority": "P1",
-            "source_type": "amtliche_mitteilung",
-            "reliably_identified": true,
-            "source_confidence": {
-              "level": "verified",
-              "score": 100,
-              "basis": "verified_public_federal_notice"
-            },
-            "source_usage": {
-              "independent_factcheck_eligible": false,
-              "legal_claim_preferred": false,
-              "note": "Vertragstexte sind für rechtliche CH–EU-Tatsachen massgebend"
-            }
-          },
-          "original_url": "https://admin.ch/de/newnsb/G5VFTJHvxrBx",
-          "discovery_channels": [
-            {
-              "id": "api",
-              "source_id": "ch-bund-news",
-              "discovered_at": "2026-12-22T12:19:46.864321+00:00"
-            },
-            {
-              "id": "website",
-              "source_id": "ch-efd",
-              "discovered_at": "2026-12-22T12:20:15.267629+00:00"
-            }
-          ],
-          "discovered_at": "2026-12-22T12:19:46.864321+00:00",
-          "canonical_url": "https://admin.ch/de/newnsb/G5VFTJHvxrBx",
-          "published_at": "2026-12-22T00:00:00+00:00",
-          "updated_at": null,
-          "source_type": "amtliche_mitteilung",
-          "source_confidence": {
-            "level": "verified",
-            "score": 100,
-            "basis": "verified_public_federal_notice"
-          },
-          "source_usage": {
-            "independent_factcheck_eligible": false,
-            "legal_claim_preferred": false,
-            "note": "Vertragstexte sind für rechtliche CH–EU-Tatsachen massgebend"
-          },
-          "publication_date_status": "known",
-          "newsletter_sent_at": null,
-          "received_at": null
-        }
-      ],
-      "risk_dossiers": [
-        "patriot"
-      ],
-      "article_detail": {
-        "summary": "Das Bundesamt für Rüstung armasuisse hat mit der Rheinmetall Air Defence AG einen Vertrag über die Beschaffung von acht Feuereinheiten des Flugabwehrsystems Skyranger 35 unterzeichnet. Mit dem neuen System stärkt die Schweizer Armee ihre Fähigkeit, kritische zivile und militärische Infrastrukturen gegen Bedrohungen aus der Luft zu schützen. Möglich wird die Beschaffung auch dank der früheren Verfügbarkeit der erforderlichen finanziellen Mittel, die Bundesrat und Parlament für die beschleunigte Stärkung der Verteidigungsfähigkeit bereitstellen.",
-        "topics": [
-          "Armee/Finanzierung",
-          "Bundesrat",
-          "Parlament",
-          "Rüstung"
-        ],
-        "figures": [],
-        "relevance": "Armee/Finanzierung · Bundesrat · Parlament",
-        "basis": "Titel, Untertitel und strukturierte Monitorsignale",
-        "section": null,
-        "author": null,
-        "page_end": null,
-        "raw_scores": null,
-        "rationale": null,
-        "political_angle": null,
-        "risk_note": null,
-        "primary_sources": []
-      },
-      "published_at": "2026-12-22T00:00:00+00:00",
-      "updated_at": null,
-      "discovered_at": "2026-12-22T12:19:46.864321+00:00",
-      "date_source": "structured_feed_or_api",
-      "published_date": "2026-12-22",
-      "updated_date": null,
-      "freshness_basis": "published_today",
-      "relevance_score": 10,
-      "novelty_score": 4,
-      "quality_score": 7.6,
-      "quality_reasons": [
-        "core-topic:beschaffung",
-        "supporting-topic:armee,bundesrat,finanzierung",
-        "risk-dossier:patriot",
-        "primary-source",
-        "published-today"
-      ],
-      "editorial_core": null,
-      "verified_core": false,
-      "quality_qualified": false
-    },
-    {
-      "event_id": "EV-414CE9C642D0",
-      "weekday": "Dienstag",
-      "date": "2026-12-22",
-      "status": "Neu",
-      "source_stage": null,
-      "headline": "Privatunternehmen in der Schweiz investierten 2025 erstmals mehr als 19 Milliarden Franken in F+E",
-      "summary": "2025 wendeten die Privatunternehmen in der Schweiz 19 Milliarden Franken für eigene Forschung und Entwicklung (F+E) auf, das sind pro Jahr 3,2% mehr als bei der letzten Erhebung 2023. Die Pharmaindustrie blieb trotz rückläufiger Forschungsausgaben die Hauptakteurin bei der Durchführung von F+E. An den F+E-Aktivitäten der Privatunternehmen in der Schweiz beteiligten sich nahezu 75 000 Beschäftigte, davon waren 26% Frauen. Soweit die wichtigsten Ergebnisse der Erhebung des Bundesamtes für Statistik (BFS), die in Zusammenarbeit mit economiesuisse durchgeführt wurde.",
-      "why_important": "Finanzierung · Milliardenbelastung · Schweiz-Bezug",
-      "post_approach": "2025 wendeten die Privatunternehmen in der Schweiz 19 Milliarden Franken für eigene Forschung und Entwicklung (F+E) auf, das sind pro Jahr 3,2% mehr als bei der letzten Erhebung 2023. Die Pharmaindustrie blieb trotz rückläufiger Forschungsausgaben die Hauptakteurin bei der Durchführung von F+E. An den F+E-Aktivitäten der Privatunternehmen in der Schweiz beteiligten sich nahezu 75 000 Beschäftigte, davon waren 26% Frauen. Soweit die wichtigsten Ergebnisse der Erhebung des Bundesamtes für Statistik (BFS), die in Zusammenarbeit mit economiesuisse durchgeführt wurde. Den Post auf Finanzierung · Milliardenbelastung zuspitzen und den konkreten politischen Konflikt bzw. die Folge für die Schweiz herausarbeiten.",
-      "source_display": "Bundesrat / News Service Bund",
-      "section": null,
-      "page": null,
-      "relevance_factors": [
-        "Finanzierung",
-        "Milliardenbelastung",
-        "Schweiz-Bezug",
-        "IT/Vollzug"
-      ],
-      "post_potential": 10,
-      "post_potential_exact": null,
-      "selected": false,
-      "source": {
-        "id": "ch-bund-news",
-        "name": "Bundesrat / News Service Bund",
-        "title": "Privatunternehmen in der Schweiz investierten 2025 erstmals mehr als 19 Milliarden Franken in F+E",
-        "subtitle": "2025 wendeten die Privatunternehmen in der Schweiz 19 Milliarden Franken für eigene Forschung und Entwicklung (F+E) auf, das sind pro Jahr 3,2% mehr als bei der letzten Erhebung 2023. Die Pharmaindustrie blieb trotz rückläufiger Forschungsausgaben die Hauptakteurin bei der Durchführung von F+E. An den F+E-Aktivitäten der Privatunternehmen in der Schweiz beteiligten sich nahezu 75 000 Beschäftigte, davon waren 26% Frauen. Soweit die wichtigsten Ergebnisse der Erhebung des Bundesamtes für Statistik (BFS), die in Zusammenarbeit mit economiesuisse durchgeführt wurde.",
-        "url": "https://www.admin.ch/de/newnsb/MING1L-lmCt9",
-        "priority": "P1",
-        "class": "A",
-        "role": null,
-        "stage": null,
-        "page": null,
-        "article_facts": {},
-        "official_release_verified": true,
-        "official_context": " Privatunternehmen in der Schweiz investierten 2025 erstmals mehr als 19 Milliarden Franken in F+E Neuchâtel, 22.12.2026 — 2025 wendeten die Privatunternehmen in der Schweiz 19 Milliarden Franken für eigene Forschung und Entwicklung (F+E) auf, das sind pro Jahr 3,2% mehr als bei der letzten Erhebung 2023. Die Pharmaindustrie blieb trotz rückläufiger Forschungsausgaben die Hauptakteurin bei der Durchführung von F+E. An den F+E-Aktivitäten der Privatunternehmen in der Schweiz beteiligten sich nahezu 75 000 Beschäftigte, davon waren 26% Frauen. Soweit die wichtigsten Ergebnisse der Erhebung des Bundesamtes für Statistik (BFS), die in Zusammenarbeit mit economiesuisse durchgeführt wurde. 2025 wendeten die Privatunternehmen in der Schweiz 19 Milliarden Franken für eigene F+E-Aktivitäten auf. Im Vergleich zum Jahr 2023 entspricht das einem Anstieg um 1,1 Milliarden Franken (durchschnittlich +3,2% pro Jahr). Die Zunahme fiel jedoch geringer aus als bei der letzten Erhebung. Damit setzt sich die in den letzten Jahren beobachtete Verlangsamung fort. Rückgang in der Pharmaindustrie Hauptakteurin bei der Durchführung von F+E in Privatunternehmen in der Schweiz ist nach wie vor die Pharmaindustrie. Auf sie entfiel mit knapp 4,8 Milliarden Franken ein Viertel der gesamten F+E-Aufwendungen. In den letzten vier Jahren gingen die Forschungsausgaben in diesem Wirtschaftszweig jedoch deutlich zurück (–1,4 Mrd. Franken bzw. durchschnittlich –6% pro Jahr). In anderen Branchen nahmen die F+E-Aufwendungen hingegen deutlich zu. Besonders stark stiegen sie gegenüber 2023 in den Wirtschaftszweigen «IKT-Dienstleistungen» sowie «Forschung und Entwicklung» mit einem durchschnittlichen jährlichen Wachstum von 21% bzw 12%. Diese beiden Branchen gehörten damit zu den wichtigsten Antriebskräften für d",
-        "parliament_timeline": [],
-        "parliament_detail_status": null,
-        "original_source": {
-          "id": "ch-bund-news",
-          "name": "Bundesrat / News Service Bund",
-          "domain": "admin.ch",
-          "class": "A",
-          "priority": "P1",
-          "source_type": "amtliche_mitteilung",
-          "reliably_identified": true,
-          "source_confidence": {
-            "level": "verified",
-            "score": 100,
-            "basis": "verified_public_federal_notice"
-          },
-          "source_usage": {
-            "independent_factcheck_eligible": false,
-            "legal_claim_preferred": false,
-            "note": "Vertragstexte sind für rechtliche CH–EU-Tatsachen massgebend"
-          }
-        },
-        "original_url": "https://admin.ch/de/newnsb/MING1L-lmCt9",
-        "discovery_channels": [
-          {
-            "id": "api",
-            "source_id": "ch-bund-news",
-            "discovered_at": "2026-12-22T12:19:46.864321+00:00"
-          },
-          {
-            "id": "website",
-            "source_id": "ch-efd",
-            "discovered_at": "2026-12-22T12:20:15.267629+00:00"
-          }
-        ],
-        "discovered_at": "2026-12-22T12:19:46.864321+00:00",
-        "canonical_url": "https://admin.ch/de/newnsb/MING1L-lmCt9",
-        "published_at": "2026-12-22T00:00:00+00:00",
-        "updated_at": null,
-        "source_type": "amtliche_mitteilung",
-        "source_confidence": {
-          "level": "verified",
-          "score": 100,
-          "basis": "verified_public_federal_notice"
-        },
-        "source_usage": {
-          "independent_factcheck_eligible": false,
-          "legal_claim_preferred": false,
-          "note": "Vertragstexte sind für rechtliche CH–EU-Tatsachen massgebend"
-        },
-        "publication_date_status": "known",
-        "newsletter_sent_at": null,
-        "received_at": null
-      },
-      "sources": [
-        {
-          "id": "ch-bund-news",
-          "name": "Bundesrat / News Service Bund",
-          "title": "Privatunternehmen in der Schweiz investierten 2025 erstmals mehr als 19 Milliarden Franken in F+E",
-          "subtitle": "2025 wendeten die Privatunternehmen in der Schweiz 19 Milliarden Franken für eigene Forschung und Entwicklung (F+E) auf, das sind pro Jahr 3,2% mehr als bei der letzten Erhebung 2023. Die Pharmaindustrie blieb trotz rückläufiger Forschungsausgaben die Hauptakteurin bei der Durchführung von F+E. An den F+E-Aktivitäten der Privatunternehmen in der Schweiz beteiligten sich nahezu 75 000 Beschäftigte, davon waren 26% Frauen. Soweit die wichtigsten Ergebnisse der Erhebung des Bundesamtes für Statistik (BFS), die in Zusammenarbeit mit economiesuisse durchgeführt wurde.",
-          "url": "https://www.admin.ch/de/newnsb/MING1L-lmCt9",
-          "priority": "P1",
-          "class": "A",
-          "role": null,
-          "stage": null,
-          "page": null,
-          "article_facts": {},
-          "official_release_verified": true,
-          "official_context": " Privatunternehmen in der Schweiz investierten 2025 erstmals mehr als 19 Milliarden Franken in F+E Neuchâtel, 22.12.2026 — 2025 wendeten die Privatunternehmen in der Schweiz 19 Milliarden Franken für eigene Forschung und Entwicklung (F+E) auf, das sind pro Jahr 3,2% mehr als bei der letzten Erhebung 2023. Die Pharmaindustrie blieb trotz rückläufiger Forschungsausgaben die Hauptakteurin bei der Durchführung von F+E. An den F+E-Aktivitäten der Privatunternehmen in der Schweiz beteiligten sich nahezu 75 000 Beschäftigte, davon waren 26% Frauen. Soweit die wichtigsten Ergebnisse der Erhebung des Bundesamtes für Statistik (BFS), die in Zusammenarbeit mit economiesuisse durchgeführt wurde. 2025 wendeten die Privatunternehmen in der Schweiz 19 Milliarden Franken für eigene F+E-Aktivitäten auf. Im Vergleich zum Jahr 2023 entspricht das einem Anstieg um 1,1 Milliarden Franken (durchschnittlich +3,2% pro Jahr). Die Zunahme fiel jedoch geringer aus als bei der letzten Erhebung. Damit setzt sich die in den letzten Jahren beobachtete Verlangsamung fort. Rückgang in der Pharmaindustrie Hauptakteurin bei der Durchführung von F+E in Privatunternehmen in der Schweiz ist nach wie vor die Pharmaindustrie. Auf sie entfiel mit knapp 4,8 Milliarden Franken ein Viertel der gesamten F+E-Aufwendungen. In den letzten vier Jahren gingen die Forschungsausgaben in diesem Wirtschaftszweig jedoch deutlich zurück (–1,4 Mrd. Franken bzw. durchschnittlich –6% pro Jahr). In anderen Branchen nahmen die F+E-Aufwendungen hingegen deutlich zu. Besonders stark stiegen sie gegenüber 2023 in den Wirtschaftszweigen «IKT-Dienstleistungen» sowie «Forschung und Entwicklung» mit einem durchschnittlichen jährlichen Wachstum von 21% bzw 12%. Diese beiden Branchen gehörten damit zu den wichtigsten Antriebskräften für d",
-          "parliament_timeline": [],
-          "parliament_detail_status": null,
-          "original_source": {
-            "id": "ch-bund-news",
-            "name": "Bundesrat / News Service Bund",
-            "domain": "admin.ch",
-            "class": "A",
-            "priority": "P1",
-            "source_type": "amtliche_mitteilung",
-            "reliably_identified": true,
-            "source_confidence": {
-              "level": "verified",
-              "score": 100,
-              "basis": "verified_public_federal_notice"
-            },
-            "source_usage": {
-              "independent_factcheck_eligible": false,
-              "legal_claim_preferred": false,
-              "note": "Vertragstexte sind für rechtliche CH–EU-Tatsachen massgebend"
-            }
-          },
-          "original_url": "https://admin.ch/de/newnsb/MING1L-lmCt9",
-          "discovery_channels": [
-            {
-              "id": "api",
-              "source_id": "ch-bund-news",
-              "discovered_at": "2026-12-22T12:19:46.864321+00:00"
-            },
-            {
-              "id": "website",
-              "source_id": "ch-efd",
-              "discovered_at": "2026-12-22T12:20:15.267629+00:00"
-            }
-          ],
-          "discovered_at": "2026-12-22T12:19:46.864321+00:00",
-          "canonical_url": "https://admin.ch/de/newnsb/MING1L-lmCt9",
-          "published_at": "2026-12-22T00:00:00+00:00",
-          "updated_at": null,
-          "source_type": "amtliche_mitteilung",
-          "source_confidence": {
-            "level": "verified",
-            "score": 100,
-            "basis": "verified_public_federal_notice"
-          },
-          "source_usage": {
-            "independent_factcheck_eligible": false,
-            "legal_claim_preferred": false,
-            "note": "Vertragstexte sind für rechtliche CH–EU-Tatsachen massgebend"
-          },
-          "publication_date_status": "known",
-          "newsletter_sent_at": null,
-          "received_at": null
-        }
-      ],
-      "risk_dossiers": [],
-      "article_detail": {
-        "summary": "2025 wendeten die Privatunternehmen in der Schweiz 19 Milliarden Franken für eigene Forschung und Entwicklung (F+E) auf, das sind pro Jahr 3,2% mehr als bei der letzten Erhebung 2023. Die Pharmaindustrie blieb trotz rückläufiger Forschungsausgaben die Hauptakteurin bei der Durchführung von F+E. An den F+E-Aktivitäten der Privatunternehmen in der Schweiz beteiligten sich nahezu 75 000 Beschäftigte, davon waren 26% Frauen. Soweit die wichtigsten Ergebnisse der Erhebung des Bundesamtes für Statistik (BFS), die in Zusammenarbeit mit economiesuisse durchgeführt wurde.",
-        "topics": [
-          "Finanzierung",
-          "Milliardenbelastung",
-          "Schweiz-Bezug",
-          "IT/Vollzug"
-        ],
-        "figures": [],
-        "relevance": "Finanzierung · Milliardenbelastung · Schweiz-Bezug",
-        "basis": "Titel, Untertitel und strukturierte Monitorsignale",
-        "section": null,
-        "author": null,
-        "page_end": null,
-        "raw_scores": null,
-        "rationale": null,
-        "political_angle": null,
-        "risk_note": null,
-        "primary_sources": []
-      },
-      "published_at": "2026-12-22T00:00:00+00:00",
-      "updated_at": null,
-      "discovered_at": "2026-12-22T12:19:46.864321+00:00",
-      "date_source": "structured_feed_or_api",
-      "published_date": "2026-12-22",
-      "updated_date": null,
-      "freshness_basis": "published_today",
-      "relevance_score": 9,
-      "novelty_score": 4,
-      "quality_score": 7.0,
-      "quality_reasons": [
-        "core-topic:vollzug",
-        "supporting-topic:finanzierung,milliarden",
-        "primary-source",
-        "published-today"
-      ],
-      "editorial_core": null,
-      "verified_core": false,
-      "quality_qualified": false
-    }
-  ],
+  "news_delta": [],
   "freshness_policy": {
     "timezone": "Europe/Zurich",
     "rule": "published_today_or_material_update_today",
@@ -753,8 +333,8 @@
     "public_list_semantics": "fresh_today_and_quality_qualified",
     "structured_dates_preferred": true,
     "html_date_fallback_items": 1,
-    "fresh_delta_count": 2,
-    "fresh_pool_count": 11,
+    "fresh_delta_count": 0,
+    "fresh_pool_count": 13,
     "public_news_count": 1,
     "filtered_candidates": 8,
     "historical_review_count": 2,
@@ -770,7 +350,7 @@
     "qualified_count": 0,
     "contextual_guard": true,
     "stage_counts": {
-      "fresh_pool": 11,
+      "fresh_pool": 13,
       "qualified_before_context_guard": 1,
       "qualified_after_context_guard": 0,
       "qualified_after_clustering_and_digest_guard": 0,
@@ -900,30 +480,12 @@
     {
       "date": "2026-12-22",
       "topic": "Patriot / Bodluv GR",
-      "status": "changed",
-      "news": [
-        "Bodengestützte Luftverteidigung kleinerer Reichweite: armasuisse unterzeichnet Vertrag für acht Feuereinheiten Skyranger-35"
-      ],
-      "news_text": "Bodengestützte Luftverteidigung kleinerer Reichweite: armasuisse unterzeichnet Vertrag für acht Feuereinheiten Skyranger-35",
-      "change_recommended": "Ja",
-      "primary_source": {
-        "source_id": "ch-bund-news",
-        "source_name": "Bundesrat / News Service Bund",
-        "title": "Bodengestützte Luftverteidigung kleinerer Reichweite: armasuisse unterzeichnet Vertrag für acht Feuereinheiten Skyranger-35",
-        "url": "https://www.admin.ch/de/newnsb/G5VFTJHvxrBx",
-        "fingerprint": "19b4a62c19f50cafae2f27b9ad306d1705c99c65d1bff7ae1587820696eab33a",
-        "dedup_key": "official-title:12e7d262649372c6ad8dd05bf63afb985a902203c3896cd647a9df43ba70bd4a"
-      },
-      "sources": [
-        {
-          "source_id": "ch-bund-news",
-          "source_name": "Bundesrat / News Service Bund",
-          "title": "Bodengestützte Luftverteidigung kleinerer Reichweite: armasuisse unterzeichnet Vertrag für acht Feuereinheiten Skyranger-35",
-          "url": "https://www.admin.ch/de/newnsb/G5VFTJHvxrBx",
-          "fingerprint": "19b4a62c19f50cafae2f27b9ad306d1705c99c65d1bff7ae1587820696eab33a",
-          "dedup_key": "official-title:12e7d262649372c6ad8dd05bf63afb985a902203c3896cd647a9df43ba70bd4a"
-        }
-      ],
+      "status": "unchanged",
+      "news": [],
+      "news_text": "- | Websiteprüfung weiterhin offen (keine neue bestätigte Änderung).",
+      "change_recommended": "Nein",
+      "primary_source": null,
+      "sources": [],
       "source_check_complete": true,
       "failed_p1_sources": [],
       "missing_p1_sources": [],
@@ -960,7 +522,7 @@
   ],
   "delta": {
     "mode": "new_or_materially_changed_since_last_valid_observation",
-    "baseline_generated_at": "2026-12-22T00:20:16.745222+01:00",
+    "baseline_generated_at": "2026-12-22T13:26:16.600776+01:00",
     "news_count": 0,
     "procedure_count": 0,
     "risk_count": 1,
