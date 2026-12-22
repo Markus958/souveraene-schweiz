@@ -2,9 +2,9 @@
   "schema_version": 9,
   "date": "2026-12-22",
   "weekday": "Dienstag",
-  "generated_at": "2026-12-22T14:15:53.725850+01:00",
-  "status": "success_with_warnings",
-  "run_reliability": "incomplete",
+  "generated_at": "2026-12-22T14:43:43.699271+01:00",
+  "status": "success",
+  "run_reliability": "complete",
   "news": [],
   "news_candidates": [],
   "candidate_sources": {
@@ -13,27 +13,12 @@
     "rescored": true
   },
   "procedures": [],
-  "risks": [
-    {
-      "date": "2026-12-22",
-      "topic": "Patriot / Bodluv GR",
-      "status": "unchanged",
-      "news": [],
-      "news_text": "- | Websiteprüfung weiterhin offen (keine neue bestätigte Änderung).",
-      "change_recommended": "Nein",
-      "primary_source": null,
-      "sources": [],
-      "source_check_complete": true,
-      "failed_p1_sources": [],
-      "missing_p1_sources": [],
-      "website_review_open": true
-    }
-  ],
+  "risks": [],
   "quality": {
-    "source_warnings": 1,
+    "source_warnings": 0,
     "procedure_warnings": 0,
     "sources_attempted": 29,
-    "sources_successful": 28,
+    "sources_successful": 29,
     "source_statuses": [
       {
         "id": "ch-bund-news",
@@ -268,14 +253,14 @@
       {
         "id": "gmail-newsletters",
         "name": "Gmail Newsletter",
-        "status": "stale_feed",
-        "ok": false,
+        "status": "new_publication",
+        "ok": true,
         "retry": null,
         "diagnostics": {
           "handoff_revision": "2026-12-22T12:16:26Z",
-          "last_successful_gmail_fetch_at": "2026-12-22T08:16:26+00:00",
-          "feed_age_seconds": 17861,
-          "feed_stale": true,
+          "last_successful_gmail_fetch_at": "2026-12-22T13:16:28+00:00",
+          "feed_age_seconds": 1588,
+          "feed_stale": false,
           "stale_after_seconds": 7200
         }
       }
@@ -283,9 +268,9 @@
     "risk_incomplete": 0,
     "gmail_diagnostics": {
       "handoff_revision": "2026-12-22T12:16:26Z",
-      "last_successful_gmail_fetch_at": "2026-12-22T08:16:26+00:00",
-      "feed_age_seconds": 17861,
-      "feed_stale": true,
+      "last_successful_gmail_fetch_at": "2026-12-22T13:16:28+00:00",
+      "feed_age_seconds": 1588,
+      "feed_stale": false,
       "stale_after_seconds": 7200,
       "article_hints_total": 16,
       "unique_canonical_articles": 16,
@@ -304,7 +289,7 @@
         "additional_previously_unknown_articles": "article hints not present in the previous baseline; not published news",
         "qualified_gmail_items": "events scoring at least 8 that contain a Gmail discovery path; not additional articles"
       },
-      "feed_warning": "stale",
+      "feed_warning": null,
       "final_selected_article_hints": 0,
       "final_selected_events": 0,
       "freshness_excluded_article_hints": 0,
@@ -312,7 +297,7 @@
     },
     "selection_trace_counts": {
       "selected": 0,
-      "excluded_freshness_or_post_potential": 291,
+      "excluded_freshness_or_post_potential": 288,
       "excluded_quality": 13,
       "qualified_outside_top_10": 0
     }
@@ -522,11 +507,11 @@
   ],
   "delta": {
     "mode": "new_or_materially_changed_since_last_valid_observation",
-    "baseline_generated_at": "2026-12-22T13:26:16.600776+01:00",
+    "baseline_generated_at": "2026-12-22T14:15:53.725850+01:00",
     "news_count": 0,
     "procedure_count": 0,
-    "risk_count": 1,
-    "hit_count": 1,
+    "risk_count": 0,
+    "hit_count": 0,
     "last_complete_baseline_generated_at": "2026-12-22T00:20:16.745222+01:00"
   }
 }
