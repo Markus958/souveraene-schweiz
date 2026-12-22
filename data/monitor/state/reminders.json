@@ -1321,12 +1321,20 @@
           "url": "https://www.admin.ch/de/newnsb/1CnKTpY2K4Eh",
           "fingerprint": "86d711f481b6cc1ba4bce08253a381ae425d2800d6be2985da557549248388eb",
           "dedup_key": "official-title:e9de45bd67210387d3a734ef6b5352726d92ee2d910d6fa86d9dfca7b3399a36"
+        },
+        {
+          "source_id": "ch-bund-news",
+          "source_name": "Bundesrat / News Service Bund",
+          "title": "Bodengestützte Luftverteidigung kleinerer Reichweite: armasuisse unterzeichnet Vertrag für acht Feuereinheiten Skyranger-35",
+          "url": "https://www.admin.ch/de/newnsb/G5VFTJHvxrBx",
+          "fingerprint": "19b4a62c19f50cafae2f27b9ad306d1705c99c65d1bff7ae1587820696eab33a",
+          "dedup_key": "official-title:12e7d262649372c6ad8dd05bf63afb985a902203c3896cd647a9df43ba70bd4a"
         }
       ],
       "auto_resolve": false,
       "reminder_id": "risk:patriot:website-review",
       "created_at": "2026-10-29T00:26:54.954314+00:00",
-      "updated_at": "2026-12-18T08:42:43.166701+00:00",
+      "updated_at": "2026-12-22T12:26:16.594456+00:00",
       "status": "open",
       "history": [
         {
@@ -4099,8 +4107,50 @@
       ],
       "resolved_at": "2026-12-20T23:21:58.059890+00:00",
       "resolution": "Ereignis im aktuellen vollständigen Lauf nicht mehr aktiv"
+    },
+    "event:EV-A1F18D053D4D-S7357501B:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-A1F18D053D4D-S7357501B",
+      "title": "Verzögertes Kampfjet-Update – Verspätung und Kosten bei F-35-Update – die Finnen lässt das kalt",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "f35"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-A1F18D053D4D-S7357501B:primary-source",
+      "created_at": "2026-12-22T12:26:16.594456+00:00",
+      "updated_at": "2026-12-22T12:26:16.594456+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-22T12:26:16.594456+00:00",
+          "action": "opened"
+        }
+      ]
+    },
+    "event:EV-C892C9D05C07:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-C892C9D05C07",
+      "title": "Ausbau der Schweizer Luftverteidigung: Bund kauft acht Flugabwehrsysteme zur Drohnenbekämpfung",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "patriot"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-C892C9D05C07:primary-source",
+      "created_at": "2026-12-22T12:26:16.594456+00:00",
+      "updated_at": "2026-12-22T12:26:16.594456+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-22T12:26:16.594456+00:00",
+          "action": "opened"
+        }
+      ]
     }
   },
-  "open_count": 7,
-  "updated_at": "2026-12-21T23:20:16.740047+00:00"
+  "open_count": 9,
+  "updated_at": "2026-12-22T12:26:16.594456+00:00"
 }
