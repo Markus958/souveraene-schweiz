@@ -1,0 +1,609 @@
+{
+  "schema_version": 9,
+  "date": "2026-12-24",
+  "weekday": "Donnerstag",
+  "generated_at": "2026-12-24T15:24:02.057050+01:00",
+  "status": "success_with_warnings",
+  "run_reliability": "incomplete",
+  "news": [],
+  "news_candidates": [],
+  "candidate_sources": {
+    "web": 131,
+    "epaper": 0,
+    "rescored": true
+  },
+  "procedures": [],
+  "risks": [
+    {
+      "date": "2026-12-24",
+      "topic": "UBS",
+      "status": "incomplete",
+      "news": [],
+      "news_text": "Quellenprüfung unvollständig; keine belastbare Aussage 'keine Neuigkeit' möglich. | Websiteprüfung weiterhin offen (keine neue bestätigte Änderung).",
+      "change_recommended": "Nein",
+      "primary_source": null,
+      "sources": [],
+      "source_check_complete": false,
+      "failed_p1_sources": [
+        "ch-parlament"
+      ],
+      "missing_p1_sources": [],
+      "website_review_open": true
+    },
+    {
+      "date": "2026-12-24",
+      "topic": "F-35 / Air2030",
+      "status": "incomplete",
+      "news": [],
+      "news_text": "Quellenprüfung unvollständig; keine belastbare Aussage 'keine Neuigkeit' möglich. | Websiteprüfung weiterhin offen (keine neue bestätigte Änderung).",
+      "change_recommended": "Nein",
+      "primary_source": null,
+      "sources": [],
+      "source_check_complete": false,
+      "failed_p1_sources": [
+        "ch-parlament"
+      ],
+      "missing_p1_sources": [],
+      "website_review_open": true
+    },
+    {
+      "date": "2026-12-24",
+      "topic": "Patriot / Bodluv GR",
+      "status": "incomplete",
+      "news": [],
+      "news_text": "Quellenprüfung unvollständig; keine belastbare Aussage 'keine Neuigkeit' möglich. | Websiteprüfung weiterhin offen (keine neue bestätigte Änderung).",
+      "change_recommended": "Nein",
+      "primary_source": null,
+      "sources": [],
+      "source_check_complete": false,
+      "failed_p1_sources": [
+        "ch-parlament"
+      ],
+      "missing_p1_sources": [],
+      "website_review_open": true
+    },
+    {
+      "date": "2026-12-24",
+      "topic": "13. AHV-Rente",
+      "status": "incomplete",
+      "news": [],
+      "news_text": "Quellenprüfung unvollständig; keine belastbare Aussage 'keine Neuigkeit' möglich. | Websiteprüfung weiterhin offen (keine neue bestätigte Änderung).",
+      "change_recommended": "Nein",
+      "primary_source": null,
+      "sources": [],
+      "source_check_complete": false,
+      "failed_p1_sources": [
+        "ch-parlament"
+      ],
+      "missing_p1_sources": [],
+      "website_review_open": true
+    },
+    {
+      "date": "2026-12-24",
+      "topic": "Schweiz–EU / Personenfreizügigkeit",
+      "status": "incomplete",
+      "news": [],
+      "news_text": "Quellenprüfung unvollständig; keine belastbare Aussage 'keine Neuigkeit' möglich. | Websiteprüfung weiterhin offen (keine neue bestätigte Änderung).",
+      "change_recommended": "Nein",
+      "primary_source": null,
+      "sources": [],
+      "source_check_complete": false,
+      "failed_p1_sources": [
+        "ch-parlament"
+      ],
+      "missing_p1_sources": [],
+      "website_review_open": true
+    }
+  ],
+  "quality": {
+    "source_warnings": 2,
+    "procedure_warnings": 0,
+    "sources_attempted": 29,
+    "sources_successful": 27,
+    "source_statuses": [
+      {
+        "id": "ch-bund-news",
+        "name": "Bundesrat / News Service Bund",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "ch-bk",
+        "name": "Bundeskanzlei",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "ch-parlament",
+        "name": "Schweizer Parlament",
+        "status": "unreachable",
+        "ok": false,
+        "retry": {
+          "attempts": 2,
+          "initial_status": "unreachable",
+          "retry_status": "unreachable",
+          "recovered": false
+        },
+        "diagnostics": null
+      },
+      {
+        "id": "ch-fedlex",
+        "name": "Fedlex",
+        "status": "checked_no_new",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "ch-seco",
+        "name": "SECO",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "ch-sem",
+        "name": "SEM",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "ch-bfe",
+        "name": "BFE",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "ch-astra",
+        "name": "ASTRA",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "ch-bfs",
+        "name": "BFS",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "ch-bsv",
+        "name": "BSV",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "ch-efd",
+        "name": "EFD",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "ch-finma",
+        "name": "FINMA",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "ch-snb",
+        "name": "SNB",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "ch-vbs",
+        "name": "VBS",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "ch-armasuisse",
+        "name": "armasuisse",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "ch-efk",
+        "name": "EFK",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "eu-commission",
+        "name": "Europaeische Kommission",
+        "status": "checked_no_new",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "eu-council",
+        "name": "Rat der EU",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "nzz-schweiz",
+        "name": "NZZ – Schweiz",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "nzz-latest",
+        "name": "NZZ – Neueste Artikel",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "nzz-international",
+        "name": "NZZ – International",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "nzz-am-sonntag",
+        "name": "NZZ am Sonntag",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "srf-schweiz",
+        "name": "SRF – Schweiz",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "srf-latest",
+        "name": "SRF – Das Neueste",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "srf-international",
+        "name": "SRF – International",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "tagesanzeiger-latest",
+        "name": "Tages-Anzeiger – Neueste",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "watson-schweiz",
+        "name": "Watson – Schweiz",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "watson-front",
+        "name": "Watson – Front",
+        "status": "new_publication",
+        "ok": true,
+        "retry": null,
+        "diagnostics": null
+      },
+      {
+        "id": "gmail-newsletters",
+        "name": "Gmail Newsletter",
+        "status": "stale_feed",
+        "ok": false,
+        "retry": null,
+        "diagnostics": {
+          "handoff_revision": "2026-12-22T12:16:26Z",
+          "last_successful_gmail_fetch_at": "2026-12-22T18:16:27+00:00",
+          "feed_age_seconds": 158446,
+          "feed_stale": true,
+          "stale_after_seconds": 7200
+        }
+      }
+    ],
+    "risk_incomplete": 5,
+    "gmail_diagnostics": {
+      "handoff_revision": "2026-12-22T12:16:26Z",
+      "last_successful_gmail_fetch_at": "2026-12-22T18:16:27+00:00",
+      "feed_age_seconds": 158446,
+      "feed_stale": true,
+      "stale_after_seconds": 7200,
+      "article_hints_total": 16,
+      "unique_canonical_articles": 16,
+      "baseline_new_article_hints": 0,
+      "already_known_article_hints": 16,
+      "cross_channel_duplicate_hints": 3,
+      "low_relevance_article_hints": 3,
+      "relevance_qualified_article_hints": 13,
+      "event_clustered_article_hints": 14,
+      "event_clusters_with_gmail": 14,
+      "pre_filter_selected_article_hints": 0,
+      "pre_filter_selected_events": 0,
+      "additional_previously_unknown_articles": 0,
+      "qualified_gmail_items": 11,
+      "legacy_metric_explanation": {
+        "additional_previously_unknown_articles": "article hints not present in the previous baseline; not published news",
+        "qualified_gmail_items": "events scoring at least 8 that contain a Gmail discovery path; not additional articles"
+      },
+      "feed_warning": "stale",
+      "final_selected_article_hints": 0,
+      "final_selected_events": 0,
+      "freshness_excluded_article_hints": 0,
+      "quality_excluded_article_hints": 0
+    },
+    "selection_trace_counts": {
+      "selected": 0,
+      "excluded_freshness_or_post_potential": 280,
+      "excluded_quality": 4,
+      "qualified_outside_top_10": 0
+    }
+  },
+  "structured_date_enrichment": {
+    "report_date": "2026-12-24",
+    "sources_checked": 11,
+    "items_enriched": 41,
+    "errors": [
+      "ch-parlament: HTTPError: HTTP Error 403: Forbidden"
+    ]
+  },
+  "news_catchup": [],
+  "news_delta": [],
+  "freshness_policy": {
+    "timezone": "Europe/Zurich",
+    "rule": "published_today_or_material_update_today",
+    "unknown_dates_visible": false,
+    "report_date": "2026-12-24",
+    "public_list_semantics": "fresh_today_and_quality_qualified",
+    "structured_dates_preferred": true,
+    "html_date_fallback_items": 2,
+    "fresh_delta_count": 0,
+    "fresh_pool_count": 4,
+    "public_news_count": 1,
+    "filtered_candidates": 10,
+    "historical_review_count": 4,
+    "pending_parliament_detail_count": 0
+  },
+  "quality_policy": {
+    "max_items": 10,
+    "fill_target": false,
+    "relevance_min": 6,
+    "novelty_min": 5,
+    "quality_min": 5.8,
+    "quality_formula": "0.6*relevance + 0.4*novelty",
+    "qualified_count": 0,
+    "contextual_guard": true,
+    "stage_counts": {
+      "fresh_pool": 4,
+      "qualified_before_context_guard": 1,
+      "qualified_after_context_guard": 0,
+      "qualified_after_clustering_and_digest_guard": 0,
+      "published_candidates": 0
+    },
+    "foreign_comparison_is_not_swiss_relevance": true,
+    "srg_wahlbarometer_exception": true,
+    "generic_direct_democracy_not_core": true,
+    "semantic_duplicate_clustering": true,
+    "context_label_normalization": true,
+    "redundant_digest_suppression": true,
+    "primary_source_preference": true,
+    "public_sort": "verified_core_then_editorial_core_then_post_potential_and_quality",
+    "first_time_qualified_count": 0
+  },
+  "procedure_snapshot": [
+    {
+      "watch_id": "eu-ch-package-2025-0162r-nle",
+      "page": "oeil_interim",
+      "status": "unchanged",
+      "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025%2F0162R%28NLE%29",
+      "references": [
+        "2025/0162(NLE)",
+        "2025/0162R(NLE)",
+        "AFET/10/04060"
+      ],
+      "documents": [
+        "A10-0235/2026"
+      ],
+      "dates": [
+        "01/04/2026",
+        "01/12/2025",
+        "04/06/2026",
+        "04/12/2025",
+        "06/05/2026",
+        "07/05/2026",
+        "08/05/2026",
+        "08/06/2026",
+        "08/10/2025",
+        "09/10/2025",
+        "10/03/2026",
+        "10/09/2026",
+        "12/05/2026",
+        "14/01/2026",
+        "14/07/2025",
+        "15/09/2026",
+        "17/04/2026",
+        "18/03/2026",
+        "19/01/2026",
+        "20/01/2026",
+        "20/11/2025",
+        "21/10/2025",
+        "23/01/2026",
+        "24/09/2025",
+        "25/11/2026",
+        "26/01/2026",
+        "31/03/2026"
+      ],
+      "description": "Keine Änderung gegenüber dem letzten vollständigen Stand.",
+      "relevance_ch": "Betrifft das parlamentarische EU-Verfahren zum Schweiz–EU-Paket und damit den institutionellen Fortgang der Abkommen."
+    },
+    {
+      "watch_id": "eu-ch-package-2025-0162r-nle",
+      "page": "oeil_consent",
+      "status": "unchanged",
+      "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025%2F0162%28NLE%29",
+      "references": [
+        "2025/0162(NLE)",
+        "2025/0162R(NLE)",
+        "AFET/10/03106"
+      ],
+      "documents": [
+        "A10-0236/2026"
+      ],
+      "dates": [
+        "03/06/2026",
+        "06/03/2026",
+        "07/05/2026",
+        "10/09/2026",
+        "11/03/2026",
+        "12/05/2026",
+        "13/04/2026",
+        "13/06/2025",
+        "15/07/2025",
+        "16/07/2026",
+        "16/09/2026",
+        "17/06/2026",
+        "18/03/2026",
+        "19/11/2024",
+        "24/09/2025",
+        "25/03/2026",
+        "25/11/2026"
+      ],
+      "description": "Keine Änderung gegenüber dem letzten vollständigen Stand.",
+      "relevance_ch": "Betrifft das parlamentarische EU-Verfahren zum Schweiz–EU-Paket und damit den institutionellen Fortgang der Abkommen."
+    }
+  ],
+  "risk_snapshot": [
+    {
+      "date": "2026-12-24",
+      "topic": "UBS",
+      "status": "incomplete",
+      "news": [],
+      "news_text": "Quellenprüfung unvollständig; keine belastbare Aussage 'keine Neuigkeit' möglich. | Websiteprüfung weiterhin offen (keine neue bestätigte Änderung).",
+      "change_recommended": "Nein",
+      "primary_source": null,
+      "sources": [],
+      "source_check_complete": false,
+      "failed_p1_sources": [
+        "ch-parlament"
+      ],
+      "missing_p1_sources": [],
+      "website_review_open": true
+    },
+    {
+      "date": "2026-12-24",
+      "topic": "F-35 / Air2030",
+      "status": "incomplete",
+      "news": [],
+      "news_text": "Quellenprüfung unvollständig; keine belastbare Aussage 'keine Neuigkeit' möglich. | Websiteprüfung weiterhin offen (keine neue bestätigte Änderung).",
+      "change_recommended": "Nein",
+      "primary_source": null,
+      "sources": [],
+      "source_check_complete": false,
+      "failed_p1_sources": [
+        "ch-parlament"
+      ],
+      "missing_p1_sources": [],
+      "website_review_open": true
+    },
+    {
+      "date": "2026-12-24",
+      "topic": "Patriot / Bodluv GR",
+      "status": "incomplete",
+      "news": [],
+      "news_text": "Quellenprüfung unvollständig; keine belastbare Aussage 'keine Neuigkeit' möglich. | Websiteprüfung weiterhin offen (keine neue bestätigte Änderung).",
+      "change_recommended": "Nein",
+      "primary_source": null,
+      "sources": [],
+      "source_check_complete": false,
+      "failed_p1_sources": [
+        "ch-parlament"
+      ],
+      "missing_p1_sources": [],
+      "website_review_open": true
+    },
+    {
+      "date": "2026-12-24",
+      "topic": "13. AHV-Rente",
+      "status": "incomplete",
+      "news": [],
+      "news_text": "Quellenprüfung unvollständig; keine belastbare Aussage 'keine Neuigkeit' möglich. | Websiteprüfung weiterhin offen (keine neue bestätigte Änderung).",
+      "change_recommended": "Nein",
+      "primary_source": null,
+      "sources": [],
+      "source_check_complete": false,
+      "failed_p1_sources": [
+        "ch-parlament"
+      ],
+      "missing_p1_sources": [],
+      "website_review_open": true
+    },
+    {
+      "date": "2026-12-24",
+      "topic": "Schweiz–EU / Personenfreizügigkeit",
+      "status": "incomplete",
+      "news": [],
+      "news_text": "Quellenprüfung unvollständig; keine belastbare Aussage 'keine Neuigkeit' möglich. | Websiteprüfung weiterhin offen (keine neue bestätigte Änderung).",
+      "change_recommended": "Nein",
+      "primary_source": null,
+      "sources": [],
+      "source_check_complete": false,
+      "failed_p1_sources": [
+        "ch-parlament"
+      ],
+      "missing_p1_sources": [],
+      "website_review_open": true
+    }
+  ],
+  "delta": {
+    "mode": "new_or_materially_changed_since_last_valid_observation",
+    "baseline_generated_at": "2026-12-23T15:40:46.536220+01:00",
+    "news_count": 0,
+    "procedure_count": 0,
+    "risk_count": 5,
+    "hit_count": 5,
+    "last_complete_baseline_generated_at": "2026-12-22T14:43:43.699271+01:00"
+  }
+}
