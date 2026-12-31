@@ -1440,7 +1440,7 @@
       "auto_resolve": true,
       "reminder_id": "risk:ubs:source-check",
       "created_at": "2026-10-31T10:21:01.127032+00:00",
-      "updated_at": "2026-12-30T23:21:44.417004+00:00",
+      "updated_at": "2026-12-31T14:56:49.498505+00:00",
       "status": "open",
       "history": [
         {
@@ -1480,7 +1480,7 @@
       "auto_resolve": true,
       "reminder_id": "risk:f35:source-check",
       "created_at": "2026-10-31T10:21:01.127032+00:00",
-      "updated_at": "2026-12-30T23:21:44.417004+00:00",
+      "updated_at": "2026-12-31T14:56:49.498505+00:00",
       "status": "open",
       "history": [
         {
@@ -1520,7 +1520,7 @@
       "auto_resolve": true,
       "reminder_id": "risk:patriot:source-check",
       "created_at": "2026-10-31T10:21:01.127032+00:00",
-      "updated_at": "2026-12-30T23:21:44.417004+00:00",
+      "updated_at": "2026-12-31T14:56:49.498505+00:00",
       "status": "open",
       "history": [
         {
@@ -1560,7 +1560,7 @@
       "auto_resolve": true,
       "reminder_id": "risk:ahv13:source-check",
       "created_at": "2026-10-31T10:21:01.127032+00:00",
-      "updated_at": "2026-12-30T23:21:44.417004+00:00",
+      "updated_at": "2026-12-31T14:56:49.498505+00:00",
       "status": "open",
       "history": [
         {
@@ -4206,7 +4206,7 @@
       "auto_resolve": true,
       "reminder_id": "risk:pfz:source-check",
       "created_at": "2026-12-24T14:24:02.051371+00:00",
-      "updated_at": "2026-12-30T23:21:44.417004+00:00",
+      "updated_at": "2026-12-31T14:56:49.498505+00:00",
       "status": "open",
       "history": [
         {
@@ -4277,8 +4277,50 @@
           "action": "opened"
         }
       ]
+    },
+    "event:EV-B60C1161657D:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-B60C1161657D",
+      "title": "Pensionierte spenden über 1,2 Millionen ihrer 13. AHV-Rente",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "ahv13"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-B60C1161657D:primary-source",
+      "created_at": "2026-12-31T14:56:49.498505+00:00",
+      "updated_at": "2026-12-31T14:56:49.498505+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-31T14:56:49.498505+00:00",
+          "action": "opened"
+        }
+      ]
+    },
+    "event:EV-742F8D95FA3B:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-742F8D95FA3B",
+      "title": "Die Türkei schafft ihr russisches Flugabwehrsystem ins Ausland – und hofft dafür auf amerikanische F-35",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "f35"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-742F8D95FA3B:primary-source",
+      "created_at": "2026-12-31T14:56:49.498505+00:00",
+      "updated_at": "2026-12-31T14:56:49.498505+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-12-31T14:56:49.498505+00:00",
+          "action": "opened"
+        }
+      ]
     }
   },
-  "open_count": 16,
-  "updated_at": "2026-12-30T23:21:44.417004+00:00"
+  "open_count": 18,
+  "updated_at": "2026-12-31T14:56:49.498505+00:00"
 }
