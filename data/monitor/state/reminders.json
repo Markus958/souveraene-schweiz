@@ -1440,7 +1440,7 @@
       "auto_resolve": true,
       "reminder_id": "risk:ubs:source-check",
       "created_at": "2026-10-31T10:21:01.127032+00:00",
-      "updated_at": "2026-12-31T23:22:12.252804+00:00",
+      "updated_at": "2027-01-01T15:24:02.455389+00:00",
       "status": "open",
       "history": [
         {
@@ -1480,7 +1480,7 @@
       "auto_resolve": true,
       "reminder_id": "risk:f35:source-check",
       "created_at": "2026-10-31T10:21:01.127032+00:00",
-      "updated_at": "2026-12-31T23:22:12.252804+00:00",
+      "updated_at": "2027-01-01T15:24:02.455389+00:00",
       "status": "open",
       "history": [
         {
@@ -1520,7 +1520,7 @@
       "auto_resolve": true,
       "reminder_id": "risk:patriot:source-check",
       "created_at": "2026-10-31T10:21:01.127032+00:00",
-      "updated_at": "2026-12-31T23:22:12.252804+00:00",
+      "updated_at": "2027-01-01T15:24:02.455389+00:00",
       "status": "open",
       "history": [
         {
@@ -1560,7 +1560,7 @@
       "auto_resolve": true,
       "reminder_id": "risk:ahv13:source-check",
       "created_at": "2026-10-31T10:21:01.127032+00:00",
-      "updated_at": "2026-12-31T23:22:12.252804+00:00",
+      "updated_at": "2027-01-01T15:24:02.455389+00:00",
       "status": "open",
       "history": [
         {
@@ -4206,7 +4206,7 @@
       "auto_resolve": true,
       "reminder_id": "risk:pfz:source-check",
       "created_at": "2026-12-24T14:24:02.051371+00:00",
-      "updated_at": "2026-12-31T23:22:12.252804+00:00",
+      "updated_at": "2027-01-01T15:24:02.455389+00:00",
       "status": "open",
       "history": [
         {
@@ -4319,8 +4319,29 @@
           "action": "opened"
         }
       ]
+    },
+    "event:EV-5949126B211A:primary-source": {
+      "type": "primary-source",
+      "scope": "event",
+      "event_id": "EV-5949126B211A",
+      "title": "Ausblick aufs kommende Jahr: Migros-Einheitsgenossenschaft, Lex-UBS und ein neuer SBB-Chef: Das erwartet uns im Wirtschaftsjahr 2027",
+      "reason": "Risikorelevantes Ereignis bislang ohne amtliche Primärquelle.",
+      "risk_ids": [
+        "ubs"
+      ],
+      "auto_resolve": true,
+      "reminder_id": "event:EV-5949126B211A:primary-source",
+      "created_at": "2027-01-01T15:24:02.455389+00:00",
+      "updated_at": "2027-01-01T15:24:02.455389+00:00",
+      "status": "open",
+      "history": [
+        {
+          "at": "2027-01-01T15:24:02.455389+00:00",
+          "action": "opened"
+        }
+      ]
     }
   },
-  "open_count": 18,
-  "updated_at": "2026-12-31T23:22:12.252804+00:00"
+  "open_count": 19,
+  "updated_at": "2027-01-01T15:24:02.455389+00:00"
 }
